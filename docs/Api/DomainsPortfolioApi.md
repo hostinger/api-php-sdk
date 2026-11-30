@@ -396,7 +396,7 @@ getDomainListV1(): \Hostinger\Model\DomainsV1DomainDomainResource[]
 
 Get domain list
 
-Retrieve all domains associated with your account.  A plan can include both a free domain (`type: free_domain`) and a free domain transfer (`type: free_domain_transfer`). They are alternatives: claiming one removes the other, which may still be listed for a short time after the claim.  A domain held for verification before it is registered has `status: pending_verification`, and its `verification` field says what registration waits for: a manual review, an SMS code, or owner contact verification.  Use this endpoint to view user's domain portfolio.
+Retrieve all domains associated with your account.  A plan can include both a free domain (`type: free_domain`) and a free domain transfer (`type: free_domain_transfer`). They are alternatives: claiming one removes the other, which may still be listed for a short time after the claim.  A domain held for verification before it is registered has `status: pending_verification`, and its `verification` field says what registration waits for: a manual review, an SMS code, or owner contact verification.  Each domain's `folders` lists the [domain folders](#tag/domains-folders) it is in. It is empty for items whose `type` is not `domain`.  Use this endpoint to view user's domain portfolio.
 
 ### Example
 

@@ -11,5 +11,6 @@ Name | Type | Description | Notes
 **createdAt** | **\DateTime** |  |
 **expiresAt** | **\DateTime** |  |
 **verification** | [**\Hostinger\Model\DomainsV1DomainDomainVerificationResource**](DomainsV1DomainDomainVerificationResource.md) |  |
+**folders** | [**\Hostinger\Model\DomainsV1DomainDomainFolderResource[]**](DomainsV1DomainDomainFolderResource.md) | Array of [&#x60;Domains.V1.Domain.DomainFolderResource&#x60;](#model/domainsv1domaindomainfolderresource) |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

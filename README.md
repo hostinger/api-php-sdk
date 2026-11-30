@@ -128,6 +128,12 @@ Class | Method | HTTP request | Description
 *DomainsAvailabilityApi* | [**checkDomainAvailabilityV1**](docs/Api/DomainsAvailabilityApi.md#checkdomainavailabilityv1) | **POST** /api/domains/v1/availability | Check domain availability
 *DomainsAvailabilityApi* | [**suggestDomainNamesFromADescriptionV1**](docs/Api/DomainsAvailabilityApi.md#suggestdomainnamesfromadescriptionv1) | **POST** /api/domains/v1/availability/alternatives-from-description | Suggest domain names from a description
 *DomainsAvailabilityApi* | [**suggestDomainNamesFromADomainV1**](docs/Api/DomainsAvailabilityApi.md#suggestdomainnamesfromadomainv1) | **POST** /api/domains/v1/availability/alternatives-from-domain | Suggest domain names from a domain
+*DomainsFoldersApi* | [**addDomainsToFolderV1**](docs/Api/DomainsFoldersApi.md#adddomainstofolderv1) | **POST** /api/domains/v1/folders/{folderId}/domains | Add domains to folder
+*DomainsFoldersApi* | [**createDomainFolderV1**](docs/Api/DomainsFoldersApi.md#createdomainfolderv1) | **POST** /api/domains/v1/folders | Create domain folder
+*DomainsFoldersApi* | [**deleteDomainFolderV1**](docs/Api/DomainsFoldersApi.md#deletedomainfolderv1) | **DELETE** /api/domains/v1/folders/{folderId} | Delete domain folder
+*DomainsFoldersApi* | [**getDomainFolderListV1**](docs/Api/DomainsFoldersApi.md#getdomainfolderlistv1) | **GET** /api/domains/v1/folders | Get domain folder list
+*DomainsFoldersApi* | [**removeDomainsFromFolderV1**](docs/Api/DomainsFoldersApi.md#removedomainsfromfolderv1) | **DELETE** /api/domains/v1/folders/{folderId}/domains | Remove domains from folder
+*DomainsFoldersApi* | [**updateDomainFolderV1**](docs/Api/DomainsFoldersApi.md#updatedomainfolderv1) | **PATCH** /api/domains/v1/folders/{folderId} | Update domain folder
 *DomainsForwardingApi* | [**createDomainForwardingV1**](docs/Api/DomainsForwardingApi.md#createdomainforwardingv1) | **POST** /api/domains/v1/forwarding | Create domain forwarding
 *DomainsForwardingApi* | [**deleteDomainForwardingV1**](docs/Api/DomainsForwardingApi.md#deletedomainforwardingv1) | **DELETE** /api/domains/v1/forwarding/{domain} | Delete domain forwarding
 *DomainsForwardingApi* | [**getDomainForwardingV1**](docs/Api/DomainsForwardingApi.md#getdomainforwardingv1) | **GET** /api/domains/v1/forwarding/{domain} | Get domain forwarding
@@ -639,8 +645,13 @@ Class | Method | HTTP request | Description
 - [DomainsV1DomainDomainExtendedResource](docs/Model/DomainsV1DomainDomainExtendedResource.md)
 - [DomainsV1DomainDomainExtendedResourceDomainContacts](docs/Model/DomainsV1DomainDomainExtendedResourceDomainContacts.md)
 - [DomainsV1DomainDomainExtendedResourceNameServers](docs/Model/DomainsV1DomainDomainExtendedResourceNameServers.md)
+- [DomainsV1DomainDomainFolderResource](docs/Model/DomainsV1DomainDomainFolderResource.md)
 - [DomainsV1DomainDomainResource](docs/Model/DomainsV1DomainDomainResource.md)
 - [DomainsV1DomainDomainVerificationResource](docs/Model/DomainsV1DomainDomainVerificationResource.md)
+- [DomainsV1FolderFolderResource](docs/Model/DomainsV1FolderFolderResource.md)
+- [DomainsV1FolderManageDomainsRequest](docs/Model/DomainsV1FolderManageDomainsRequest.md)
+- [DomainsV1FolderStoreRequest](docs/Model/DomainsV1FolderStoreRequest.md)
+- [DomainsV1FolderUpdateRequest](docs/Model/DomainsV1FolderUpdateRequest.md)
 - [DomainsV1ForwardingForwardingResource](docs/Model/DomainsV1ForwardingForwardingResource.md)
 - [DomainsV1ForwardingStoreRequest](docs/Model/DomainsV1ForwardingStoreRequest.md)
 - [DomainsV1ForwardingUpdateRequest](docs/Model/DomainsV1ForwardingUpdateRequest.md)
