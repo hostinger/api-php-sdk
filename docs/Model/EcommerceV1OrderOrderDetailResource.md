@@ -26,5 +26,6 @@ Name | Type | Description | Notes
 **billingAddress** | [**\Hostinger\Model\EcommerceV1OrderOrderDetailResourceBillingAddress**](EcommerceV1OrderOrderDetailResourceBillingAddress.md) |  |
 **items** | [**\Hostinger\Model\EcommerceV1OrderOrderDetailResourceItemsInner[]**](EcommerceV1OrderOrderDetailResourceItemsInner.md) | The order line items. |
 **fulfillments** | [**\Hostinger\Model\EcommerceV1OrderOrderDetailResourceFulfillmentsInner[]**](EcommerceV1OrderOrderDetailResourceFulfillmentsInner.md) | The order fulfilments with tracking. |
+**shippingMethods** | [**\Hostinger\Model\EcommerceV1OrderOrderShippingMethodResource[]**](EcommerceV1OrderOrderShippingMethodResource.md) | The shipping methods selected for the order, oldest first. Empty when the order has none. |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
