@@ -852,6 +852,7 @@ Class | Method | HTTP request | Description
 - [HostingV1NodeJsStoredBuildSettingsResource](docs/Model/HostingV1NodeJsStoredBuildSettingsResource.md)
 - [HostingV1NodeJsUpdateBuildSettingsRequest](docs/Model/HostingV1NodeJsUpdateBuildSettingsRequest.md)
 - [HostingV1NodeJsVulnerabilityResource](docs/Model/HostingV1NodeJsVulnerabilityResource.md)
+- [HostingV1OnboardingsOnboardingErrorResource](docs/Model/HostingV1OnboardingsOnboardingErrorResource.md)
 - [HostingV1OnboardingsOnboardingResource](docs/Model/HostingV1OnboardingsOnboardingResource.md)
 - [HostingV1OnboardingsStartOnboardingRequest](docs/Model/HostingV1OnboardingsStartOnboardingRequest.md)
 - [HostingV1OnboardingsStartOnboardingRequestWordpress](docs/Model/HostingV1OnboardingsStartOnboardingRequestWordpress.md)
