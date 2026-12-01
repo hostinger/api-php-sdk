@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **buildScript** | **string** | The npm script to run to build the application |
 **entryFile** | **string** | The main entry point file for the application |
 **packageManager** | **string** | Package manager |
+**runtime** | **string** | JavaScript runtime that runs the application built by this build |
 **sourceType** | **string** | Source type for the build |
 **sourceOptions** | [**\Hostinger\Model\HostingV1NodeJsSourceOptionsResource**](HostingV1NodeJsSourceOptionsResource.md) |  |
 
