@@ -7,6 +7,8 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**createWebsiteV1()**](HostingWebsitesApi.md#createWebsiteV1) | **POST** /api/hosting/v1/websites | Create website |
 | [**deleteWebsiteV1()**](HostingWebsitesApi.md#deleteWebsiteV1) | **DELETE** /api/hosting/v1/websites/{domain} | Delete website |
 | [**deployStaticSiteArchiveV1()**](HostingWebsitesApi.md#deployStaticSiteArchiveV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive |
+| [**generateWebsiteImagesV1()**](HostingWebsitesApi.md#generateWebsiteImagesV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images |
+| [**getWebsiteImageGenerationResultV1()**](HostingWebsitesApi.md#getWebsiteImageGenerationResultV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result |
 | [**listWebsiteSetupsV1()**](HostingWebsitesApi.md#listWebsiteSetupsV1) | **GET** /api/hosting/v1/onboardings | List website setups |
 | [**listWebsitesV1()**](HostingWebsitesApi.md#listWebsitesV1) | **GET** /api/hosting/v1/websites | List websites |
 | [**startWebsiteSetupV1()**](HostingWebsitesApi.md#startWebsiteSetupV1) | **POST** /api/hosting/v1/orders/{order_id}/onboardings | Start website setup |
@@ -149,6 +151,106 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `generateWebsiteImagesV1()`
+
+```php
+generateWebsiteImagesV1($username, $domain, $hostingV1ContentGenerateImagesRequest): \Hostinger\Model\HostingV1ContentGenerationResource
+```
+
+Generate website images
+
+Start generating one or more images from a prompt and an image type with the Hostinger AI image generator, for any website of the hosting account, whatever its type. WordPress does not need to be installed on the website. Use it to get original images for a website you are building.  The generation runs asynchronously: the response is returned right away with `status: in-progress` and a `generation_id`. Poll GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} every few seconds until `status` is `completed` or `failed`.  A completed generation returns temporary image URLs together with the time they expire; download the images before then. Images are returned at exactly the requested size. Logos are transparent images cropped to the mark and ignore the requested size. The result gives the real `width` and `height` of each image.  Only one image generation can run per website at a time. A request sent while one is running returns 409 and starts nothing. The 409 does not include the ID of the running generation: if you have its `generation_id`, keep polling it; if you do not, wait for it to finish (up to a few minutes) and then send the request again. Do not retry a 409 right away. To get several images of the same kind, set `num_of_images` instead of sending several requests.  Starting a generation is limited to 10 requests per minute; above that the endpoint returns 429. Polling the result does not count towards this limit.  Provide the hosting account username and the website domain in the path. Both can be obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain that is not a website of that account returns 404.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$hostingV1ContentGenerateImagesRequest = new \Hostinger\Model\HostingV1ContentGenerateImagesRequest(); // \Hostinger\Model\HostingV1ContentGenerateImagesRequest
+
+try {
+    $result = $apiInstance->generateWebsiteImagesV1($username, $domain, $hostingV1ContentGenerateImagesRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingWebsitesApi->generateWebsiteImagesV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **hostingV1ContentGenerateImagesRequest** | [**\Hostinger\Model\HostingV1ContentGenerateImagesRequest**](../Model/HostingV1ContentGenerateImagesRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1ContentGenerationResource**](../Model/HostingV1ContentGenerationResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getWebsiteImageGenerationResultV1()`
+
+```php
+getWebsiteImageGenerationResultV1($username, $domain, $generationId): \Hostinger\Model\HostingV1ContentGenerationResource
+```
+
+Get website image generation result
+
+Get the state and result of an AI image generation started for a website of the hosting account with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate. It works for any website of the account, with or without WordPress.  While the generation is still running only `status: in-progress` is returned and `result` is `null`; poll every few seconds. Once `completed`, `result` holds temporary image URLs together with the time they expire, so download the images before then. Each image comes with its real `width` and `height`; only a logo's differ from the requested size. A `failed` generation has no `result`; start a new one. Unknown or expired generation IDs return 404: a result is kept for about 10 minutes after the generation finishes. Polling is not subject to the 10 requests per minute limit of starting a generation.  Use the same hosting account username and website domain the generation was started with.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$generationId = 9d4f8a1e-2b3c-4d5e-8f6a-7b8c9d0e1f2a; // string | Generation ID returned when the generation was started
+
+try {
+    $result = $apiInstance->getWebsiteImageGenerationResultV1($username, $domain, $generationId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingWebsitesApi->getWebsiteImageGenerationResultV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **generationId** | **string**| Generation ID returned when the generation was started | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1ContentGenerationResource**](../Model/HostingV1ContentGenerationResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

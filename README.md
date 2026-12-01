@@ -301,6 +301,8 @@ Class | Method | HTTP request | Description
 *HostingWebsitesApi* | [**createWebsiteV1**](docs/Api/HostingWebsitesApi.md#createwebsitev1) | **POST** /api/hosting/v1/websites | Create website
 *HostingWebsitesApi* | [**deleteWebsiteV1**](docs/Api/HostingWebsitesApi.md#deletewebsitev1) | **DELETE** /api/hosting/v1/websites/{domain} | Delete website
 *HostingWebsitesApi* | [**deployStaticSiteArchiveV1**](docs/Api/HostingWebsitesApi.md#deploystaticsitearchivev1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
+*HostingWebsitesApi* | [**generateWebsiteImagesV1**](docs/Api/HostingWebsitesApi.md#generatewebsiteimagesv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images
+*HostingWebsitesApi* | [**getWebsiteImageGenerationResultV1**](docs/Api/HostingWebsitesApi.md#getwebsiteimagegenerationresultv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result
 *HostingWebsitesApi* | [**listWebsiteSetupsV1**](docs/Api/HostingWebsitesApi.md#listwebsitesetupsv1) | **GET** /api/hosting/v1/onboardings | List website setups
 *HostingWebsitesApi* | [**listWebsitesV1**](docs/Api/HostingWebsitesApi.md#listwebsitesv1) | **GET** /api/hosting/v1/websites | List websites
 *HostingWebsitesApi* | [**startWebsiteSetupV1**](docs/Api/HostingWebsitesApi.md#startwebsitesetupv1) | **POST** /api/hosting/v1/orders/{order_id}/onboardings | Start website setup
@@ -788,6 +790,10 @@ Class | Method | HTTP request | Description
 - [HostingV1CacheToggleCacheRequest](docs/Model/HostingV1CacheToggleCacheRequest.md)
 - [HostingV1CacheToggleCachelessModeRequest](docs/Model/HostingV1CacheToggleCachelessModeRequest.md)
 - [HostingV1CdnCdnStatusResource](docs/Model/HostingV1CdnCdnStatusResource.md)
+- [HostingV1ContentGenerateImagesRequest](docs/Model/HostingV1ContentGenerateImagesRequest.md)
+- [HostingV1ContentGeneratedImageResource](docs/Model/HostingV1ContentGeneratedImageResource.md)
+- [HostingV1ContentGeneratedImagesResource](docs/Model/HostingV1ContentGeneratedImagesResource.md)
+- [HostingV1ContentGenerationResource](docs/Model/HostingV1ContentGenerationResource.md)
 - [HostingV1CronJobsCreateCronJobRequest](docs/Model/HostingV1CronJobsCreateCronJobRequest.md)
 - [HostingV1CronJobsCronJobOutputResource](docs/Model/HostingV1CronJobsCronJobOutputResource.md)
 - [HostingV1CronJobsCronJobResource](docs/Model/HostingV1CronJobsCronJobResource.md)
