@@ -5,6 +5,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**getMetricsV1()**](VPSVirtualMachineApi.md#getMetricsV1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/metrics | Get metrics |
+| [**getMetricsV2()**](VPSVirtualMachineApi.md#getMetricsV2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics |
 | [**getVirtualMachineDetailsV1()**](VPSVirtualMachineApi.md#getVirtualMachineDetailsV1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details |
 | [**getVirtualMachinesV1()**](VPSVirtualMachineApi.md#getVirtualMachinesV1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines |
 | [**purchaseNewVirtualMachineV1()**](VPSVirtualMachineApi.md#purchaseNewVirtualMachineV1) | **POST** /api/vps/v1/virtual-machines | Purchase new virtual machine |
@@ -28,7 +29,7 @@ getMetricsV1($virtualMachineId, $dateFrom, $dateTo): \Hostinger\Model\VPSV1Metri
 
 Get metrics
 
-Retrieve historical metrics for a specified virtual machine.  It includes the following metrics:  - CPU usage - Memory usage - Disk usage - Network usage - Uptime  Use this endpoint to monitor VPS performance and resource utilization over time.
+Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.  Retrieve historical metrics for a specified virtual machine.  It includes the following metrics:  - CPU usage - Memory usage - Disk usage - Network usage - Uptime  Use this endpoint to monitor VPS performance and resource utilization over time.
 
 ### Example
 
@@ -65,6 +66,54 @@ try {
 ### Return type
 
 [**\Hostinger\Model\VPSV1MetricsMetricsCollection**](../Model/VPSV1MetricsMetricsCollection.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getMetricsV2()`
+
+```php
+getMetricsV2($virtualMachineId, $period): \Hostinger\Model\VPSV2MetricsUsageMetricsResource
+```
+
+Get metrics
+
+Retrieve time-series usage metrics for a specified virtual machine for the requested trailing period.  It includes the following metrics:  - CPU usage, including throttling - Memory usage - Disk usage - Bandwidth - Uptime - CPU limit  Use this endpoint to monitor VPS performance and resource utilization over time.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\VPSVirtualMachineApi(config: $config);
+$virtualMachineId = 1268054; // int | Virtual Machine ID
+$period = daily; // string | Trailing time range: daily (5m resolution), weekly/monthly (1h), 6months (1d)
+
+try {
+    $result = $apiInstance->getMetricsV2($virtualMachineId, $period);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling VPSVirtualMachineApi->getMetricsV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **int**| Virtual Machine ID | |
+| **period** | **string**| Trailing time range: daily (5m resolution), weekly/monthly (1h), 6months (1d) | |
+
+### Return type
+
+[**\Hostinger\Model\VPSV2MetricsUsageMetricsResource**](../Model/VPSV2MetricsUsageMetricsResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
