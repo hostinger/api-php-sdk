@@ -384,6 +384,7 @@ Class | Method | HTTP request | Description
 *ReachIntegrationsApi* | [**listConnectedWebsitesV1**](docs/Api/ReachIntegrationsApi.md#listconnectedwebsitesv1) | **GET** /api/reach/v1/profiles/{profileUuid}/websites | List connected websites
 *ReachIntegrationsApi* | [**listEcommerceStoresV1**](docs/Api/ReachIntegrationsApi.md#listecommercestoresv1) | **GET** /api/reach/v1/profiles/{profileUuid}/ecommerce/stores | List Ecommerce stores
 *ReachProfilesApi* | [**connectSendingDomainV1**](docs/Api/ReachProfilesApi.md#connectsendingdomainv1) | **POST** /api/reach/v1/profiles/{profileUuid}/domains | Connect sending domain
+*ReachProfilesApi* | [**createProfileV1**](docs/Api/ReachProfilesApi.md#createprofilev1) | **POST** /api/reach/v1/profiles | Create profile
 *ReachProfilesApi* | [**deleteSendingDomainV1**](docs/Api/ReachProfilesApi.md#deletesendingdomainv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/domains | Delete sending domain
 *ReachProfilesApi* | [**getConnectedSendingDomainV1**](docs/Api/ReachProfilesApi.md#getconnectedsendingdomainv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains | Get connected sending domain
 *ReachProfilesApi* | [**getProfileDomainDNSStatusV1**](docs/Api/ReachProfilesApi.md#getprofiledomaindnsstatusv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/dns-status | Get profile domain DNS status
@@ -391,6 +392,7 @@ Class | Method | HTTP request | Description
 *ReachProfilesApi* | [**getRemainingPlanLimitsV1**](docs/Api/ReachProfilesApi.md#getremainingplanlimitsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/limits | Get remaining plan limits
 *ReachProfilesApi* | [**listPlanFeatureAccessV1**](docs/Api/ReachProfilesApi.md#listplanfeatureaccessv1) | **GET** /api/reach/v1/profiles/{profileUuid}/features | List plan feature access
 *ReachProfilesApi* | [**listProfilesV1**](docs/Api/ReachProfilesApi.md#listprofilesv1) | **GET** /api/reach/v1/profiles | List Profiles
+*ReachProfilesApi* | [**renameProfileV1**](docs/Api/ReachProfilesApi.md#renameprofilev1) | **PATCH** /api/reach/v1/profiles/{profileUuid} | Rename profile
 *ReachProfilesApi* | [**updateProfileSettingsV1**](docs/Api/ReachProfilesApi.md#updateprofilesettingsv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings
 *ReachSegmentsApi* | [**countProfileSegmentContactsV1**](docs/Api/ReachSegmentsApi.md#countprofilesegmentcontactsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/count | Count profile segment contacts
 *ReachSegmentsApi* | [**createANewContactSegmentV1**](docs/Api/ReachSegmentsApi.md#createanewcontactsegmentv1) | **POST** /api/reach/v1/segmentation/segments | Create a new contact segment
@@ -1014,6 +1016,8 @@ Class | Method | HTTP request | Description
 - [ReachV1FormsStoreRequest](docs/Model/ReachV1FormsStoreRequest.md)
 - [ReachV1FormsUpdateRequest](docs/Model/ReachV1FormsUpdateRequest.md)
 - [ReachV1FormsUpdateTemplateRequest](docs/Model/ReachV1FormsUpdateTemplateRequest.md)
+- [ReachV1ProfilesCreateRequest](docs/Model/ReachV1ProfilesCreateRequest.md)
+- [ReachV1ProfilesCreatedProfileResource](docs/Model/ReachV1ProfilesCreatedProfileResource.md)
 - [ReachV1ProfilesDomainsConnectRequest](docs/Model/ReachV1ProfilesDomainsConnectRequest.md)
 - [ReachV1ProfilesDomainsDisconnectRequest](docs/Model/ReachV1ProfilesDomainsDisconnectRequest.md)
 - [ReachV1ProfilesDomainsDnsRecordStatus](docs/Model/ReachV1ProfilesDomainsDnsRecordStatus.md)
@@ -1030,6 +1034,7 @@ Class | Method | HTTP request | Description
 - [ReachV1ProfilesProfileResourceProfilesInner](docs/Model/ReachV1ProfilesProfileResourceProfilesInner.md)
 - [ReachV1ProfilesSettingsSettingsResource](docs/Model/ReachV1ProfilesSettingsSettingsResource.md)
 - [ReachV1ProfilesSettingsUpdateRequest](docs/Model/ReachV1ProfilesSettingsUpdateRequest.md)
+- [ReachV1ProfilesUpdateRequest](docs/Model/ReachV1ProfilesUpdateRequest.md)
 - [ReachV1StoresConnectionResource](docs/Model/ReachV1StoresConnectionResource.md)
 - [ReachV1StoresConnectionResourceStore](docs/Model/ReachV1StoresConnectionResourceStore.md)
 - [ReachV1StoresStoreResource](docs/Model/ReachV1StoresStoreResource.md)

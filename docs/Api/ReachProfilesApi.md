@@ -5,6 +5,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**connectSendingDomainV1()**](ReachProfilesApi.md#connectSendingDomainV1) | **POST** /api/reach/v1/profiles/{profileUuid}/domains | Connect sending domain |
+| [**createProfileV1()**](ReachProfilesApi.md#createProfileV1) | **POST** /api/reach/v1/profiles | Create profile |
 | [**deleteSendingDomainV1()**](ReachProfilesApi.md#deleteSendingDomainV1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/domains | Delete sending domain |
 | [**getConnectedSendingDomainV1()**](ReachProfilesApi.md#getConnectedSendingDomainV1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains | Get connected sending domain |
 | [**getProfileDomainDNSStatusV1()**](ReachProfilesApi.md#getProfileDomainDNSStatusV1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/dns-status | Get profile domain DNS status |
@@ -12,6 +13,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**getRemainingPlanLimitsV1()**](ReachProfilesApi.md#getRemainingPlanLimitsV1) | **GET** /api/reach/v1/profiles/{profileUuid}/limits | Get remaining plan limits |
 | [**listPlanFeatureAccessV1()**](ReachProfilesApi.md#listPlanFeatureAccessV1) | **GET** /api/reach/v1/profiles/{profileUuid}/features | List plan feature access |
 | [**listProfilesV1()**](ReachProfilesApi.md#listProfilesV1) | **GET** /api/reach/v1/profiles | List Profiles |
+| [**renameProfileV1()**](ReachProfilesApi.md#renameProfileV1) | **PATCH** /api/reach/v1/profiles/{profileUuid} | Rename profile |
 | [**updateProfileSettingsV1()**](ReachProfilesApi.md#updateProfileSettingsV1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings |
 
 
@@ -23,7 +25,7 @@ connectSendingDomainV1($profileUuid, $reachV1ProfilesDomainsConnectRequest): \Ho
 
 Connect sending domain
 
-Connect a sending domain to the profile so emails can be sent from addresses on it.  Connecting does not make the domain ready to send: check the DNS status endpoint next for records that are still missing. A domain the account owns or has already verified connects immediately. Any other domain starts a TXT ownership verification and returns `409`; complete the verification in Reach, then retry. Returns `422` when the profile or another profile already has the domain, the domain is blocked, or its ownership cannot be verified. An already connected domain is never replaced.  On success the sender address of draft and scheduled campaigns, and of published automation and double opt-in emails, moves onto the new domain in the background, keeping the part before the `@`.
+Connect a sending domain to the profile so emails can be sent from addresses on it.  Connecting does not make the domain ready to send: check the DNS status endpoint next for records that are still missing. A domain the account owns or has already verified connects immediately. Any other domain starts a TXT ownership verification and returns `409`; complete the verification in Reach, then retry. Returns `409` (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to move it, delete it from that profile first. Returns `422` when this profile already has a domain, another customer has it, the domain is blocked, or its ownership cannot be verified. An already connected domain is never replaced.  On success the sender address of draft and scheduled campaigns, and of published automation and double opt-in emails, moves onto the new domain in the background, keeping the part before the `@`.
 
 ### Example
 
@@ -58,6 +60,52 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createProfileV1()`
+
+```php
+createProfileV1($reachV1ProfilesCreateRequest): \Hostinger\Model\ReachV1ProfilesCreatedProfileResource
+```
+
+Create profile
+
+Create a new empty profile (workspace) on one of the customer's Reach plans.  Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use this when the customer wants a separate workspace, or when every existing profile is already used by another site, store or sending domain. Returns the new profile's `uuid`, which the other Reach endpoints take as `profileUuid`.  Fails with forbidden when the plan is not active or the API token is limited to one profile, with not found when the plan is not the customer's, and with `422` when the plan already has the maximum number of profiles. The new profile has no contacts, sending domain, connected site or store - connect them with the connect endpoints. Profiles cannot be deleted through the API.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ReachProfilesApi(config: $config);
+$reachV1ProfilesCreateRequest = new \Hostinger\Model\ReachV1ProfilesCreateRequest(); // \Hostinger\Model\ReachV1ProfilesCreateRequest
+
+try {
+    $result = $apiInstance->createProfileV1($reachV1ProfilesCreateRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReachProfilesApi->createProfileV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **reachV1ProfilesCreateRequest** | [**\Hostinger\Model\ReachV1ProfilesCreateRequest**](../Model/ReachV1ProfilesCreateRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\ReachV1ProfilesCreatedProfileResource**](../Model/ReachV1ProfilesCreatedProfileResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -349,7 +397,7 @@ listProfilesV1(): \Hostinger\Model\ReachV1ProfilesProfileResource[]
 
 List Profiles
 
-This endpoint returns all profiles available to the client, including their basic information.
+This endpoint returns all profiles available to the client, including their basic information.  Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with the plan's `resource_id`; to rename one, use the rename profile endpoint.
 
 ### Example
 
@@ -379,6 +427,54 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**\Hostinger\Model\ReachV1ProfilesProfileResource[]**](../Model/ReachV1ProfilesProfileResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `renameProfileV1()`
+
+```php
+renameProfileV1($profileUuid, $reachV1ProfilesUpdateRequest): \Hostinger\Model\CommonSuccessEmptyResource
+```
+
+Rename profile
+
+Rename a profile (workspace).  Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the customer: it does not change the profile's sending domain, brand details, connected sites, store or contacts. To change the brand details use the update profile settings endpoint. Fails with not found when the profile is not the customer's.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ReachProfilesApi(config: $config);
+$profileUuid = 550e8400-e09b-41d4-a716-400055000000; // string | Profile uuid parameter
+$reachV1ProfilesUpdateRequest = new \Hostinger\Model\ReachV1ProfilesUpdateRequest(); // \Hostinger\Model\ReachV1ProfilesUpdateRequest
+
+try {
+    $result = $apiInstance->renameProfileV1($profileUuid, $reachV1ProfilesUpdateRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReachProfilesApi->renameProfileV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **profileUuid** | **string**| Profile uuid parameter | |
+| **reachV1ProfilesUpdateRequest** | [**\Hostinger\Model\ReachV1ProfilesUpdateRequest**](../Model/ReachV1ProfilesUpdateRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

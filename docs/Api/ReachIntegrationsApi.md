@@ -21,7 +21,7 @@ connectAIWebsiteBuilderSiteV1($profileUuid, $reachV1WebsitesWebsiteBuilderConnec
 
 Connect AI Website Builder site
 
-Connect an AI Website Builder site the customer built manually to the profile, so its subscribers flow into Reach.  Fails with not found when the customer owns no AI Website Builder site with that domain. Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a site to another plan, disconnect it from the old profile first - and with `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site. The eCommerce store selling on the site, if it is not connected anywhere, is connected too. WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
+Connect an AI Website Builder site the customer built manually to the profile, so its subscribers flow into Reach.  Fails with not found when the customer owns no AI Website Builder site with that domain. Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another of the customer's profiles - to move it, disconnect it from that profile first - with `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder site. The eCommerce store selling on the site, if it is not connected anywhere, is connected too. WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 
 ### Example
 
@@ -69,7 +69,7 @@ connectEcommerceStoreV1($profileUuid, $storeId): \Hostinger\Model\ReachV1StoresC
 
 Connect Ecommerce store
 
-Connect one of the customer's eCommerce stores to the profile, so Reach receives its customers and orders.  Take `store_id` from the list eCommerce stores endpoint. Fails with not found (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also when the eCommerce service cannot be reached. Fails with a conflict (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when the store is connected to any profile or this profile already has a store - to move a store to another plan, disconnect it from the profile that holds it first.
+Connect one of the customer's eCommerce stores to the profile, so Reach receives its customers and orders.  Take `store_id` from the list eCommerce stores endpoint. Fails with not found (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also when the eCommerce service cannot be reached. Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the store is connected to another of the customer's profiles - to move it, disconnect it from that profile first - and with a conflict (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when this profile already has a store or another customer has this store.
 
 ### Example
 
