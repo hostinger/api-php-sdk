@@ -59,12 +59,12 @@ try {
 ## `toggleMaintenanceModeV1()`
 
 ```php
-toggleMaintenanceModeV1($username, $software, $wordPressV1MaintenanceToggleMaintenanceRequest): \Hostinger\Model\CommonSuccessEmptyResource
+toggleMaintenanceModeV1($username, $software, $wordPressV1MaintenanceToggleMaintenanceRequest): \Hostinger\Model\HostingV1JobsAcceptedJobResource
 ```
 
 Toggle maintenance mode
 
-Enable or disable maintenance mode for the specified WordPress installation, based on the `enabled` flag.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+Enable or disable maintenance mode for the specified WordPress installation, based on the `enabled` flag.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the change is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a maintenance mode change of the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -100,7 +100,7 @@ try {
 
 ### Return type
 
-[**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
