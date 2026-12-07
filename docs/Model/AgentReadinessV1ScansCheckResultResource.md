@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **checkId** | **string** | Check ID, as listed by the &#x60;List checks&#x60; operation |
 **category** | **string** | Category the check belongs to |
-**status** | **string** | Check outcome. &#x60;not_applicable&#x60; and &#x60;error&#x60; checks do not count towards the category score. |
+**status** | **string** | Check outcome. &#x60;not_applicable&#x60;, &#x60;error&#x60; and &#x60;blocked&#x60; checks do not count towards the category score. &#x60;blocked&#x60;: the site&#39;s bot protection kept the check from running. |
 **earned** | **int** | Points earned by this check |
 **possible** | **int** | Points this check can earn |
 **evidence** | **string** | What the scanner observed |
