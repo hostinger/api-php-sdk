@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **buildScript** | **string** | The npm script to run to build the application |
 **entryFile** | **string** | The main entry point file for the application |
 **packageManager** | **string** | Package manager |
+**runtime** | **string** | JavaScript runtime detected for the application |
 **availableScripts** | **string[]** | The scripts configured in the package.json file |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
