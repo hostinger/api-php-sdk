@@ -350,7 +350,10 @@ Class | Method | HTTP request | Description
 *MailWebhooksApi* | [**regenerateWebhookSecretV1**](docs/Api/MailWebhooksApi.md#regeneratewebhooksecretv1) | **POST** /api/mail/v1/webhooks/{webhookId}/regenerate-secret | Regenerate webhook secret
 *MailWebhooksApi* | [**testWebhookV1**](docs/Api/MailWebhooksApi.md#testwebhookv1) | **POST** /api/mail/v1/webhooks/{webhookId}/test | Test webhook
 *MailWebhooksApi* | [**updateWebhookV1**](docs/Api/MailWebhooksApi.md#updatewebhookv1) | **PATCH** /api/mail/v1/webhooks/{webhookId} | Update webhook
+*ManagedAppsApplicationsApi* | [**getApplicationSettingsV1**](docs/Api/ManagedAppsApplicationsApi.md#getapplicationsettingsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings
+*ManagedAppsApplicationsApi* | [**listApplicationsV1**](docs/Api/ManagedAppsApplicationsApi.md#listapplicationsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications
 *ManagedAppsDataCentersApi* | [**listDataCentersV1**](docs/Api/ManagedAppsDataCentersApi.md#listdatacentersv1) | **GET** /api/managed-apps/v1/data-centers | List data centers
+*ManagedAppsVirtualMachinesApi* | [**getVirtualMachineMetricsV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#getvirtualmachinemetricsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics
 *ManagedAppsVirtualMachinesApi* | [**getVirtualMachineV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#getvirtualmachinev1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 *ManagedAppsVirtualMachinesApi* | [**listVirtualMachinesV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#listvirtualmachinesv1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
 *ReachAutomationsApi* | [**getAutomationDetailsV1**](docs/Api/ReachAutomationsApi.md#getautomationdetailsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid} | Get automation details
@@ -975,9 +978,13 @@ Class | Method | HTTP request | Description
 - [MailV1WebhooksWebhookSecretResource](docs/Model/MailV1WebhooksWebhookSecretResource.md)
 - [MailV1WebhooksWebhookTestResultResource](docs/Model/MailV1WebhooksWebhookTestResultResource.md)
 - [ManagedAppsV1ApplicationApplicationResource](docs/Model/ManagedAppsV1ApplicationApplicationResource.md)
+- [ManagedAppsV1ApplicationApplicationSettingsResource](docs/Model/ManagedAppsV1ApplicationApplicationSettingsResource.md)
 - [ManagedAppsV1CatalogCatalogApplicationSummaryResource](docs/Model/ManagedAppsV1CatalogCatalogApplicationSummaryResource.md)
 - [ManagedAppsV1DataCenterDataCenterResource](docs/Model/ManagedAppsV1DataCenterDataCenterResource.md)
+- [ManagedAppsV1MetricsMetricsPointResource](docs/Model/ManagedAppsV1MetricsMetricsPointResource.md)
+- [ManagedAppsV1MetricsMetricsResource](docs/Model/ManagedAppsV1MetricsMetricsResource.md)
 - [ManagedAppsV1VirtualMachineDomainResource](docs/Model/ManagedAppsV1VirtualMachineDomainResource.md)
+- [ManagedAppsV1VirtualMachineMetricsRequest](docs/Model/ManagedAppsV1VirtualMachineMetricsRequest.md)
 - [ManagedAppsV1VirtualMachineVirtualMachineResource](docs/Model/ManagedAppsV1VirtualMachineVirtualMachineResource.md)
 - [ReachListAutomationsV1200Response](docs/Model/ReachListAutomationsV1200Response.md)
 - [ReachListCampaignsV1200Response](docs/Model/ReachListCampaignsV1200Response.md)

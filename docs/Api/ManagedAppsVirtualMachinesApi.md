@@ -4,9 +4,58 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**getVirtualMachineMetricsV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineMetricsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics |
 | [**getVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine |
 | [**listVirtualMachinesV1()**](ManagedAppsVirtualMachinesApi.md#listVirtualMachinesV1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines |
 
+
+## `getVirtualMachineMetricsV1()`
+
+```php
+getVirtualMachineMetricsV1($virtualMachineId, $period): \Hostinger\Model\ManagedAppsV1MetricsMetricsResource
+```
+
+Get virtual machine metrics
+
+Retrieve CPU, memory, disk and network usage of a Managed apps virtual machine over a trailing period. A value is `null` when no data was collected for that interval.  Use this endpoint to check whether an app is short of CPU, memory or disk.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$period = daily; // string | Trailing time range: `daily` (last 24 hours, 10-minute points), `weekly` (last 7 days, 1-hour points), `monthly` (last 30 days, 1-hour points) or `6months` (last 180 days, 1-day points)
+
+try {
+    $result = $apiInstance->getVirtualMachineMetricsV1($virtualMachineId, $period);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->getVirtualMachineMetricsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **period** | **string**| Trailing time range: &#x60;daily&#x60; (last 24 hours, 10-minute points), &#x60;weekly&#x60; (last 7 days, 1-hour points), &#x60;monthly&#x60; (last 30 days, 1-hour points) or &#x60;6months&#x60; (last 180 days, 1-day points) | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1MetricsMetricsResource**](../Model/ManagedAppsV1MetricsMetricsResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `getVirtualMachineV1()`
 
