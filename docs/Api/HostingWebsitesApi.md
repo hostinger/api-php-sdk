@@ -7,6 +7,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**createWebsiteV1()**](HostingWebsitesApi.md#createWebsiteV1) | **POST** /api/hosting/v1/websites | Create website |
 | [**deleteWebsiteV1()**](HostingWebsitesApi.md#deleteWebsiteV1) | **DELETE** /api/hosting/v1/websites/{domain} | Delete website |
 | [**deployStaticSiteArchiveV1()**](HostingWebsitesApi.md#deployStaticSiteArchiveV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive |
+| [**deployStaticSiteArchiveV2()**](HostingWebsitesApi.md#deployStaticSiteArchiveV2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/deploy | Deploy static site archive |
 | [**generateWebsiteImagesV1()**](HostingWebsitesApi.md#generateWebsiteImagesV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images |
 | [**getWebsiteImageGenerationResultV1()**](HostingWebsitesApi.md#getWebsiteImageGenerationResultV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result |
 | [**listWebsiteSetupsV1()**](HostingWebsitesApi.md#listWebsiteSetupsV1) | **GET** /api/hosting/v1/onboardings | List website setups |
@@ -114,7 +115,7 @@ deployStaticSiteArchiveV1($username, $domain, $hostingV1WebsitesDeployArchiveReq
 
 Deploy static site archive
 
-Deploy a static application from an archive file.  WARNING: this overwrites the website's existing contents and cannot be undone — verify this is intended before calling this endpoint.  This endpoint allows you to deploy a static application from an archive file that has been uploaded to the website's directory.  This only works for static sites (pre-built HTML/CSS/JS with no build step). For Node.js applications, use `Create NodeJS build from archive` instead, or `Start Node.js build` if the archive is already uploaded. For WordPress sites, use `Import WordPress website`.
+Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.  Deploy a static application from an archive file.  WARNING: this overwrites the website's existing contents and cannot be undone — verify this is intended before calling this endpoint.  This endpoint allows you to deploy a static application from an archive file that has been uploaded to the website's directory.  This only works for static sites (pre-built HTML/CSS/JS with no build step). For Node.js applications, use `Create NodeJS build from archive` instead, or `Start Node.js build` if the archive is already uploaded. For WordPress sites, use `Import WordPress website`.
 
 ### Example
 
@@ -151,6 +152,56 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deployStaticSiteArchiveV2()`
+
+```php
+deployStaticSiteArchiveV2($username, $domain, $hostingV1WebsitesDeployArchiveRequest): \Hostinger\Model\HostingV1JobsAcceptedJobResource
+```
+
+Deploy static site archive
+
+Deploy a static application from an archive file.  WARNING: this overwrites the website's existing contents and cannot be undone — verify this is intended before calling this endpoint.  This endpoint allows you to deploy a static application from an archive file that has been uploaded to the website's directory.  This only works for static sites (pre-built HTML/CSS/JS with no build step). For Node.js applications, use `Create NodeJS build from archive` instead, or `Start Node.js build` if the archive is already uploaded. For WordPress sites, use `Import WordPress website`.  This operation is asynchronous: the 202 response means the deploy is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deploy to the same website is already queued or running. Poll that job until it finishes, then retry the request.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$hostingV1WebsitesDeployArchiveRequest = new \Hostinger\Model\HostingV1WebsitesDeployArchiveRequest(); // \Hostinger\Model\HostingV1WebsitesDeployArchiveRequest
+
+try {
+    $result = $apiInstance->deployStaticSiteArchiveV2($username, $domain, $hostingV1WebsitesDeployArchiveRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingWebsitesApi->deployStaticSiteArchiveV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **hostingV1WebsitesDeployArchiveRequest** | [**\Hostinger\Model\HostingV1WebsitesDeployArchiveRequest**](../Model/HostingV1WebsitesDeployArchiveRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

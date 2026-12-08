@@ -10,6 +10,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**updatePHPExtensionsV1()**](HostingPHPApi.md#updatePHPExtensionsV1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/extensions | Update PHP extensions |
 | [**updatePHPOptionsV1()**](HostingPHPApi.md#updatePHPOptionsV1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/options | Update PHP options |
 | [**updatePHPVersionV1()**](HostingPHPApi.md#updatePHPVersionV1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/version | Update PHP version |
+| [**updatePHPVersionV2()**](HostingPHPApi.md#updatePHPVersionV2) | **PATCH** /api/hosting/v2/accounts/{username}/websites/{domain}/php/version | Update PHP version |
 
 
 ## `getPHPDetailsV1()`
@@ -264,7 +265,7 @@ updatePHPVersionV1($username, $domain, $hostingV1PhpUpdatePhpVersionRequest): \H
 
 Update PHP version
 
-Changes the PHP version of the website.  Use the Get PHP details endpoint to see the versions available for the website.
+Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.  Changes the PHP version of the website.  Use the Get PHP details endpoint to see the versions available for the website.
 
 ### Example
 
@@ -301,6 +302,56 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updatePHPVersionV2()`
+
+```php
+updatePHPVersionV2($username, $domain, $hostingV1PhpUpdatePhpVersionRequest): \Hostinger\Model\HostingV1JobsAcceptedJobResource
+```
+
+Update PHP version
+
+Changes the PHP version of the website.  Use the Get PHP details endpoint to see the versions available for the website.  This operation is asynchronous: the 202 response means the change is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a PHP version change of the same website is already queued or running. Poll that job until it finishes, then retry the request.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingPHPApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$hostingV1PhpUpdatePhpVersionRequest = new \Hostinger\Model\HostingV1PhpUpdatePhpVersionRequest(); // \Hostinger\Model\HostingV1PhpUpdatePhpVersionRequest
+
+try {
+    $result = $apiInstance->updatePHPVersionV2($username, $domain, $hostingV1PhpUpdatePhpVersionRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingPHPApi->updatePHPVersionV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **hostingV1PhpUpdatePhpVersionRequest** | [**\Hostinger\Model\HostingV1PhpUpdatePhpVersionRequest**](../Model/HostingV1PhpUpdatePhpVersionRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

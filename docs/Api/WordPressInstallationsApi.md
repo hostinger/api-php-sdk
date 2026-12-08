@@ -6,6 +6,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | ------------- | ------------- | ------------- |
 | [**checkIfWordPressInstallationsAreValidV1()**](WordPressInstallationsApi.md#checkIfWordPressInstallationsAreValidV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations/check-is-valid | Check if WordPress installations are valid |
 | [**deleteWordPressInstallationV1()**](WordPressInstallationsApi.md#deleteWordPressInstallationV1) | **DELETE** /api/hosting/v1/accounts/{username}/wordpress/{software} | Delete WordPress installation |
+| [**deleteWordPressInstallationV2()**](WordPressInstallationsApi.md#deleteWordPressInstallationV2) | **DELETE** /api/hosting/v2/accounts/{username}/wordpress/{software} | Delete WordPress installation |
 | [**detectWordPressInstallationsV1()**](WordPressInstallationsApi.md#detectWordPressInstallationsV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations/detect | Detect WordPress installations |
 | [**getInstallationJWTTokenV1()**](WordPressInstallationsApi.md#getInstallationJWTTokenV1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/jwt-token | Get installation JWT token |
 | [**importWordPressWebsiteV1()**](WordPressInstallationsApi.md#importWordPressWebsiteV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/import | Import WordPress website |
@@ -72,7 +73,7 @@ deleteWordPressInstallationV1($username, $software, $wordPressV1InstallationsDel
 
 Delete WordPress installation
 
-Delete the specified WordPress installation, with optional file and database removal. This removes all associated components including plugins, themes, staging websites and any other related data.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.  Delete the specified WordPress installation, with optional file and database removal. This removes all associated components including plugins, themes, staging websites and any other related data.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 
 ### Example
 
@@ -109,6 +110,56 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deleteWordPressInstallationV2()`
+
+```php
+deleteWordPressInstallationV2($username, $software, $wordPressV1InstallationsDeleteInstallationRequest): \Hostinger\Model\HostingV1JobsAcceptedJobResource
+```
+
+Delete WordPress installation
+
+Delete the specified WordPress installation, with optional file and database removal. This removes all associated components including plugins, themes, staging websites and any other related data.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the deletion is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deletion of the same installation is already queued or running. Poll that job until it finishes, then retry the request.  The deletion job fails if another change to the installation, such as a core update, is still running. Wait for that job to finish, then retry the deletion.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\WordPressInstallationsApi(config: $config);
+$username = u123456789; // string
+$software = 1232456789; // string | WordPress installation (software) identifier
+$wordPressV1InstallationsDeleteInstallationRequest = new \Hostinger\Model\WordPressV1InstallationsDeleteInstallationRequest(); // \Hostinger\Model\WordPressV1InstallationsDeleteInstallationRequest
+
+try {
+    $result = $apiInstance->deleteWordPressInstallationV2($username, $software, $wordPressV1InstallationsDeleteInstallationRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WordPressInstallationsApi->deleteWordPressInstallationV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **software** | **string**| WordPress installation (software) identifier | |
+| **wordPressV1InstallationsDeleteInstallationRequest** | [**\Hostinger\Model\WordPressV1InstallationsDeleteInstallationRequest**](../Model/WordPressV1InstallationsDeleteInstallationRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

@@ -5,16 +5,20 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**activateWordPressPluginV1()**](WordPressPluginsApi.md#activateWordPressPluginV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate | Activate WordPress plugin |
+| [**activateWordPressPluginV2()**](WordPressPluginsApi.md#activateWordPressPluginV2) | **POST** /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate | Activate WordPress plugin |
 | [**checkIfWooCommerceIsInstalledV1()**](WordPressPluginsApi.md#checkIfWooCommerceIsInstalledV1) | **GET** /api/hosting/v1/wordpress/plugins/is-woocommerce-installed | Check if WooCommerce is installed |
 | [**deactivateWordPressPluginV1()**](WordPressPluginsApi.md#deactivateWordPressPluginV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/deactivate | Deactivate WordPress plugin |
 | [**deployWordPressPluginV1()**](WordPressPluginsApi.md#deployWordPressPluginV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy | Deploy WordPress plugin |
+| [**deployWordPressPluginV2()**](WordPressPluginsApi.md#deployWordPressPluginV2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy | Deploy WordPress plugin |
 | [**installWordPressPluginsV1()**](WordPressPluginsApi.md#installWordPressPluginsV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install | Install WordPress plugins |
 | [**listAvailableWordPressPluginsV1()**](WordPressPluginsApi.md#listAvailableWordPressPluginsV1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/available | List available WordPress plugins |
 | [**listInstalledWordPressPluginsV1()**](WordPressPluginsApi.md#listInstalledWordPressPluginsV1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins | List installed WordPress plugins |
 | [**listSuggestedWordPressPluginsV1()**](WordPressPluginsApi.md#listSuggestedWordPressPluginsV1) | **GET** /api/hosting/v1/wordpress/plugins/suggested | List suggested WordPress plugins |
 | [**searchWordPressPluginsV1()**](WordPressPluginsApi.md#searchWordPressPluginsV1) | **GET** /api/hosting/v1/wordpress/plugins | Search WordPress plugins |
 | [**uninstallWordPressPluginsV1()**](WordPressPluginsApi.md#uninstallWordPressPluginsV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall | Uninstall WordPress plugins |
+| [**uninstallWordPressPluginsV2()**](WordPressPluginsApi.md#uninstallWordPressPluginsV2) | **POST** /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall | Uninstall WordPress plugins |
 | [**updateHostingerWordPressPluginV1()**](WordPressPluginsApi.md#updateHostingerWordPressPluginV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update | Update Hostinger WordPress plugin |
+| [**updateHostingerWordPressPluginV2()**](WordPressPluginsApi.md#updateHostingerWordPressPluginV2) | **POST** /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update | Update Hostinger WordPress plugin |
 | [**updateWordPressPluginsV1()**](WordPressPluginsApi.md#updateWordPressPluginsV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/update | Update WordPress plugins |
 
 
@@ -26,7 +30,7 @@ activateWordPressPluginV1($username, $software, $wordPressV1PluginsActivatePlugi
 
 Activate WordPress plugin
 
-Activate an installed plugin on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: a successful response only means the activation job has been queued.
+Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.  Activate an installed plugin on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: a successful response only means the activation job has been queued.
 
 ### Example
 
@@ -63,6 +67,56 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `activateWordPressPluginV2()`
+
+```php
+activateWordPressPluginV2($username, $software, $wordPressV1PluginsActivatePluginRequest): \Hostinger\Model\HostingV1JobsAcceptedJobResource
+```
+
+Activate WordPress plugin
+
+Activate an installed plugin on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the activation is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an activation of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\WordPressPluginsApi(config: $config);
+$username = u123456789; // string
+$software = 1232456789; // string | WordPress installation (software) identifier
+$wordPressV1PluginsActivatePluginRequest = new \Hostinger\Model\WordPressV1PluginsActivatePluginRequest(); // \Hostinger\Model\WordPressV1PluginsActivatePluginRequest
+
+try {
+    $result = $apiInstance->activateWordPressPluginV2($username, $software, $wordPressV1PluginsActivatePluginRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WordPressPluginsApi->activateWordPressPluginV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **software** | **string**| WordPress installation (software) identifier | |
+| **wordPressV1PluginsActivatePluginRequest** | [**\Hostinger\Model\WordPressV1PluginsActivatePluginRequest**](../Model/WordPressV1PluginsActivatePluginRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -172,7 +226,7 @@ deployWordPressPluginV1($username, $domain, $wordPressV1PluginsDeployPluginReque
 
 Deploy WordPress plugin
 
-Deploy a WordPress plugin from an already uploaded directory.  This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory. The plugin will be activated and made available in the WordPress admin panel.
+Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.  Deploy a WordPress plugin from an already uploaded directory.  This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory. The plugin will be activated and made available in the WordPress admin panel.
 
 ### Example
 
@@ -209,6 +263,56 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deployWordPressPluginV2()`
+
+```php
+deployWordPressPluginV2($username, $domain, $wordPressV1PluginsDeployPluginRequest): \Hostinger\Model\HostingV1JobsAcceptedJobResource
+```
+
+Deploy WordPress plugin
+
+Deploy a WordPress plugin from an already uploaded directory.  This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory. The plugin will be activated and made available in the WordPress admin panel.  This operation is asynchronous: the 202 response means the deploy is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deploy of the same plugin to the same website is already queued or running. Poll that job until it finishes, then retry the request.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\WordPressPluginsApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$wordPressV1PluginsDeployPluginRequest = new \Hostinger\Model\WordPressV1PluginsDeployPluginRequest(); // \Hostinger\Model\WordPressV1PluginsDeployPluginRequest
+
+try {
+    $result = $apiInstance->deployWordPressPluginV2($username, $domain, $wordPressV1PluginsDeployPluginRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WordPressPluginsApi->deployWordPressPluginV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **wordPressV1PluginsDeployPluginRequest** | [**\Hostinger\Model\WordPressV1PluginsDeployPluginRequest**](../Model/WordPressV1PluginsDeployPluginRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -462,7 +566,7 @@ uninstallWordPressPluginsV1($username, $software, $wordPressV1PluginsUninstallPl
 
 Uninstall WordPress plugins
 
-Uninstall one or more plugins from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: a successful response only means the uninstall job has been queued.
+Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.  Uninstall one or more plugins from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: a successful response only means the uninstall job has been queued.
 
 ### Example
 
@@ -504,6 +608,56 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `uninstallWordPressPluginsV2()`
+
+```php
+uninstallWordPressPluginsV2($username, $software, $wordPressV1PluginsUninstallPluginsRequest): \Hostinger\Model\HostingV1JobsAcceptedJobResource
+```
+
+Uninstall WordPress plugins
+
+Uninstall one or more plugins from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the uninstall is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an uninstall of the same set of plugins on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\WordPressPluginsApi(config: $config);
+$username = u123456789; // string
+$software = 1232456789; // string | WordPress installation (software) identifier
+$wordPressV1PluginsUninstallPluginsRequest = new \Hostinger\Model\WordPressV1PluginsUninstallPluginsRequest(); // \Hostinger\Model\WordPressV1PluginsUninstallPluginsRequest
+
+try {
+    $result = $apiInstance->uninstallWordPressPluginsV2($username, $software, $wordPressV1PluginsUninstallPluginsRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WordPressPluginsApi->uninstallWordPressPluginsV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **software** | **string**| WordPress installation (software) identifier | |
+| **wordPressV1PluginsUninstallPluginsRequest** | [**\Hostinger\Model\WordPressV1PluginsUninstallPluginsRequest**](../Model/WordPressV1PluginsUninstallPluginsRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `updateHostingerWordPressPluginV1()`
 
 ```php
@@ -512,7 +666,7 @@ updateHostingerWordPressPluginV1($username, $software, $wordPressV1PluginsUpdate
 
 Update Hostinger WordPress plugin
 
-Update a Hostinger plugin to its latest version on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: a successful response only means the update job has been queued.
+Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update` instead.  Update a Hostinger plugin to its latest version on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: a successful response only means the update job has been queued.
 
 ### Example
 
@@ -549,6 +703,56 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateHostingerWordPressPluginV2()`
+
+```php
+updateHostingerWordPressPluginV2($username, $software, $wordPressV1PluginsUpdateHostingerPluginRequest): \Hostinger\Model\HostingV1JobsAcceptedJobResource
+```
+
+Update Hostinger WordPress plugin
+
+Update a Hostinger plugin to its latest version on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the update is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an update of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\WordPressPluginsApi(config: $config);
+$username = u123456789; // string
+$software = 1232456789; // string | WordPress installation (software) identifier
+$wordPressV1PluginsUpdateHostingerPluginRequest = new \Hostinger\Model\WordPressV1PluginsUpdateHostingerPluginRequest(); // \Hostinger\Model\WordPressV1PluginsUpdateHostingerPluginRequest
+
+try {
+    $result = $apiInstance->updateHostingerWordPressPluginV2($username, $software, $wordPressV1PluginsUpdateHostingerPluginRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WordPressPluginsApi->updateHostingerWordPressPluginV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **software** | **string**| WordPress installation (software) identifier | |
+| **wordPressV1PluginsUpdateHostingerPluginRequest** | [**\Hostinger\Model\WordPressV1PluginsUpdateHostingerPluginRequest**](../Model/WordPressV1PluginsUpdateHostingerPluginRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

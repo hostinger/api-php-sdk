@@ -8,6 +8,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**createWebsiteSubdomainV1()**](HostingDomainsApi.md#createWebsiteSubdomainV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains | Create website subdomain |
 | [**deleteWebsiteParkedDomainV1()**](HostingDomainsApi.md#deleteWebsiteParkedDomainV1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/parked-domains/{parkedDomain} | Delete website parked domain |
 | [**deleteWebsiteSubdomainV1()**](HostingDomainsApi.md#deleteWebsiteSubdomainV1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains/{subdomain} | Delete website subdomain |
+| [**deleteWebsiteSubdomainV2()**](HostingDomainsApi.md#deleteWebsiteSubdomainV2) | **DELETE** /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain} | Delete website subdomain |
 | [**generateAFreeSubdomainV1()**](HostingDomainsApi.md#generateAFreeSubdomainV1) | **POST** /api/hosting/v1/domains/free-subdomains | Generate a free subdomain |
 | [**listWebsiteParkedDomainsV1()**](HostingDomainsApi.md#listWebsiteParkedDomainsV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/parked-domains | List website parked domains |
 | [**listWebsiteSubdomainsV1()**](HostingDomainsApi.md#listWebsiteSubdomainsV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains | List website subdomains |
@@ -172,7 +173,7 @@ deleteWebsiteSubdomainV1($username, $domain, $subdomain): \Hostinger\Model\Commo
 
 Delete website subdomain
 
-Delete an existing subdomain from the selected website.  Use this endpoint to remove subdomains that are no longer needed.
+Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain}` instead.  Delete an existing subdomain from the selected website.  Use this endpoint to remove subdomains that are no longer needed.
 
 ### Example
 
@@ -209,6 +210,56 @@ try {
 ### Return type
 
 [**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deleteWebsiteSubdomainV2()`
+
+```php
+deleteWebsiteSubdomainV2($username, $domain, $subdomain): \Hostinger\Model\HostingV1JobsAcceptedJobResource
+```
+
+Delete website subdomain
+
+Delete an existing subdomain from the selected website.  Use this endpoint to remove subdomains that are no longer needed.  This operation is asynchronous: the 202 response means the deletion is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deletion of the same subdomain is already queued or running. Poll that job until it finishes, then retry the request.  Deleting a subdomain that does not exist also ends as `succeeded`. Check List website subdomains first if the name may be wrong.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingDomainsApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$subdomain = blog; // string
+
+try {
+    $result = $apiInstance->deleteWebsiteSubdomainV2($username, $domain, $subdomain);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingDomainsApi->deleteWebsiteSubdomainV2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **subdomain** | **string**|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1JobsAcceptedJobResource**](../Model/HostingV1JobsAcceptedJobResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
