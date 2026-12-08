@@ -6,6 +6,9 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | ------------- | ------------- | ------------- |
 | [**getApplicationSettingsV1()**](ManagedAppsApplicationsApi.md#getApplicationSettingsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings |
 | [**listApplicationsV1()**](ManagedAppsApplicationsApi.md#listApplicationsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications |
+| [**restartApplicationV1()**](ManagedAppsApplicationsApi.md#restartApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application |
+| [**startApplicationV1()**](ManagedAppsApplicationsApi.md#startApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application |
+| [**stopApplicationV1()**](ManagedAppsApplicationsApi.md#stopApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application |
 
 
 ## `getApplicationSettingsV1()`
@@ -97,6 +100,150 @@ try {
 ### Return type
 
 [**\Hostinger\Model\ManagedAppsV1ApplicationApplicationResource[]**](../Model/ManagedAppsV1ApplicationApplicationResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `restartApplicationV1()`
+
+```php
+restartApplicationV1($virtualMachineId, $projectName): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Restart application
+
+Restart an installed app's containers on its virtual machine. The containers are kept, so changes to the .env or images are not applied; save the settings or update the app for that. The virtual machine must be running.  The action finishes once the app is ready to use, which can take a few minutes. Follow it with the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsApplicationsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$projectName = openclaw-x7k2; // string | Docker Compose project name of the installed app
+
+try {
+    $result = $apiInstance->restartApplicationV1($virtualMachineId, $projectName);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsApplicationsApi->restartApplicationV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **projectName** | **string**| Docker Compose project name of the installed app | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `startApplicationV1()`
+
+```php
+startApplicationV1($virtualMachineId, $projectName): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Start application
+
+Start an installed app's stopped containers on its virtual machine. The virtual machine must be running.  The action finishes once the app is ready to use, which can take a few minutes. Follow it with the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsApplicationsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$projectName = openclaw-x7k2; // string | Docker Compose project name of the installed app
+
+try {
+    $result = $apiInstance->startApplicationV1($virtualMachineId, $projectName);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsApplicationsApi->startApplicationV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **projectName** | **string**| Docker Compose project name of the installed app | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `stopApplicationV1()`
+
+```php
+stopApplicationV1($virtualMachineId, $projectName): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Stop application
+
+Stop an installed app's containers on its virtual machine. Files, the .env and data volumes are kept, and a stopped app stays stopped when the virtual machine restarts. The virtual machine must be running.  Follow the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsApplicationsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$projectName = openclaw-x7k2; // string | Docker Compose project name of the installed app
+
+try {
+    $result = $apiInstance->stopApplicationV1($virtualMachineId, $projectName);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsApplicationsApi->stopApplicationV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **projectName** | **string**| Docker Compose project name of the installed app | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
