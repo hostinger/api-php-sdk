@@ -8,6 +8,9 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**getVirtualMachineMetricsV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineMetricsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics |
 | [**getVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine |
 | [**listVirtualMachinesV1()**](ManagedAppsVirtualMachinesApi.md#listVirtualMachinesV1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines |
+| [**powerOnVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#powerOnVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine |
+| [**rebootVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#rebootVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Reboot virtual machine |
+| [**setVirtualMachineRootPasswordV1()**](ManagedAppsVirtualMachinesApi.md#setVirtualMachineRootPasswordV1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password |
 | [**setupVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#setupVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine |
 
 
@@ -191,6 +194,146 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**\Hostinger\Model\ManagedAppsV1VirtualMachineVirtualMachineResource[]**](../Model/ManagedAppsV1VirtualMachineVirtualMachineResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `powerOnVirtualMachineV1()`
+
+```php
+powerOnVirtualMachineV1($virtualMachineId): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Power on virtual machine
+
+Start a stopped Managed apps virtual machine. Its apps start with it.  Returns the start action. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+
+try {
+    $result = $apiInstance->powerOnVirtualMachineV1($virtualMachineId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->powerOnVirtualMachineV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `rebootVirtualMachineV1()`
+
+```php
+rebootVirtualMachineV1($virtualMachineId): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Reboot virtual machine
+
+Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first, so work they have not saved is lost. A stopped virtual machine is started.  Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+
+try {
+    $result = $apiInstance->rebootVirtualMachineV1($virtualMachineId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->rebootVirtualMachineV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `setVirtualMachineRootPasswordV1()`
+
+```php
+setVirtualMachineRootPasswordV1($virtualMachineId, $managedAppsV1VirtualMachineRootPasswordUpdateRequest): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Set virtual machine root password
+
+Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running. A password that does not meet the rules, or that appears in known data leaks, is refused before anything changes.  Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$managedAppsV1VirtualMachineRootPasswordUpdateRequest = new \Hostinger\Model\ManagedAppsV1VirtualMachineRootPasswordUpdateRequest(); // \Hostinger\Model\ManagedAppsV1VirtualMachineRootPasswordUpdateRequest
+
+try {
+    $result = $apiInstance->setVirtualMachineRootPasswordV1($virtualMachineId, $managedAppsV1VirtualMachineRootPasswordUpdateRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->setVirtualMachineRootPasswordV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **managedAppsV1VirtualMachineRootPasswordUpdateRequest** | [**\Hostinger\Model\ManagedAppsV1VirtualMachineRootPasswordUpdateRequest**](../Model/ManagedAppsV1VirtualMachineRootPasswordUpdateRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
