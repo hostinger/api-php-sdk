@@ -260,12 +260,12 @@ try {
 ## `listFormsV1()`
 
 ```php
-listFormsV1($profileUuid, $page, $perPage, $status): \Hostinger\Model\ReachListFormsV1200Response
+listFormsV1($profileUuid, $page, $perPage, $status, $type): \Hostinger\Model\ReachListFormsV1200Response
 ```
 
 List forms
 
-Get a paginated list of the signup forms in a profile.  Each form carries a reference to the template that renders it. Get the form details for a directly usable template URL and for the tags the form puts on the contacts it captures.
+Get a paginated list of the signup forms in a profile.  Each form carries a reference to the template that renders it. Get the form details for a directly usable template URL and for the tags the form puts on the contacts it captures.  Inline forms are listed by default. Set `type` to `popup` to list popups instead, with each popup's `variant` and the `websites` it shows on.
 
 ### Example
 
@@ -283,9 +283,10 @@ $profileUuid = 550e8400-e09b-41d4-a716-400055000000; // string | Profile uuid pa
 $page = 1; // int | Page number
 $perPage = 25; // int | Number of items per page
 $status = 'status_example'; // string | Return only forms with this status.
+$type = 'form'; // string | Return only forms of this type. Defaults to `form`.
 
 try {
-    $result = $apiInstance->listFormsV1($profileUuid, $page, $perPage, $status);
+    $result = $apiInstance->listFormsV1($profileUuid, $page, $perPage, $status, $type);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReachFormsApi->listFormsV1: ', $e->getMessage(), PHP_EOL;
@@ -300,6 +301,7 @@ try {
 | **page** | **int**| Page number | [optional] |
 | **perPage** | **int**| Number of items per page | [optional] [default to 25] |
 | **status** | **string**| Return only forms with this status. | [optional] |
+| **type** | **string**| Return only forms of this type. Defaults to &#x60;form&#x60;. | [optional] [default to &#39;form&#39;] |
 
 ### Return type
 
