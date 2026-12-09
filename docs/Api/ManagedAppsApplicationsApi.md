@@ -5,6 +5,8 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**deleteApplicationV1()**](ManagedAppsApplicationsApi.md#deleteApplicationV1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application |
+| [**getApplicationContainersV1()**](ManagedAppsApplicationsApi.md#getApplicationContainersV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers | Get application containers |
+| [**getApplicationLogsV1()**](ManagedAppsApplicationsApi.md#getApplicationLogsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs | Get application logs |
 | [**getApplicationSettingsV1()**](ManagedAppsApplicationsApi.md#getApplicationSettingsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings |
 | [**listApplicationsV1()**](ManagedAppsApplicationsApi.md#listApplicationsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications |
 | [**restartApplicationV1()**](ManagedAppsApplicationsApi.md#restartApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application |
@@ -57,6 +59,102 @@ try {
 ### Return type
 
 [**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getApplicationContainersV1()`
+
+```php
+getApplicationContainersV1($virtualMachineId, $projectName): \Hostinger\Model\ManagedAppsV1ApplicationContainerResource[]
+```
+
+Get application containers
+
+Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`. The main service decides whether the app is ready; other services never fail an app action. The virtual machine must be running.  Use this endpoint to find which service keeps an app from working.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsApplicationsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$projectName = openclaw-x7k2; // string | Docker Compose project name of the installed app
+
+try {
+    $result = $apiInstance->getApplicationContainersV1($virtualMachineId, $projectName);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsApplicationsApi->getApplicationContainersV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **projectName** | **string**| Docker Compose project name of the installed app | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ApplicationContainerResource[]**](../Model/ManagedAppsV1ApplicationContainerResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getApplicationLogsV1()`
+
+```php
+getApplicationLogsV1($virtualMachineId, $projectName): \Hostinger\Model\ManagedAppsV1ApplicationLogResource[]
+```
+
+Get application logs
+
+Read the last 300 log lines of every container of an installed app, grouped by container and oldest first. When the logs are too large, a container keeps only its most recent lines behind a truncation notice; when Docker could not read them, an `[error]` item says why. The virtual machine must be running.  Use this endpoint to find out why an app does not start or misbehaves.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsApplicationsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$projectName = openclaw-x7k2; // string | Docker Compose project name of the installed app
+
+try {
+    $result = $apiInstance->getApplicationLogsV1($virtualMachineId, $projectName);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsApplicationsApi->getApplicationLogsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **projectName** | **string**| Docker Compose project name of the installed app | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ApplicationLogResource[]**](../Model/ManagedAppsV1ApplicationLogResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

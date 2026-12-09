@@ -364,6 +364,8 @@ Class | Method | HTTP request | Description
 *ManagedAppsActionsApi* | [**getActionV1**](docs/Api/ManagedAppsActionsApi.md#getactionv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} | Get action
 *ManagedAppsActionsApi* | [**listActionsV1**](docs/Api/ManagedAppsActionsApi.md#listactionsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions | List actions
 *ManagedAppsApplicationsApi* | [**deleteApplicationV1**](docs/Api/ManagedAppsApplicationsApi.md#deleteapplicationv1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application
+*ManagedAppsApplicationsApi* | [**getApplicationContainersV1**](docs/Api/ManagedAppsApplicationsApi.md#getapplicationcontainersv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers | Get application containers
+*ManagedAppsApplicationsApi* | [**getApplicationLogsV1**](docs/Api/ManagedAppsApplicationsApi.md#getapplicationlogsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs | Get application logs
 *ManagedAppsApplicationsApi* | [**getApplicationSettingsV1**](docs/Api/ManagedAppsApplicationsApi.md#getapplicationsettingsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings
 *ManagedAppsApplicationsApi* | [**listApplicationsV1**](docs/Api/ManagedAppsApplicationsApi.md#listapplicationsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications
 *ManagedAppsApplicationsApi* | [**restartApplicationV1**](docs/Api/ManagedAppsApplicationsApi.md#restartapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application
@@ -1019,6 +1021,9 @@ Class | Method | HTTP request | Description
 - [ManagedAppsV1ActionActionResource](docs/Model/ManagedAppsV1ActionActionResource.md)
 - [ManagedAppsV1ApplicationApplicationResource](docs/Model/ManagedAppsV1ApplicationApplicationResource.md)
 - [ManagedAppsV1ApplicationApplicationSettingsResource](docs/Model/ManagedAppsV1ApplicationApplicationSettingsResource.md)
+- [ManagedAppsV1ApplicationContainerResource](docs/Model/ManagedAppsV1ApplicationContainerResource.md)
+- [ManagedAppsV1ApplicationLogEntryResource](docs/Model/ManagedAppsV1ApplicationLogEntryResource.md)
+- [ManagedAppsV1ApplicationLogResource](docs/Model/ManagedAppsV1ApplicationLogResource.md)
 - [ManagedAppsV1ApplicationSaveSettingsRequest](docs/Model/ManagedAppsV1ApplicationSaveSettingsRequest.md)
 - [ManagedAppsV1CatalogCatalogApplicationDetailsResource](docs/Model/ManagedAppsV1CatalogCatalogApplicationDetailsResource.md)
 - [ManagedAppsV1CatalogCatalogApplicationResource](docs/Model/ManagedAppsV1CatalogCatalogApplicationResource.md)
