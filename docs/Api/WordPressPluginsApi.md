@@ -80,7 +80,7 @@ activateWordPressPluginV2($username, $software, $wordPressV1PluginsActivatePlugi
 
 Activate WordPress plugin
 
-Activate an installed plugin on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the activation is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an activation of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+Activate an installed plugin on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the activation is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an activation of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -276,7 +276,7 @@ deployWordPressPluginV2($username, $domain, $wordPressV1PluginsDeployPluginReque
 
 Deploy WordPress plugin
 
-Deploy a WordPress plugin from an already uploaded directory.  This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory. The plugin will be activated and made available in the WordPress admin panel.  This operation is asynchronous: the 202 response means the deploy is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deploy of the same plugin to the same website is already queued or running. Poll that job until it finishes, then retry the request.
+Deploy a WordPress plugin from an already uploaded directory.  This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory. The plugin will be activated and made available in the WordPress admin panel.  This operation is asynchronous: the 202 response means the deploy is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deploy of the same plugin to the same website is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -616,7 +616,7 @@ uninstallWordPressPluginsV2($username, $software, $wordPressV1PluginsUninstallPl
 
 Uninstall WordPress plugins
 
-Uninstall one or more plugins from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the uninstall is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an uninstall of the same set of plugins on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+Uninstall one or more plugins from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the uninstall is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an uninstall of the same set of plugins on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -716,7 +716,7 @@ updateHostingerWordPressPluginV2($username, $software, $wordPressV1PluginsUpdate
 
 Update Hostinger WordPress plugin
 
-Update a Hostinger plugin to its latest version on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the update is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an update of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+Update a Hostinger plugin to its latest version on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the update is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an update of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 

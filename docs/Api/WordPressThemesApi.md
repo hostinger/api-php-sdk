@@ -123,7 +123,7 @@ deployWordPressThemeV2($username, $domain, $wordPressV1ThemesDeployThemeRequest)
 
 Deploy WordPress theme
 
-Deploy a WordPress theme from an already uploaded directory.  This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory. The theme can be optionally activated after deployment.  This operation is asynchronous: the 202 response means the deploy is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deploy of the same theme to the same website is already queued or running. Poll that job until it finishes, then retry the request.
+Deploy a WordPress theme from an already uploaded directory.  This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory. The theme can be optionally activated after deployment.  This operation is asynchronous: the 202 response means the deploy is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deploy of the same theme to the same website is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -369,7 +369,7 @@ uninstallWordPressThemesV2($username, $software, $wordPressV1ThemesUninstallThem
 
 Uninstall WordPress themes
 
-Uninstall one or more themes from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the uninstall is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an uninstall of the same set of themes on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+Uninstall one or more themes from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the uninstall is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an uninstall of the same set of themes on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
