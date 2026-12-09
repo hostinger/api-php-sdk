@@ -7,8 +7,10 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**deleteGitAutoDeploymentSettingsV1()**](HostingGitApi.md#deleteGitAutoDeploymentSettingsV1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Delete Git auto-deployment settings |
 | [**deployWebsiteGitRepositoryV1()**](HostingGitApi.md#deployWebsiteGitRepositoryV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories/deploy | Deploy website Git repository |
 | [**generateGitSSHKeyV1()**](HostingGitApi.md#generateGitSSHKeyV1) | **POST** /api/hosting/v1/accounts/{username}/git/ssh-key | Generate Git SSH key |
+| [**getGitAutoDeploymentLogsV1()**](HostingGitApi.md#getGitAutoDeploymentLogsV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs | Get Git auto-deployment logs |
 | [**getGitAutoDeploymentSettingsV1()**](HostingGitApi.md#getGitAutoDeploymentSettingsV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Get Git auto-deployment settings |
 | [**getGitSSHPublicKeyV1()**](HostingGitApi.md#getGitSSHPublicKeyV1) | **GET** /api/hosting/v1/accounts/{username}/git/ssh-key | Get Git SSH public key |
+| [**listGitAutoDeploymentsV1()**](HostingGitApi.md#listGitAutoDeploymentsV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments | List Git auto-deployments |
 | [**listGitInstallationRepositoriesV1()**](HostingGitApi.md#listGitInstallationRepositoriesV1) | **GET** /api/hosting/v1/git/installations/{uuid}/repositories | List Git installation repositories |
 | [**listGitInstallationsV1()**](HostingGitApi.md#listGitInstallationsV1) | **GET** /api/hosting/v1/git/installations | List Git installations |
 | [**listWebsiteGitRepositoriesV1()**](HostingGitApi.md#listWebsiteGitRepositoriesV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories | List website Git repositories |
@@ -159,6 +161,56 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getGitAutoDeploymentLogsV1()`
+
+```php
+getGitAutoDeploymentLogsV1($username, $domain, $uuid): \Hostinger\Model\HostingV1GitGitAutoDeploymentLogsResource
+```
+
+Get Git auto-deployment logs
+
+Returns the log of a Git auto-deployment from `List Git auto-deployments`. Read it when a deployment failed to see which step broke. `logs` is null when no log is available for the deployment.  Returns 404 when the deployment does not belong to the website. Limited to 30 calls per minute (429 above that). To wait for a deployment, poll `List Git auto-deployments` and read the log once `state` is `failed`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$uuid = 019da87a-290a-711e-8c46-522c2c20dd4e; // string | Auto-deployment UUID from `List Git auto-deployments`
+
+try {
+    $result = $apiInstance->getGitAutoDeploymentLogsV1($username, $domain, $uuid);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingGitApi->getGitAutoDeploymentLogsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **uuid** | **string**| Auto-deployment UUID from &#x60;List Git auto-deployments&#x60; | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1GitGitAutoDeploymentLogsResource**](../Model/HostingV1GitGitAutoDeploymentLogsResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getGitAutoDeploymentSettingsV1()`
 
 ```php
@@ -248,6 +300,60 @@ try {
 ### Return type
 
 [**\Hostinger\Model\HostingV1GitGitSshKeyResource**](../Model/HostingV1GitGitSshKeyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listGitAutoDeploymentsV1()`
+
+```php
+listGitAutoDeploymentsV1($username, $domain, $page, $perPage, $states): \Hostinger\Model\HostingListGitAutoDeploymentsV1200Response
+```
+
+List Git auto-deployments
+
+Lists the Git auto-deployments of the website, newest first. Saving the auto-deployment settings with `is_enabled` true starts one, and so does every push to the configured branch. A deployment is listed once it starts, which can take a few minutes.  `state` is `deploying`, then `completed` or `failed` with `error_message`; `Get Git auto-deployment logs` returns its log. Match a push by `details.commit.hash`. A deployment started by saving the settings has no commit: match it by `created_at`.  Node.js websites, including headless ones with build settings, and Website Builder websites get no auto-deployments. On Node.js a push starts a build instead: see `List NodeJS builds`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$page = 1; // int | Page number
+$perPage = 25; // int | Number of items per page
+$states = ["deploying","failed"]; // string[] | Only deployments in these states. Accepts a comma-separated list.
+
+try {
+    $result = $apiInstance->listGitAutoDeploymentsV1($username, $domain, $page, $perPage, $states);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingGitApi->listGitAutoDeploymentsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **page** | **int**| Page number | [optional] |
+| **perPage** | **int**| Number of items per page | [optional] [default to 25] |
+| **states** | [**string[]**](../Model/string.md)| Only deployments in these states. Accepts a comma-separated list. | [optional] |
+
+### Return type
+
+[**\Hostinger\Model\HostingListGitAutoDeploymentsV1200Response**](../Model/HostingListGitAutoDeploymentsV1200Response.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -403,7 +509,7 @@ updateGitAutoDeploymentSettingsV1($username, $domain, $hostingV1GitUpdateGitAuto
 
 Update Git auto-deployment settings
 
-Creates or replaces the Git auto-deployment settings of the website: repository, branch, the directory under the document root to deploy into, and `is_enabled`. Send the full set; `is_enabled` defaults to true and `directory` to the document root. `installation_uuid` must be an installation from `List Git installations` that belongs to the same customer as the website.  For PHP and static websites, saving with `is_enabled` true deploys the branch right away and every later push to that branch deploys again. For Node.js and Website Builder websites saving does not clone anything. On a Node.js website start the first deploy with `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build settings stored for the website.
+Creates or replaces the Git auto-deployment settings of the website: repository, branch, the directory under the document root to deploy into, and `is_enabled`. Send the full set; `is_enabled` defaults to true and `directory` to the document root. `installation_uuid` must be an installation from `List Git installations` that belongs to the same customer as the website.  For PHP and static websites, saving with `is_enabled` true deploys the branch right away and every later push to that branch deploys again. Follow each deployment with `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone anything. On a Node.js website start the first deploy with `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build settings stored for the website.
 
 ### Example
 

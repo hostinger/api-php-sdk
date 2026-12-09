@@ -1,6 +1,6 @@
 {
     "name": "hostinger/api-php-sdk",
-    "version": "6.17.2",
+    "version": "6.18.0",
     "description": "Hostinger API PHP SDK",
     "keywords": [
         "hostinger",

@@ -280,8 +280,10 @@ Class | Method | HTTP request | Description
 *HostingGitApi* | [**deleteGitAutoDeploymentSettingsV1**](docs/Api/HostingGitApi.md#deletegitautodeploymentsettingsv1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Delete Git auto-deployment settings
 *HostingGitApi* | [**deployWebsiteGitRepositoryV1**](docs/Api/HostingGitApi.md#deploywebsitegitrepositoryv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories/deploy | Deploy website Git repository
 *HostingGitApi* | [**generateGitSSHKeyV1**](docs/Api/HostingGitApi.md#generategitsshkeyv1) | **POST** /api/hosting/v1/accounts/{username}/git/ssh-key | Generate Git SSH key
+*HostingGitApi* | [**getGitAutoDeploymentLogsV1**](docs/Api/HostingGitApi.md#getgitautodeploymentlogsv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs | Get Git auto-deployment logs
 *HostingGitApi* | [**getGitAutoDeploymentSettingsV1**](docs/Api/HostingGitApi.md#getgitautodeploymentsettingsv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Get Git auto-deployment settings
 *HostingGitApi* | [**getGitSSHPublicKeyV1**](docs/Api/HostingGitApi.md#getgitsshpublickeyv1) | **GET** /api/hosting/v1/accounts/{username}/git/ssh-key | Get Git SSH public key
+*HostingGitApi* | [**listGitAutoDeploymentsV1**](docs/Api/HostingGitApi.md#listgitautodeploymentsv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments | List Git auto-deployments
 *HostingGitApi* | [**listGitInstallationRepositoriesV1**](docs/Api/HostingGitApi.md#listgitinstallationrepositoriesv1) | **GET** /api/hosting/v1/git/installations/{uuid}/repositories | List Git installation repositories
 *HostingGitApi* | [**listGitInstallationsV1**](docs/Api/HostingGitApi.md#listgitinstallationsv1) | **GET** /api/hosting/v1/git/installations | List Git installations
 *HostingGitApi* | [**listWebsiteGitRepositoriesV1**](docs/Api/HostingGitApi.md#listwebsitegitrepositoriesv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories | List website Git repositories
@@ -873,6 +875,7 @@ Class | Method | HTTP request | Description
 - [HorizonsV1WebsitesWebsiteResource](docs/Model/HorizonsV1WebsitesWebsiteResource.md)
 - [HorizonsV1WebsitesWebsiteUrlResource](docs/Model/HorizonsV1WebsitesWebsiteUrlResource.md)
 - [HostingListAccountDatabasesV1200Response](docs/Model/HostingListAccountDatabasesV1200Response.md)
+- [HostingListGitAutoDeploymentsV1200Response](docs/Model/HostingListGitAutoDeploymentsV1200Response.md)
 - [HostingListNodeJSBuildsV1200Response](docs/Model/HostingListNodeJSBuildsV1200Response.md)
 - [HostingListOrdersV1200Response](docs/Model/HostingListOrdersV1200Response.md)
 - [HostingListServiceNoticesV1200Response](docs/Model/HostingListServiceNoticesV1200Response.md)
@@ -917,6 +920,9 @@ Class | Method | HTTP request | Description
 - [HostingV1FilesGenerateUploadUrlRequest](docs/Model/HostingV1FilesGenerateUploadUrlRequest.md)
 - [HostingV1FilesUploadUrlResource](docs/Model/HostingV1FilesUploadUrlResource.md)
 - [HostingV1GitDeployWebsiteGitRepositoryRequest](docs/Model/HostingV1GitDeployWebsiteGitRepositoryRequest.md)
+- [HostingV1GitGitAutoDeploymentDetailsResource](docs/Model/HostingV1GitGitAutoDeploymentDetailsResource.md)
+- [HostingV1GitGitAutoDeploymentLogsResource](docs/Model/HostingV1GitGitAutoDeploymentLogsResource.md)
+- [HostingV1GitGitAutoDeploymentResource](docs/Model/HostingV1GitGitAutoDeploymentResource.md)
 - [HostingV1GitGitAutoDeploymentSettingsResource](docs/Model/HostingV1GitGitAutoDeploymentSettingsResource.md)
 - [HostingV1GitGitCommitAuthorResource](docs/Model/HostingV1GitGitCommitAuthorResource.md)
 - [HostingV1GitGitCommitResource](docs/Model/HostingV1GitGitCommitResource.md)
