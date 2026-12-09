@@ -66,7 +66,14 @@ Class | Method | HTTP request | Description
 *AIRouterAPIKeysApi* | [**createAIRouterAPIKeyV1**](docs/Api/AIRouterAPIKeysApi.md#createairouterapikeyv1) | **POST** /api/ai-router/v1/keys | Create AI Router API key
 *AIRouterAPIKeysApi* | [**deleteAIRouterAPIKeyV1**](docs/Api/AIRouterAPIKeysApi.md#deleteairouterapikeyv1) | **DELETE** /api/ai-router/v1/keys/{keyId} | Delete AI Router API key
 *AIRouterAPIKeysApi* | [**getAIRouterAPIKeysV1**](docs/Api/AIRouterAPIKeysApi.md#getairouterapikeysv1) | **GET** /api/ai-router/v1/keys | Get AI Router API keys
+*AIRouterAPIKeysApi* | [**revealAIRouterAPIKeyV1**](docs/Api/AIRouterAPIKeysApi.md#revealairouterapikeyv1) | **GET** /api/ai-router/v1/keys/{keyId}/reveal | Reveal AI Router API key
+*AIRouterAPIKeysApi* | [**rotateAIRouterAPIKeyV1**](docs/Api/AIRouterAPIKeysApi.md#rotateairouterapikeyv1) | **POST** /api/ai-router/v1/keys/{keyId}/rotate | Rotate AI Router API key
 *AIRouterAPIKeysApi* | [**setAIRouterAPIKeyLimitsV1**](docs/Api/AIRouterAPIKeysApi.md#setairouterapikeylimitsv1) | **PATCH** /api/ai-router/v1/keys/{keyId} | Set AI Router API key limits
+*AIRouterBudgetApi* | [**getAIRouterAccountBudgetV1**](docs/Api/AIRouterBudgetApi.md#getairouteraccountbudgetv1) | **GET** /api/ai-router/v1/budget | Get AI Router account budget
+*AIRouterBudgetApi* | [**setAIRouterAccountBudgetV1**](docs/Api/AIRouterBudgetApi.md#setairouteraccountbudgetv1) | **PUT** /api/ai-router/v1/budget | Set AI Router account budget
+*AIRouterModelsApi* | [**getAIRouterModelsV1**](docs/Api/AIRouterModelsApi.md#getairoutermodelsv1) | **GET** /api/ai-router/v1/models | Get AI Router models
+*AIRouterUsageApi* | [**getAIRouterAPIKeyUsageV1**](docs/Api/AIRouterUsageApi.md#getairouterapikeyusagev1) | **GET** /api/ai-router/v1/usage/keys/{keyId} | Get AI Router API key usage
+*AIRouterUsageApi* | [**getAIRouterAccountUsageV1**](docs/Api/AIRouterUsageApi.md#getairouteraccountusagev1) | **GET** /api/ai-router/v1/usage | Get AI Router account usage
 *AgencyHostingCacheApi* | [**clearWebsiteCacheV1**](docs/Api/AgencyHostingCacheApi.md#clearwebsitecachev1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/cache | Clear website cache
 *AgencyHostingCronJobsApi* | [**createWebsiteCronJobV1**](docs/Api/AgencyHostingCronJobsApi.md#createwebsitecronjobv1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/cron-jobs | Create website cron job
 *AgencyHostingCronJobsApi* | [**deleteWebsiteCronJobV1**](docs/Api/AgencyHostingCronJobsApi.md#deletewebsitecronjobv1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/cron-jobs/{uuid} | Delete website cron job
@@ -579,10 +586,19 @@ Class | Method | HTTP request | Description
 
 ## Models
 
+- [AIRouterV1BudgetBudgetResource](docs/Model/AIRouterV1BudgetBudgetResource.md)
+- [AIRouterV1BudgetUpdateRequest](docs/Model/AIRouterV1BudgetUpdateRequest.md)
 - [AIRouterV1KeyKeyResource](docs/Model/AIRouterV1KeyKeyResource.md)
 - [AIRouterV1KeyKeySecretResource](docs/Model/AIRouterV1KeyKeySecretResource.md)
 - [AIRouterV1KeyStoreRequest](docs/Model/AIRouterV1KeyStoreRequest.md)
 - [AIRouterV1KeyUpdateRequest](docs/Model/AIRouterV1KeyUpdateRequest.md)
+- [AIRouterV1ModelModelPricingResource](docs/Model/AIRouterV1ModelModelPricingResource.md)
+- [AIRouterV1ModelModelResource](docs/Model/AIRouterV1ModelModelResource.md)
+- [AIRouterV1UsageShowRequest](docs/Model/AIRouterV1UsageShowRequest.md)
+- [AIRouterV1UsageUsageMetricsResource](docs/Model/AIRouterV1UsageUsageMetricsResource.md)
+- [AIRouterV1UsageUsageStatsBucketResource](docs/Model/AIRouterV1UsageUsageStatsBucketResource.md)
+- [AIRouterV1UsageUsageStatsModelResource](docs/Model/AIRouterV1UsageUsageStatsModelResource.md)
+- [AIRouterV1UsageUsageStatsResource](docs/Model/AIRouterV1UsageUsageStatsResource.md)
 - [AgencyHostingListAgencyPlanWebsitesV1200Response](docs/Model/AgencyHostingListAgencyPlanWebsitesV1200Response.md)
 - [AgencyHostingListDomainsV1200Response](docs/Model/AgencyHostingListDomainsV1200Response.md)
 - [AgencyHostingListOrdersV1200Response](docs/Model/AgencyHostingListOrdersV1200Response.md)

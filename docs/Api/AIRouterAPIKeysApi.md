@@ -7,6 +7,8 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**createAIRouterAPIKeyV1()**](AIRouterAPIKeysApi.md#createAIRouterAPIKeyV1) | **POST** /api/ai-router/v1/keys | Create AI Router API key |
 | [**deleteAIRouterAPIKeyV1()**](AIRouterAPIKeysApi.md#deleteAIRouterAPIKeyV1) | **DELETE** /api/ai-router/v1/keys/{keyId} | Delete AI Router API key |
 | [**getAIRouterAPIKeysV1()**](AIRouterAPIKeysApi.md#getAIRouterAPIKeysV1) | **GET** /api/ai-router/v1/keys | Get AI Router API keys |
+| [**revealAIRouterAPIKeyV1()**](AIRouterAPIKeysApi.md#revealAIRouterAPIKeyV1) | **GET** /api/ai-router/v1/keys/{keyId}/reveal | Reveal AI Router API key |
+| [**rotateAIRouterAPIKeyV1()**](AIRouterAPIKeysApi.md#rotateAIRouterAPIKeyV1) | **POST** /api/ai-router/v1/keys/{keyId}/rotate | Rotate AI Router API key |
 | [**setAIRouterAPIKeyLimitsV1()**](AIRouterAPIKeysApi.md#setAIRouterAPIKeyLimitsV1) | **PATCH** /api/ai-router/v1/keys/{keyId} | Set AI Router API key limits |
 
 
@@ -140,6 +142,98 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**\Hostinger\Model\AIRouterV1KeyKeyResource[]**](../Model/AIRouterV1KeyKeyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `revealAIRouterAPIKeyV1()`
+
+```php
+revealAIRouterAPIKeyV1($keyId): \Hostinger\Model\AIRouterV1KeyKeySecretResource
+```
+
+Reveal AI Router API key
+
+Retrieve the plaintext value of a specified AI Router API key in `api_key`.  Returns 404 when the key does not exist or its plaintext value is not stored. A key without a stored plaintext value has `masked_api_key` set to `null` in the key list; rotate it to get a new plaintext value.  Use this endpoint to copy an existing key into another application or integration.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\AIRouterAPIKeysApi(config: $config);
+$keyId = 42; // int | AI Router API key ID
+
+try {
+    $result = $apiInstance->revealAIRouterAPIKeyV1($keyId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AIRouterAPIKeysApi->revealAIRouterAPIKeyV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **keyId** | **int**| AI Router API key ID | |
+
+### Return type
+
+[**\Hostinger\Model\AIRouterV1KeyKeySecretResource**](../Model/AIRouterV1KeyKeySecretResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `rotateAIRouterAPIKeyV1()`
+
+```php
+rotateAIRouterAPIKeyV1($keyId): \Hostinger\Model\AIRouterV1KeyKeySecretResource
+```
+
+Rotate AI Router API key
+
+Generate a new plaintext value for a specified AI Router API key, keeping its name, limits and ID.  The current key stops working immediately: every request made with it is rejected from then on. This cannot be undone, and the old key cannot be restored. The response contains the new plaintext key in `api_key`; update every application that used the old key.  Use this endpoint to replace a key that may have leaked.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\AIRouterAPIKeysApi(config: $config);
+$keyId = 42; // int | AI Router API key ID
+
+try {
+    $result = $apiInstance->rotateAIRouterAPIKeyV1($keyId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AIRouterAPIKeysApi->rotateAIRouterAPIKeyV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **keyId** | **int**| AI Router API key ID | |
+
+### Return type
+
+[**\Hostinger\Model\AIRouterV1KeyKeySecretResource**](../Model/AIRouterV1KeyKeySecretResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

@@ -12,10 +12,22 @@ class ArrayToObjectNormalizer implements DenormalizerInterface, DenormalizerAwar
 {
     use DenormalizerAwareTrait;
 
+    private const MAP_TYPE = '/^array<\\s*string\\s*,\\s*(.+?)\\s*>$/';
+
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
         if (is_array($data) && $type === 'object') {
             return (object) $data;
+        }
+
+        // Map responses (free-form or additionalProperties objects) come through as `array<string,V>`,
+        // a type the Symfony serializer has no denormalizer for.
+        if (is_array($data) && preg_match(self::MAP_TYPE, $type, $matches)) {
+            if ($matches[1] === 'mixed') {
+                return $data;
+            }
+
+            return array_map(fn ($value) => $this->denormalizer->denormalize($value, $matches[1], $format, $context), $data);
         }
 
         if (class_exists($type)) {
@@ -39,7 +51,7 @@ class ArrayToObjectNormalizer implements DenormalizerInterface, DenormalizerAwar
             return false;
         }
 
-        if ($type === 'object' && is_array($data)) {
+        if (($type === 'object' || preg_match(self::MAP_TYPE, $type)) && is_array($data)) {
             return true;
         }
 
