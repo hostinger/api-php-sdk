@@ -4,10 +4,60 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**changeVirtualMachineApplicationV1()**](ManagedAppsVirtualMachinesApi.md#changeVirtualMachineApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Change virtual machine application |
 | [**getVirtualMachineMetricsV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineMetricsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics |
 | [**getVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine |
 | [**listVirtualMachinesV1()**](ManagedAppsVirtualMachinesApi.md#listVirtualMachinesV1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines |
+| [**setupVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#setupVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine |
 
+
+## `changeVirtualMachineApplicationV1()`
+
+```php
+changeVirtualMachineApplicationV1($virtualMachineId, $managedAppsV1VirtualMachineRecreateRequest): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Change virtual machine application
+
+Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.  Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine's actions.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$managedAppsV1VirtualMachineRecreateRequest = new \Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest(); // \Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest
+
+try {
+    $result = $apiInstance->changeVirtualMachineApplicationV1($virtualMachineId, $managedAppsV1VirtualMachineRecreateRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->changeVirtualMachineApplicationV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **managedAppsV1VirtualMachineRecreateRequest** | [**\Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest**](../Model/ManagedAppsV1VirtualMachineRecreateRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `getVirtualMachineMetricsV1()`
 
@@ -141,6 +191,54 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**\Hostinger\Model\ManagedAppsV1VirtualMachineVirtualMachineResource[]**](../Model/ManagedAppsV1VirtualMachineVirtualMachineResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `setupVirtualMachineV1()`
+
+```php
+setupVirtualMachineV1($virtualMachineId, $managedAppsV1VirtualMachineSetupRequest): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Setup virtual machine
+
+Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app. The virtual machine is created first and the app is deployed once it is running; settings the catalog generates are filled in, and the time zone comes from the data center.  Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine's actions.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$managedAppsV1VirtualMachineSetupRequest = new \Hostinger\Model\ManagedAppsV1VirtualMachineSetupRequest(); // \Hostinger\Model\ManagedAppsV1VirtualMachineSetupRequest
+
+try {
+    $result = $apiInstance->setupVirtualMachineV1($virtualMachineId, $managedAppsV1VirtualMachineSetupRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->setupVirtualMachineV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **managedAppsV1VirtualMachineSetupRequest** | [**\Hostinger\Model\ManagedAppsV1VirtualMachineSetupRequest**](../Model/ManagedAppsV1VirtualMachineSetupRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
