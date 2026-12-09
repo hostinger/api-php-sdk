@@ -363,11 +363,14 @@ Class | Method | HTTP request | Description
 *MailWebhooksApi* | [**updateWebhookV1**](docs/Api/MailWebhooksApi.md#updatewebhookv1) | **PATCH** /api/mail/v1/webhooks/{webhookId} | Update webhook
 *ManagedAppsActionsApi* | [**getActionV1**](docs/Api/ManagedAppsActionsApi.md#getactionv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} | Get action
 *ManagedAppsActionsApi* | [**listActionsV1**](docs/Api/ManagedAppsActionsApi.md#listactionsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions | List actions
+*ManagedAppsApplicationsApi* | [**deleteApplicationV1**](docs/Api/ManagedAppsApplicationsApi.md#deleteapplicationv1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application
 *ManagedAppsApplicationsApi* | [**getApplicationSettingsV1**](docs/Api/ManagedAppsApplicationsApi.md#getapplicationsettingsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings
 *ManagedAppsApplicationsApi* | [**listApplicationsV1**](docs/Api/ManagedAppsApplicationsApi.md#listapplicationsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications
 *ManagedAppsApplicationsApi* | [**restartApplicationV1**](docs/Api/ManagedAppsApplicationsApi.md#restartapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application
+*ManagedAppsApplicationsApi* | [**saveApplicationSettingsV1**](docs/Api/ManagedAppsApplicationsApi.md#saveapplicationsettingsv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy | Save application settings
 *ManagedAppsApplicationsApi* | [**startApplicationV1**](docs/Api/ManagedAppsApplicationsApi.md#startapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application
 *ManagedAppsApplicationsApi* | [**stopApplicationV1**](docs/Api/ManagedAppsApplicationsApi.md#stopapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application
+*ManagedAppsApplicationsApi* | [**updateApplicationV1**](docs/Api/ManagedAppsApplicationsApi.md#updateapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update | Update application
 *ManagedAppsCatalogApi* | [**getCatalogAppV1**](docs/Api/ManagedAppsCatalogApi.md#getcatalogappv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} | Get catalog app
 *ManagedAppsCatalogApi* | [**listCatalogAppsV1**](docs/Api/ManagedAppsCatalogApi.md#listcatalogappsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog | List catalog apps
 *ManagedAppsDataCentersApi* | [**listDataCentersV1**](docs/Api/ManagedAppsDataCentersApi.md#listdatacentersv1) | **GET** /api/managed-apps/v1/data-centers | List data centers
@@ -1016,6 +1019,7 @@ Class | Method | HTTP request | Description
 - [ManagedAppsV1ActionActionResource](docs/Model/ManagedAppsV1ActionActionResource.md)
 - [ManagedAppsV1ApplicationApplicationResource](docs/Model/ManagedAppsV1ApplicationApplicationResource.md)
 - [ManagedAppsV1ApplicationApplicationSettingsResource](docs/Model/ManagedAppsV1ApplicationApplicationSettingsResource.md)
+- [ManagedAppsV1ApplicationSaveSettingsRequest](docs/Model/ManagedAppsV1ApplicationSaveSettingsRequest.md)
 - [ManagedAppsV1CatalogCatalogApplicationDetailsResource](docs/Model/ManagedAppsV1CatalogCatalogApplicationDetailsResource.md)
 - [ManagedAppsV1CatalogCatalogApplicationResource](docs/Model/ManagedAppsV1CatalogCatalogApplicationResource.md)
 - [ManagedAppsV1CatalogCatalogApplicationSummaryResource](docs/Model/ManagedAppsV1CatalogCatalogApplicationSummaryResource.md)

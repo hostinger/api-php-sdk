@@ -4,12 +4,63 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**deleteApplicationV1()**](ManagedAppsApplicationsApi.md#deleteApplicationV1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application |
 | [**getApplicationSettingsV1()**](ManagedAppsApplicationsApi.md#getApplicationSettingsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings |
 | [**listApplicationsV1()**](ManagedAppsApplicationsApi.md#listApplicationsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications |
 | [**restartApplicationV1()**](ManagedAppsApplicationsApi.md#restartApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application |
+| [**saveApplicationSettingsV1()**](ManagedAppsApplicationsApi.md#saveApplicationSettingsV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy | Save application settings |
 | [**startApplicationV1()**](ManagedAppsApplicationsApi.md#startApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application |
 | [**stopApplicationV1()**](ManagedAppsApplicationsApi.md#stopApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application |
+| [**updateApplicationV1()**](ManagedAppsApplicationsApi.md#updateApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update | Update application |
 
+
+## `deleteApplicationV1()`
+
+```php
+deleteApplicationV1($virtualMachineId, $projectName): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Delete application
+
+Remove an installed app from its virtual machine with its containers, data volumes and project files, the .env included. The data cannot be restored. The virtual machine must be running.  Follow the returned action ID until it reaches `success` or `error`; the app is then gone from the installed apps.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsApplicationsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$projectName = openclaw-x7k2; // string | Docker Compose project name of the installed app
+
+try {
+    $result = $apiInstance->deleteApplicationV1($virtualMachineId, $projectName);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsApplicationsApi->deleteApplicationV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **projectName** | **string**| Docker Compose project name of the installed app | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `getApplicationSettingsV1()`
 
@@ -153,6 +204,56 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `saveApplicationSettingsV1()`
+
+```php
+saveApplicationSettingsV1($virtualMachineId, $projectName, $managedAppsV1ApplicationSaveSettingsRequest): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Save application settings
+
+Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them. Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged. The virtual machine must be running.  All containers are recreated, so the app is down for a few seconds; data volumes keep their data. Follow the returned action ID until it reaches `success` or `error`: on `error` the files are saved but the deploy failed, and the app's logs say why.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsApplicationsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$projectName = openclaw-x7k2; // string | Docker Compose project name of the installed app
+$managedAppsV1ApplicationSaveSettingsRequest = new \Hostinger\Model\ManagedAppsV1ApplicationSaveSettingsRequest(); // \Hostinger\Model\ManagedAppsV1ApplicationSaveSettingsRequest
+
+try {
+    $result = $apiInstance->saveApplicationSettingsV1($virtualMachineId, $projectName, $managedAppsV1ApplicationSaveSettingsRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsApplicationsApi->saveApplicationSettingsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **projectName** | **string**| Docker Compose project name of the installed app | |
+| **managedAppsV1ApplicationSaveSettingsRequest** | [**\Hostinger\Model\ManagedAppsV1ApplicationSaveSettingsRequest**](../Model/ManagedAppsV1ApplicationSaveSettingsRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `startApplicationV1()`
 
 ```php
@@ -231,6 +332,54 @@ try {
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ManagedAppsApplicationsApi->stopApplicationV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **projectName** | **string**| Docker Compose project name of the installed app | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateApplicationV1()`
+
+```php
+updateApplicationV1($virtualMachineId, $projectName): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Update application
+
+Pull the latest images of an installed app and recreate its containers. Settings are not changed, and services pinned to an image tag keep that tag. The virtual machine must be running.  Follow the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsApplicationsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$projectName = openclaw-x7k2; // string | Docker Compose project name of the installed app
+
+try {
+    $result = $apiInstance->updateApplicationV1($virtualMachineId, $projectName);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsApplicationsApi->updateApplicationV1: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
