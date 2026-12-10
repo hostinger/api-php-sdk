@@ -8,9 +8,12 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**createWebsiteV1()**](HorizonsWebsitesApi.md#createWebsiteV1) | **POST** /api/horizons/v1/websites | Create website |
 | [**editWebsiteV1()**](HorizonsWebsitesApi.md#editWebsiteV1) | **POST** /api/horizons/v1/websites/{websiteId}/messages | Edit website |
 | [**getWebsiteBuildTaskV1()**](HorizonsWebsitesApi.md#getWebsiteBuildTaskV1) | **GET** /api/horizons/v1/websites/{websiteId}/tasks/{taskId} | Get website build task |
+| [**getWebsiteDownloadV1()**](HorizonsWebsitesApi.md#getWebsiteDownloadV1) | **GET** /api/horizons/v1/websites/{websiteId}/downloads/current | Get website download |
 | [**getWebsiteListV1()**](HorizonsWebsitesApi.md#getWebsiteListV1) | **GET** /api/horizons/v1/websites | Get website list |
 | [**getWebsiteV1()**](HorizonsWebsitesApi.md#getWebsiteV1) | **GET** /api/horizons/v1/websites/{websiteId} | Get website |
+| [**listWebsiteBackupsV1()**](HorizonsWebsitesApi.md#listWebsiteBackupsV1) | **GET** /api/horizons/v1/websites/{websiteId}/backups | List website backups |
 | [**publishWebsiteV1()**](HorizonsWebsitesApi.md#publishWebsiteV1) | **POST** /api/horizons/v1/websites/{websiteId}/publish | Publish website |
+| [**startWebsiteDownloadV1()**](HorizonsWebsitesApi.md#startWebsiteDownloadV1) | **POST** /api/horizons/v1/websites/{websiteId}/downloads | Start website download |
 
 
 ## `cloneWebsiteV1()`
@@ -201,6 +204,52 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getWebsiteDownloadV1()`
+
+```php
+getWebsiteDownloadV1($websiteId): \Hostinger\Model\HorizonsV1WebsitesCurrentWebsiteDownloadResource
+```
+
+Get website download
+
+Get the latest project download of a Hostinger AI Builder website started in the last 7 days, whether with the `Start website download` tool or from the Hostinger AI Builder editor. `download` is null when there is none. Check its `version` and `backup_id` before giving its link to the user.\\n Poll it every 30 seconds or so while `status` is `preparing`. When `status` is `ready`, give the user the `url` and tell them it needs no login, holds the website's code, secrets and data, and stops working at `expires_at`. Never post the link anywhere public or share it with anyone but the user. A coding agent may also download the archive itself to run the project locally. When `status` is `failed`, tell the user; with `error_code` `backup_busy`, starting the download again in a few minutes may work.\\n `next_live_download_at` says when a new Live download can be started, or is null when it can start now.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HorizonsWebsitesApi(config: $config);
+$websiteId = 123e4567-e89b-12d3-a456-426614174000; // string | The website ID
+
+try {
+    $result = $apiInstance->getWebsiteDownloadV1($websiteId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HorizonsWebsitesApi->getWebsiteDownloadV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **websiteId** | **string**| The website ID | |
+
+### Return type
+
+[**\Hostinger\Model\HorizonsV1WebsitesCurrentWebsiteDownloadResource**](../Model/HorizonsV1WebsitesCurrentWebsiteDownloadResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getWebsiteListV1()`
 
 ```php
@@ -290,6 +339,52 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `listWebsiteBackupsV1()`
+
+```php
+listWebsiteBackupsV1($websiteId): \Hostinger\Model\HorizonsV1WebsitesWebsiteBackupResource[]
+```
+
+List website backups
+
+List the daily backups of a published Hostinger AI Builder website, newest first.\\n Use this tool when the user asks to download an earlier version of their website's project, such as yesterday's. Pass the chosen backup's `id` as `backup_id`, with `version` `live`, to the `Start website download` tool.\\n Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`: `live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to download; `backup_busy` means retry in a few minutes.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HorizonsWebsitesApi(config: $config);
+$websiteId = 123e4567-e89b-12d3-a456-426614174000; // string | The website ID
+
+try {
+    $result = $apiInstance->listWebsiteBackupsV1($websiteId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HorizonsWebsitesApi->listWebsiteBackupsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **websiteId** | **string**| The website ID | |
+
+### Return type
+
+[**\Hostinger\Model\HorizonsV1WebsitesWebsiteBackupResource[]**](../Model/HorizonsV1WebsitesWebsiteBackupResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `publishWebsiteV1()`
 
 ```php
@@ -333,6 +428,54 @@ try {
 ### Return type
 
 [**\Hostinger\Model\HorizonsV1WebsitesPublishedWebsiteResource**](../Model/HorizonsV1WebsitesPublishedWebsiteResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `startWebsiteDownloadV1()`
+
+```php
+startWebsiteDownloadV1($websiteId, $horizonsV1WebsitesStartWebsiteDownloadRequest): \Hostinger\Model\HorizonsV1WebsitesWebsiteDownloadResource
+```
+
+Start website download
+
+Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets and its database data, in one `.tar.gz` archive.\\n Use this tool when the user asks to download or export their website's code or project, or to run it locally.\\n Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder. Downloading `test` stops the preview for a few minutes while it is backed up: tell the user. To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id` from the `List website backups` tool.\\n Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup whose `expires_at` has not passed can be given to the user instead.\\n This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds or so until `status` is `ready` or `failed`.\\n Only the website owner can download it. When the download cannot start, the error message carries a code, as in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable` means the website was never published or uses Supabase, so it has no Live download; `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again; `project_download_rate_limited` means a Live download of the website became ready in the last hour: `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily backups can still be downloaded.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HorizonsWebsitesApi(config: $config);
+$websiteId = 123e4567-e89b-12d3-a456-426614174000; // string | The website ID
+$horizonsV1WebsitesStartWebsiteDownloadRequest = new \Hostinger\Model\HorizonsV1WebsitesStartWebsiteDownloadRequest(); // \Hostinger\Model\HorizonsV1WebsitesStartWebsiteDownloadRequest
+
+try {
+    $result = $apiInstance->startWebsiteDownloadV1($websiteId, $horizonsV1WebsitesStartWebsiteDownloadRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HorizonsWebsitesApi->startWebsiteDownloadV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **websiteId** | **string**| The website ID | |
+| **horizonsV1WebsitesStartWebsiteDownloadRequest** | [**\Hostinger\Model\HorizonsV1WebsitesStartWebsiteDownloadRequest**](../Model/HorizonsV1WebsitesStartWebsiteDownloadRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HorizonsV1WebsitesWebsiteDownloadResource**](../Model/HorizonsV1WebsitesWebsiteDownloadResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

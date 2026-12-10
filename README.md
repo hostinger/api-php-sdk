@@ -236,9 +236,12 @@ Class | Method | HTTP request | Description
 *HorizonsWebsitesApi* | [**createWebsiteV1**](docs/Api/HorizonsWebsitesApi.md#createwebsitev1) | **POST** /api/horizons/v1/websites | Create website
 *HorizonsWebsitesApi* | [**editWebsiteV1**](docs/Api/HorizonsWebsitesApi.md#editwebsitev1) | **POST** /api/horizons/v1/websites/{websiteId}/messages | Edit website
 *HorizonsWebsitesApi* | [**getWebsiteBuildTaskV1**](docs/Api/HorizonsWebsitesApi.md#getwebsitebuildtaskv1) | **GET** /api/horizons/v1/websites/{websiteId}/tasks/{taskId} | Get website build task
+*HorizonsWebsitesApi* | [**getWebsiteDownloadV1**](docs/Api/HorizonsWebsitesApi.md#getwebsitedownloadv1) | **GET** /api/horizons/v1/websites/{websiteId}/downloads/current | Get website download
 *HorizonsWebsitesApi* | [**getWebsiteListV1**](docs/Api/HorizonsWebsitesApi.md#getwebsitelistv1) | **GET** /api/horizons/v1/websites | Get website list
 *HorizonsWebsitesApi* | [**getWebsiteV1**](docs/Api/HorizonsWebsitesApi.md#getwebsitev1) | **GET** /api/horizons/v1/websites/{websiteId} | Get website
+*HorizonsWebsitesApi* | [**listWebsiteBackupsV1**](docs/Api/HorizonsWebsitesApi.md#listwebsitebackupsv1) | **GET** /api/horizons/v1/websites/{websiteId}/backups | List website backups
 *HorizonsWebsitesApi* | [**publishWebsiteV1**](docs/Api/HorizonsWebsitesApi.md#publishwebsitev1) | **POST** /api/horizons/v1/websites/{websiteId}/publish | Publish website
+*HorizonsWebsitesApi* | [**startWebsiteDownloadV1**](docs/Api/HorizonsWebsitesApi.md#startwebsitedownloadv1) | **POST** /api/horizons/v1/websites/{websiteId}/downloads | Start website download
 *HostingBackupsApi* | [**createAccountBackupV1**](docs/Api/HostingBackupsApi.md#createaccountbackupv1) | **POST** /api/hosting/v1/accounts/{username}/backups | Create account backup
 *HostingBackupsApi* | [**listAccountBackupRequestsV1**](docs/Api/HostingBackupsApi.md#listaccountbackuprequestsv1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests
 *HostingBackupsApi* | [**listAccountBackupRestoresV1**](docs/Api/HostingBackupsApi.md#listaccountbackuprestoresv1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores
@@ -885,10 +888,14 @@ Class | Method | HTTP request | Description
 - [HorizonsV1WebsitesCreateWebsiteRequest](docs/Model/HorizonsV1WebsitesCreateWebsiteRequest.md)
 - [HorizonsV1WebsitesCreateWebsiteRequestMessageInner](docs/Model/HorizonsV1WebsitesCreateWebsiteRequestMessageInner.md)
 - [HorizonsV1WebsitesCreatedWebsiteResource](docs/Model/HorizonsV1WebsitesCreatedWebsiteResource.md)
+- [HorizonsV1WebsitesCurrentWebsiteDownloadResource](docs/Model/HorizonsV1WebsitesCurrentWebsiteDownloadResource.md)
 - [HorizonsV1WebsitesEditWebsiteRequest](docs/Model/HorizonsV1WebsitesEditWebsiteRequest.md)
 - [HorizonsV1WebsitesEditWebsiteRequestMessageInner](docs/Model/HorizonsV1WebsitesEditWebsiteRequestMessageInner.md)
 - [HorizonsV1WebsitesPublishWebsiteRequest](docs/Model/HorizonsV1WebsitesPublishWebsiteRequest.md)
 - [HorizonsV1WebsitesPublishedWebsiteResource](docs/Model/HorizonsV1WebsitesPublishedWebsiteResource.md)
+- [HorizonsV1WebsitesStartWebsiteDownloadRequest](docs/Model/HorizonsV1WebsitesStartWebsiteDownloadRequest.md)
+- [HorizonsV1WebsitesWebsiteBackupResource](docs/Model/HorizonsV1WebsitesWebsiteBackupResource.md)
+- [HorizonsV1WebsitesWebsiteDownloadResource](docs/Model/HorizonsV1WebsitesWebsiteDownloadResource.md)
 - [HorizonsV1WebsitesWebsiteResource](docs/Model/HorizonsV1WebsitesWebsiteResource.md)
 - [HorizonsV1WebsitesWebsiteUrlResource](docs/Model/HorizonsV1WebsitesWebsiteUrlResource.md)
 - [HostingListAccountDatabasesV1200Response](docs/Model/HostingListAccountDatabasesV1200Response.md)
