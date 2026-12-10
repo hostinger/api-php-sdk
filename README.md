@@ -544,7 +544,6 @@ Class | Method | HTTP request | Description
 *VPSSnapshotsApi* | [**deleteSnapshotV1**](docs/Api/VPSSnapshotsApi.md#deletesnapshotv1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Delete snapshot
 *VPSSnapshotsApi* | [**getSnapshotV1**](docs/Api/VPSSnapshotsApi.md#getsnapshotv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Get snapshot
 *VPSSnapshotsApi* | [**restoreSnapshotV1**](docs/Api/VPSSnapshotsApi.md#restoresnapshotv1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot/restore | Restore snapshot
-*VPSVirtualMachineApi* | [**getMetricsV1**](docs/Api/VPSVirtualMachineApi.md#getmetricsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/metrics | Get metrics
 *VPSVirtualMachineApi* | [**getMetricsV2**](docs/Api/VPSVirtualMachineApi.md#getmetricsv2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics
 *VPSVirtualMachineApi* | [**getVirtualMachineDetailsV1**](docs/Api/VPSVirtualMachineApi.md#getvirtualmachinedetailsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details
 *VPSVirtualMachineApi* | [**getVirtualMachinesV1**](docs/Api/VPSVirtualMachineApi.md#getvirtualmachinesv1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines
@@ -1226,8 +1225,6 @@ Class | Method | HTTP request | Description
 - [VPSV1FirewallStoreRequest](docs/Model/VPSV1FirewallStoreRequest.md)
 - [VPSV1IPAddressIPAddressResource](docs/Model/VPSV1IPAddressIPAddressResource.md)
 - [VPSV1MalwareMetricsResource](docs/Model/VPSV1MalwareMetricsResource.md)
-- [VPSV1MetricsMetricsCollection](docs/Model/VPSV1MetricsMetricsCollection.md)
-- [VPSV1MetricsMetricsResource](docs/Model/VPSV1MetricsMetricsResource.md)
 - [VPSV1PostInstallScriptListResponse](docs/Model/VPSV1PostInstallScriptListResponse.md)
 - [VPSV1PostInstallScriptPostInstallScriptResource](docs/Model/VPSV1PostInstallScriptPostInstallScriptResource.md)
 - [VPSV1PostInstallScriptStoreRequest](docs/Model/VPSV1PostInstallScriptStoreRequest.md)

@@ -4,7 +4,6 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getMetricsV1()**](VPSVirtualMachineApi.md#getMetricsV1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/metrics | Get metrics |
 | [**getMetricsV2()**](VPSVirtualMachineApi.md#getMetricsV2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics |
 | [**getVirtualMachineDetailsV1()**](VPSVirtualMachineApi.md#getVirtualMachineDetailsV1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details |
 | [**getVirtualMachinesV1()**](VPSVirtualMachineApi.md#getVirtualMachinesV1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines |
@@ -20,56 +19,6 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**startVirtualMachineV1()**](VPSVirtualMachineApi.md#startVirtualMachineV1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/start | Start virtual machine |
 | [**stopVirtualMachineV1()**](VPSVirtualMachineApi.md#stopVirtualMachineV1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/stop | Stop virtual machine |
 
-
-## `getMetricsV1()`
-
-```php
-getMetricsV1($virtualMachineId, $dateFrom, $dateTo): \Hostinger\Model\VPSV1MetricsMetricsCollection
-```
-
-Get metrics
-
-Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.  Retrieve historical metrics for a specified virtual machine.  It includes the following metrics:  - CPU usage - Memory usage - Disk usage - Network usage - Uptime  Use this endpoint to monitor VPS performance and resource utilization over time.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: apiToken
-$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Hostinger\Api\VPSVirtualMachineApi(config: $config);
-$virtualMachineId = 1268054; // int | Virtual Machine ID
-$dateFrom = 2025-05-01T00:00Z; // \DateTime
-$dateTo = 2025-06-01T00:00Z; // \DateTime
-
-try {
-    $result = $apiInstance->getMetricsV1($virtualMachineId, $dateFrom, $dateTo);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling VPSVirtualMachineApi->getMetricsV1: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **virtualMachineId** | **int**| Virtual Machine ID | |
-| **dateFrom** | **\DateTime**|  | |
-| **dateTo** | **\DateTime**|  | |
-
-### Return type
-
-[**\Hostinger\Model\VPSV1MetricsMetricsCollection**](../Model/VPSV1MetricsMetricsCollection.md)
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
 
 ## `getMetricsV2()`
 
