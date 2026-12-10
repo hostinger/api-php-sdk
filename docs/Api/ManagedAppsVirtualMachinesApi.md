@@ -4,63 +4,15 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**changeVirtualMachineApplicationV1()**](ManagedAppsVirtualMachinesApi.md#changeVirtualMachineApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Change virtual machine application |
 | [**getVirtualMachineMetricsV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineMetricsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics |
 | [**getVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine |
 | [**listVirtualMachinesV1()**](ManagedAppsVirtualMachinesApi.md#listVirtualMachinesV1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines |
 | [**powerOnVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#powerOnVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine |
-| [**rebootVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#rebootVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Reboot virtual machine |
+| [**recreateVirtualMachineWithApplicationV1()**](ManagedAppsVirtualMachinesApi.md#recreateVirtualMachineWithApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine with application |
+| [**restartVirtualMachineWithoutShutdownV1()**](ManagedAppsVirtualMachinesApi.md#restartVirtualMachineWithoutShutdownV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine without shutdown |
 | [**setVirtualMachineRootPasswordV1()**](ManagedAppsVirtualMachinesApi.md#setVirtualMachineRootPasswordV1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password |
 | [**setupVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#setupVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine |
 
-
-## `changeVirtualMachineApplicationV1()`
-
-```php
-changeVirtualMachineApplicationV1($virtualMachineId, $managedAppsV1VirtualMachineRecreateRequest): \Hostinger\Model\ManagedAppsV1ActionActionResource
-```
-
-Change virtual machine application
-
-Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.  Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine's actions.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: apiToken
-$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
-$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
-$managedAppsV1VirtualMachineRecreateRequest = new \Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest(); // \Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest
-
-try {
-    $result = $apiInstance->changeVirtualMachineApplicationV1($virtualMachineId, $managedAppsV1VirtualMachineRecreateRequest);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ManagedAppsVirtualMachinesApi->changeVirtualMachineApplicationV1: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **virtualMachineId** | **string**| Virtual machine ID | |
-| **managedAppsV1VirtualMachineRecreateRequest** | [**\Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest**](../Model/ManagedAppsV1VirtualMachineRecreateRequest.md)|  | |
-
-### Return type
-
-[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
 
 ## `getVirtualMachineMetricsV1()`
 
@@ -245,13 +197,61 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `rebootVirtualMachineV1()`
+## `recreateVirtualMachineWithApplicationV1()`
 
 ```php
-rebootVirtualMachineV1($virtualMachineId): \Hostinger\Model\ManagedAppsV1ActionActionResource
+recreateVirtualMachineWithApplicationV1($virtualMachineId, $managedAppsV1VirtualMachineRecreateRequest): \Hostinger\Model\ManagedAppsV1ActionActionResource
 ```
 
-Reboot virtual machine
+Recreate virtual machine with application
+
+Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.  Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine's actions.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$managedAppsV1VirtualMachineRecreateRequest = new \Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest(); // \Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest
+
+try {
+    $result = $apiInstance->recreateVirtualMachineWithApplicationV1($virtualMachineId, $managedAppsV1VirtualMachineRecreateRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->recreateVirtualMachineWithApplicationV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **managedAppsV1VirtualMachineRecreateRequest** | [**\Hostinger\Model\ManagedAppsV1VirtualMachineRecreateRequest**](../Model/ManagedAppsV1VirtualMachineRecreateRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `restartVirtualMachineWithoutShutdownV1()`
+
+```php
+restartVirtualMachineWithoutShutdownV1($virtualMachineId): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Restart virtual machine without shutdown
 
 Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first, so work they have not saved is lost. A stopped virtual machine is started.  Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
 
@@ -270,10 +270,10 @@ $apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
 $virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
 
 try {
-    $result = $apiInstance->rebootVirtualMachineV1($virtualMachineId);
+    $result = $apiInstance->restartVirtualMachineWithoutShutdownV1($virtualMachineId);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling ManagedAppsVirtualMachinesApi->rebootVirtualMachineV1: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->restartVirtualMachineWithoutShutdownV1: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

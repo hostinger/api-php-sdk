@@ -4,17 +4,65 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**activateFirewallOnVirtualMachineV1()**](ManagedAppsFirewallsApi.md#activateFirewallOnVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable | Activate firewall on virtual machine |
 | [**addFirewallRuleV1()**](ManagedAppsFirewallsApi.md#addFirewallRuleV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules | Add firewall rule |
 | [**createFirewallV1()**](ManagedAppsFirewallsApi.md#createFirewallV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls | Create firewall |
-| [**disableFirewallV1()**](ManagedAppsFirewallsApi.md#disableFirewallV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable | Disable firewall |
+| [**deactivateFirewallOnVirtualMachineV1()**](ManagedAppsFirewallsApi.md#deactivateFirewallOnVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable | Deactivate firewall on virtual machine |
 | [**editFirewallRuleV1()**](ManagedAppsFirewallsApi.md#editFirewallRuleV1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} | Edit firewall rule |
-| [**enableFirewallV1()**](ManagedAppsFirewallsApi.md#enableFirewallV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable | Enable firewall |
 | [**listFirewallsV1()**](ManagedAppsFirewallsApi.md#listFirewallsV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls | List firewalls |
 | [**removeFirewallRuleV1()**](ManagedAppsFirewallsApi.md#removeFirewallRuleV1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} | Remove firewall rule |
 | [**removeFirewallV1()**](ManagedAppsFirewallsApi.md#removeFirewallV1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} | Remove firewall |
 | [**renameFirewallV1()**](ManagedAppsFirewallsApi.md#renameFirewallV1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} | Rename firewall |
 | [**syncFirewallsV1()**](ManagedAppsFirewallsApi.md#syncFirewallsV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync | Sync firewalls |
 
+
+## `activateFirewallOnVirtualMachineV1()`
+
+```php
+activateFirewallOnVirtualMachineV1($virtualMachineId, $firewallId): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Activate firewall on virtual machine
+
+Activate a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web address. The virtual machine must be running or stopped.  Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsFirewallsApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$firewallId = 3; // int | Firewall ID
+
+try {
+    $result = $apiInstance->activateFirewallOnVirtualMachineV1($virtualMachineId, $firewallId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsFirewallsApi->activateFirewallOnVirtualMachineV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **firewallId** | **int**| Firewall ID | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `addFirewallRuleV1()`
 
@@ -114,15 +162,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `disableFirewallV1()`
+## `deactivateFirewallOnVirtualMachineV1()`
 
 ```php
-disableFirewallV1($virtualMachineId, $firewallId): \Hostinger\Model\ManagedAppsV1ActionActionResource
+deactivateFirewallOnVirtualMachineV1($virtualMachineId, $firewallId): \Hostinger\Model\ManagedAppsV1ActionActionResource
 ```
 
-Disable firewall
+Deactivate firewall on virtual machine
 
-Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all inbound traffic is allowed. The virtual machine must be running or stopped.  Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+Deactivate a firewall of a Managed apps virtual machine, keeping its rules. With every firewall deactivated, all inbound traffic is allowed. The virtual machine must be running or stopped.  Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
 
 ### Example
 
@@ -140,10 +188,10 @@ $virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual ma
 $firewallId = 3; // int | Firewall ID
 
 try {
-    $result = $apiInstance->disableFirewallV1($virtualMachineId, $firewallId);
+    $result = $apiInstance->deactivateFirewallOnVirtualMachineV1($virtualMachineId, $firewallId);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling ManagedAppsFirewallsApi->disableFirewallV1: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling ManagedAppsFirewallsApi->deactivateFirewallOnVirtualMachineV1: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -209,54 +257,6 @@ try {
 ### Return type
 
 [**\Hostinger\Model\ManagedAppsV1FirewallFirewallResource**](../Model/ManagedAppsV1FirewallFirewallResource.md)
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `enableFirewallV1()`
-
-```php
-enableFirewallV1($virtualMachineId, $firewallId): \Hostinger\Model\ManagedAppsV1ActionActionResource
-```
-
-Enable firewall
-
-Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web address. The virtual machine must be running or stopped.  Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: apiToken
-$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Hostinger\Api\ManagedAppsFirewallsApi(config: $config);
-$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
-$firewallId = 3; // int | Firewall ID
-
-try {
-    $result = $apiInstance->enableFirewallV1($virtualMachineId, $firewallId);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ManagedAppsFirewallsApi->enableFirewallV1: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **virtualMachineId** | **string**| Virtual machine ID | |
-| **firewallId** | **int**| Firewall ID | |
-
-### Return type
-
-[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
