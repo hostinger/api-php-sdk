@@ -394,6 +394,10 @@ Class | Method | HTTP request | Description
 *ManagedAppsSSHKeysApi* | [**addSSHKeysToVirtualMachineV1**](docs/Api/ManagedAppsSSHKeysApi.md#addsshkeystovirtualmachinev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | Add SSH keys to virtual machine
 *ManagedAppsSSHKeysApi* | [**listSSHKeysOnVirtualMachineV1**](docs/Api/ManagedAppsSSHKeysApi.md#listsshkeysonvirtualmachinev1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | List SSH keys on virtual machine
 *ManagedAppsSSHKeysApi* | [**removeSSHKeysFromVirtualMachineV1**](docs/Api/ManagedAppsSSHKeysApi.md#removesshkeysfromvirtualmachinev1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | Remove SSH keys from virtual machine
+*ManagedAppsSnapshotsApi* | [**deleteVirtualMachineSnapshotV1**](docs/Api/ManagedAppsSnapshotsApi.md#deletevirtualmachinesnapshotv1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot | Delete virtual machine snapshot
+*ManagedAppsSnapshotsApi* | [**getVirtualMachineSnapshotV1**](docs/Api/ManagedAppsSnapshotsApi.md#getvirtualmachinesnapshotv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot | Get virtual machine snapshot
+*ManagedAppsSnapshotsApi* | [**restoreVirtualMachineSnapshotV1**](docs/Api/ManagedAppsSnapshotsApi.md#restorevirtualmachinesnapshotv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot/restore | Restore virtual machine snapshot
+*ManagedAppsSnapshotsApi* | [**takeVirtualMachineSnapshotV1**](docs/Api/ManagedAppsSnapshotsApi.md#takevirtualmachinesnapshotv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot | Take virtual machine snapshot
 *ManagedAppsVirtualMachinesApi* | [**changeVirtualMachineApplicationV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#changevirtualmachineapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Change virtual machine application
 *ManagedAppsVirtualMachinesApi* | [**getVirtualMachineMetricsV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#getvirtualmachinemetricsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics
 *ManagedAppsVirtualMachinesApi* | [**getVirtualMachineV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#getvirtualmachinev1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
@@ -1075,6 +1079,7 @@ Class | Method | HTTP request | Description
 - [ManagedAppsV1DataCenterDataCenterResource](docs/Model/ManagedAppsV1DataCenterDataCenterResource.md)
 - [ManagedAppsV1MetricsMetricsPointResource](docs/Model/ManagedAppsV1MetricsMetricsPointResource.md)
 - [ManagedAppsV1MetricsMetricsResource](docs/Model/ManagedAppsV1MetricsMetricsResource.md)
+- [ManagedAppsV1SnapshotSnapshotResource](docs/Model/ManagedAppsV1SnapshotSnapshotResource.md)
 - [ManagedAppsV1SshKeyDestroyRequest](docs/Model/ManagedAppsV1SshKeyDestroyRequest.md)
 - [ManagedAppsV1SshKeySshKeyResource](docs/Model/ManagedAppsV1SshKeySshKeyResource.md)
 - [ManagedAppsV1SshKeyStoreRequest](docs/Model/ManagedAppsV1SshKeyStoreRequest.md)
