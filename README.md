@@ -391,6 +391,16 @@ Class | Method | HTTP request | Description
 *ManagedAppsCatalogApi* | [**getCatalogAppV1**](docs/Api/ManagedAppsCatalogApi.md#getcatalogappv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} | Get catalog app
 *ManagedAppsCatalogApi* | [**listCatalogAppsV1**](docs/Api/ManagedAppsCatalogApi.md#listcatalogappsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog | List catalog apps
 *ManagedAppsDataCentersApi* | [**listDataCentersV1**](docs/Api/ManagedAppsDataCentersApi.md#listdatacentersv1) | **GET** /api/managed-apps/v1/data-centers | List data centers
+*ManagedAppsFirewallsApi* | [**addFirewallRuleV1**](docs/Api/ManagedAppsFirewallsApi.md#addfirewallrulev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules | Add firewall rule
+*ManagedAppsFirewallsApi* | [**createFirewallV1**](docs/Api/ManagedAppsFirewallsApi.md#createfirewallv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls | Create firewall
+*ManagedAppsFirewallsApi* | [**disableFirewallV1**](docs/Api/ManagedAppsFirewallsApi.md#disablefirewallv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable | Disable firewall
+*ManagedAppsFirewallsApi* | [**editFirewallRuleV1**](docs/Api/ManagedAppsFirewallsApi.md#editfirewallrulev1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} | Edit firewall rule
+*ManagedAppsFirewallsApi* | [**enableFirewallV1**](docs/Api/ManagedAppsFirewallsApi.md#enablefirewallv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable | Enable firewall
+*ManagedAppsFirewallsApi* | [**listFirewallsV1**](docs/Api/ManagedAppsFirewallsApi.md#listfirewallsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls | List firewalls
+*ManagedAppsFirewallsApi* | [**removeFirewallRuleV1**](docs/Api/ManagedAppsFirewallsApi.md#removefirewallrulev1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} | Remove firewall rule
+*ManagedAppsFirewallsApi* | [**removeFirewallV1**](docs/Api/ManagedAppsFirewallsApi.md#removefirewallv1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} | Remove firewall
+*ManagedAppsFirewallsApi* | [**renameFirewallV1**](docs/Api/ManagedAppsFirewallsApi.md#renamefirewallv1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} | Rename firewall
+*ManagedAppsFirewallsApi* | [**syncFirewallsV1**](docs/Api/ManagedAppsFirewallsApi.md#syncfirewallsv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync | Sync firewalls
 *ManagedAppsSSHKeysApi* | [**addSSHKeysToVirtualMachineV1**](docs/Api/ManagedAppsSSHKeysApi.md#addsshkeystovirtualmachinev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | Add SSH keys to virtual machine
 *ManagedAppsSSHKeysApi* | [**listSSHKeysOnVirtualMachineV1**](docs/Api/ManagedAppsSSHKeysApi.md#listsshkeysonvirtualmachinev1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | List SSH keys on virtual machine
 *ManagedAppsSSHKeysApi* | [**removeSSHKeysFromVirtualMachineV1**](docs/Api/ManagedAppsSSHKeysApi.md#removesshkeysfromvirtualmachinev1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | Remove SSH keys from virtual machine
@@ -1077,6 +1087,10 @@ Class | Method | HTTP request | Description
 - [ManagedAppsV1CatalogChannelResource](docs/Model/ManagedAppsV1CatalogChannelResource.md)
 - [ManagedAppsV1CatalogVariableResource](docs/Model/ManagedAppsV1CatalogVariableResource.md)
 - [ManagedAppsV1DataCenterDataCenterResource](docs/Model/ManagedAppsV1DataCenterDataCenterResource.md)
+- [ManagedAppsV1FirewallFirewallResource](docs/Model/ManagedAppsV1FirewallFirewallResource.md)
+- [ManagedAppsV1FirewallFirewallRuleResource](docs/Model/ManagedAppsV1FirewallFirewallRuleResource.md)
+- [ManagedAppsV1FirewallRuleStoreRequest](docs/Model/ManagedAppsV1FirewallRuleStoreRequest.md)
+- [ManagedAppsV1FirewallStoreRequest](docs/Model/ManagedAppsV1FirewallStoreRequest.md)
 - [ManagedAppsV1MetricsMetricsPointResource](docs/Model/ManagedAppsV1MetricsMetricsPointResource.md)
 - [ManagedAppsV1MetricsMetricsResource](docs/Model/ManagedAppsV1MetricsMetricsResource.md)
 - [ManagedAppsV1SnapshotSnapshotResource](docs/Model/ManagedAppsV1SnapshotSnapshotResource.md)
