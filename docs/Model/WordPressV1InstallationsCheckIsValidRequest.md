@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**softwareIds** | **string[]** | WordPress installation (software) identifiers to validate. |
-**force** | **bool** | Force fresh validation without cache. Preferable for troubleshooting purposes. | [default to false]
+**softwareIds** | **string[]** | WordPress installation (software) identifiers to check. |
+**force** | **bool** | Run a fresh check of WordPress core instead of using the cached result. Set to true when troubleshooting, because the cached result can be outdated. | [default to false]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
