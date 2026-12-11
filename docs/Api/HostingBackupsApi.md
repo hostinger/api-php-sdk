@@ -7,6 +7,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**createAccountBackupV1()**](HostingBackupsApi.md#createAccountBackupV1) | **POST** /api/hosting/v1/accounts/{username}/backups | Create account backup |
 | [**listAccountBackupRequestsV1()**](HostingBackupsApi.md#listAccountBackupRequestsV1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests |
 | [**listAccountBackupRestoresV1()**](HostingBackupsApi.md#listAccountBackupRestoresV1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores |
+| [**listBackupSnapshotsV1()**](HostingBackupsApi.md#listBackupSnapshotsV1) | **GET** /api/hosting/v1/accounts/{username}/backups/snapshots | List backup snapshots |
 
 
 ## `createAccountBackupV1()`
@@ -144,6 +145,54 @@ try {
 ### Return type
 
 [**\Hostinger\Model\HostingV1BackupsBackupRestoreResource[]**](../Model/HostingV1BackupsBackupRestoreResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listBackupSnapshotsV1()`
+
+```php
+listBackupSnapshotsV1($username, $types): \Hostinger\Model\HostingV1BackupsBackupSnapshotResource[]
+```
+
+List backup snapshots
+
+Returns the snapshots of the hosting account's backups from the last 49 days, newest first. A backup is taken of the whole account at a point in time; each snapshot of it holds the files of the account or one database. Use it to tell which backups exist, of which type and from when.  Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list holds no download links.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingBackupsApi(config: $config);
+$username = u123456789; // string
+$types = ["files","databases"]; // string[] | Filter by snapshot type, e.g. files,databases. Accepts a comma-separated list. When omitted, snapshots of every type are listed.
+
+try {
+    $result = $apiInstance->listBackupSnapshotsV1($username, $types);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingBackupsApi->listBackupSnapshotsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **types** | [**string[]**](../Model/string.md)| Filter by snapshot type, e.g. files,databases. Accepts a comma-separated list. When omitted, snapshots of every type are listed. | [optional] |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1BackupsBackupSnapshotResource[]**](../Model/HostingV1BackupsBackupSnapshotResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

@@ -13,7 +13,9 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**installWordPressV1()**](WordPressInstallationsApi.md#installWordPressV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations | Install WordPress |
 | [**listAvailableWordPressCoreUpdatesV1()**](WordPressInstallationsApi.md#listAvailableWordPressCoreUpdatesV1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/updates | List available WordPress core updates |
 | [**listWordPressInstallationsV1()**](WordPressInstallationsApi.md#listWordPressInstallationsV1) | **GET** /api/hosting/v1/wordpress/installations | List WordPress installations |
+| [**resetWordPressSiteURLV1()**](WordPressInstallationsApi.md#resetWordPressSiteURLV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset | Reset WordPress site URL |
 | [**showWordPressCoreVersionV1()**](WordPressInstallationsApi.md#showWordPressCoreVersionV1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/version | Show WordPress core version |
+| [**showWordPressSiteURLV1()**](WordPressInstallationsApi.md#showWordPressSiteURLV1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url | Show WordPress site URL |
 | [**updateWordPressCoreV1()**](WordPressInstallationsApi.md#updateWordPressCoreV1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/update | Update WordPress core |
 
 
@@ -455,6 +457,54 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `resetWordPressSiteURLV1()`
+
+```php
+resetWordPressSiteURLV1($username, $software): \Hostinger\Model\CommonSuccessEmptyResource
+```
+
+Reset WordPress site URL
+
+Resets the site URL of the WordPress installation: `site_url` and `home` are set to the domain and directory the installation is registered on. Use it when the site still links to another domain, for example after a domain change or a migration. It cannot be undone, so do not reset a site that is deliberately served from another domain. A disabled (suspended) account is refused.  When the old address is on another domain, it is also replaced across the database of the site. When the old address is on the domain of the installation and only its directory differs, the database content is left as it is. Nothing changes when neither of the two values is a valid URL.  The request is accepted and the reset runs afterwards; no result is returned. Confirm it after a minute or two with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url: `site_url` and `home` then hold the domain and directory of the installation. If they have not changed after a few minutes, the reset did not apply and can be run again. That operation confirms the two values only: the database content is replaced after them and the outcome of that replacement is not reported.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\WordPressInstallationsApi(config: $config);
+$username = u123456789; // string
+$software = 1232456789; // string | WordPress installation (software) identifier
+
+try {
+    $result = $apiInstance->resetWordPressSiteURLV1($username, $software);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WordPressInstallationsApi->resetWordPressSiteURLV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **software** | **string**| WordPress installation (software) identifier | |
+
+### Return type
+
+[**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `showWordPressCoreVersionV1()`
 
 ```php
@@ -498,6 +548,54 @@ try {
 ### Return type
 
 [**\Hostinger\Model\WordPressV1InstallationsVersionResource**](../Model/WordPressV1InstallationsVersionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `showWordPressSiteURLV1()`
+
+```php
+showWordPressSiteURLV1($username, $software): \Hostinger\Model\WordPressV1InstallationsSiteUrlResource
+```
+
+Show WordPress site URL
+
+Returns the addresses the WordPress installation is set to use: `site_url` and `home`. Compare both with the domain of the installation to find one that still points to another domain, for example after a domain change or a migration. Such an installation can be reset with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\WordPressInstallationsApi(config: $config);
+$username = u123456789; // string
+$software = 1232456789; // string | WordPress installation (software) identifier
+
+try {
+    $result = $apiInstance->showWordPressSiteURLV1($username, $software);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WordPressInstallationsApi->showWordPressSiteURLV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **software** | **string**| WordPress installation (software) identifier | |
+
+### Return type
+
+[**\Hostinger\Model\WordPressV1InstallationsSiteUrlResource**](../Model/WordPressV1InstallationsSiteUrlResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

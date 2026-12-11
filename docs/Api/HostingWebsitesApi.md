@@ -9,6 +9,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**deployStaticSiteArchiveV1()**](HostingWebsitesApi.md#deployStaticSiteArchiveV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive |
 | [**deployStaticSiteArchiveV2()**](HostingWebsitesApi.md#deployStaticSiteArchiveV2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/deploy | Deploy static site archive |
 | [**generateWebsiteImagesV1()**](HostingWebsitesApi.md#generateWebsiteImagesV1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images |
+| [**getWebsiteErrorLogsV1()**](HostingWebsitesApi.md#getWebsiteErrorLogsV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs | Get website error logs |
 | [**getWebsiteImageGenerationResultV1()**](HostingWebsitesApi.md#getWebsiteImageGenerationResultV1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result |
 | [**listWebsiteSetupsV1()**](HostingWebsitesApi.md#listWebsiteSetupsV1) | **GET** /api/hosting/v1/onboardings | List website setups |
 | [**listWebsitesV1()**](HostingWebsitesApi.md#listWebsitesV1) | **GET** /api/hosting/v1/websites | List websites |
@@ -252,6 +253,56 @@ try {
 ### Return type
 
 [**\Hostinger\Model\HostingV1ContentGenerationResource**](../Model/HostingV1ContentGenerationResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getWebsiteErrorLogsV1()`
+
+```php
+getWebsiteErrorLogsV1($username, $domain, $limit): \Hostinger\Model\HostingV1WebsitesErrorLogsResource
+```
+
+Get website error logs
+
+Returns the most recent lines of the website's web server error log, such as PHP errors and failed requests, most recent last. Use it to find out why a website answers with an error, for example HTTP 500.  `limit` counts lines, and one PHP fatal error takes four of them. A website with nothing logged returns an empty `logs` list. PHP errors are logged only while the `log_errors` PHP option of the website is on; turn it on by sending `{\"options\": {\"log_errors\": \"On\"}}` to PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/options.  Lines are returned as logged and can hold visitor IP addresses and request paths.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
+$username = u123456789; // string
+$domain = mydomain.tld; // string | Domain name
+$limit = 100; // int | How many of the most recent lines to return.
+
+try {
+    $result = $apiInstance->getWebsiteErrorLogsV1($username, $domain, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingWebsitesApi->getWebsiteErrorLogsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**|  | |
+| **domain** | **string**| Domain name | |
+| **limit** | **int**| How many of the most recent lines to return. | [optional] [default to 100] |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1WebsitesErrorLogsResource**](../Model/HostingV1WebsitesErrorLogsResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
