@@ -39,7 +39,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 
 try {
@@ -54,7 +54,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 
 ### Return type
@@ -87,7 +87,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $hostingV1GitDeployWebsiteGitRepositoryRequest = new \Hostinger\Model\HostingV1GitDeployWebsiteGitRepositoryRequest(); // \Hostinger\Model\HostingV1GitDeployWebsiteGitRepositoryRequest
 
@@ -103,7 +103,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **hostingV1GitDeployWebsiteGitRepositoryRequest** | [**\Hostinger\Model\HostingV1GitDeployWebsiteGitRepositoryRequest**](../Model/HostingV1GitDeployWebsiteGitRepositoryRequest.md)|  | |
 
@@ -137,7 +137,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 
 try {
     $result = $apiInstance->generateGitSSHKeyV1($username);
@@ -151,7 +151,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 
 ### Return type
 
@@ -183,7 +183,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $uuid = 019da87a-290a-711e-8c46-522c2c20dd4e; // string | Auto-deployment UUID from `List Git auto-deployments`
 
@@ -199,7 +199,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **uuid** | **string**| Auto-deployment UUID from &#x60;List Git auto-deployments&#x60; | |
 
@@ -233,7 +233,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 
 try {
@@ -248,7 +248,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 
 ### Return type
@@ -281,7 +281,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 
 try {
     $result = $apiInstance->getGitSSHPublicKeyV1($username);
@@ -295,7 +295,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 
 ### Return type
 
@@ -327,7 +327,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $page = 1; // int | Page number
 $perPage = 25; // int | Number of items per page
@@ -345,7 +345,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **page** | **int**| Page number | [optional] |
 | **perPage** | **int**| Number of items per page | [optional] [default to 25] |
@@ -475,7 +475,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 
 try {
@@ -490,7 +490,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 
 ### Return type
@@ -523,7 +523,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingGitApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $hostingV1GitUpdateGitAutoDeploymentSettingsRequest = new \Hostinger\Model\HostingV1GitUpdateGitAutoDeploymentSettingsRequest(); // \Hostinger\Model\HostingV1GitUpdateGitAutoDeploymentSettingsRequest
 
@@ -539,7 +539,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **hostingV1GitUpdateGitAutoDeploymentSettingsRequest** | [**\Hostinger\Model\HostingV1GitUpdateGitAutoDeploymentSettingsRequest**](../Model/HostingV1GitUpdateGitAutoDeploymentSettingsRequest.md)|  | |
 

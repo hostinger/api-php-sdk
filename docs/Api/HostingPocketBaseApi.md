@@ -33,7 +33,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingPocketBaseApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $hostingV1PocketBaseCreateBackendRequest = new \Hostinger\Model\HostingV1PocketBaseCreateBackendRequest(); // \Hostinger\Model\HostingV1PocketBaseCreateBackendRequest
 
@@ -49,7 +49,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **hostingV1PocketBaseCreateBackendRequest** | [**\Hostinger\Model\HostingV1PocketBaseCreateBackendRequest**](../Model/HostingV1PocketBaseCreateBackendRequest.md)|  | [optional] |
 
@@ -83,7 +83,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingPocketBaseApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 
 try {
@@ -98,7 +98,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 
 ### Return type
@@ -131,7 +131,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingPocketBaseApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 
 try {
@@ -146,7 +146,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 
 ### Return type
@@ -179,7 +179,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingPocketBaseApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 
 try {
     $result = $apiInstance->listAccountPocketBaseBackendsV1($username);
@@ -193,7 +193,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 
 ### Return type
 
@@ -225,7 +225,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingPocketBaseApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $hostingV1PocketBaseUpdateSuperuserRequest = new \Hostinger\Model\HostingV1PocketBaseUpdateSuperuserRequest(); // \Hostinger\Model\HostingV1PocketBaseUpdateSuperuserRequest
 
@@ -241,7 +241,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **hostingV1PocketBaseUpdateSuperuserRequest** | [**\Hostinger\Model\HostingV1PocketBaseUpdateSuperuserRequest**](../Model/HostingV1PocketBaseUpdateSuperuserRequest.md)|  | [optional] |
 

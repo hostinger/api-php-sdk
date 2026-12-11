@@ -30,7 +30,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressAIToolsApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $wordPressV1HostingerPluginsUpdateAiOptionStatusRequest = new \Hostinger\Model\WordPressV1HostingerPluginsUpdateAiOptionStatusRequest(); // \Hostinger\Model\WordPressV1HostingerPluginsUpdateAiOptionStatusRequest
 
@@ -46,7 +46,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **wordPressV1HostingerPluginsUpdateAiOptionStatusRequest** | [**\Hostinger\Model\WordPressV1HostingerPluginsUpdateAiOptionStatusRequest**](../Model/WordPressV1HostingerPluginsUpdateAiOptionStatusRequest.md)|  | |
 
@@ -80,7 +80,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressAIToolsApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $option = llmstxt; // string | Filter the status by a single AI option.
 
@@ -96,7 +96,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **option** | **string**| Filter the status by a single AI option. | [optional] |
 

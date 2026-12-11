@@ -130,7 +130,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $hostingV1WebsitesDeployArchiveRequest = new \Hostinger\Model\HostingV1WebsitesDeployArchiveRequest(); // \Hostinger\Model\HostingV1WebsitesDeployArchiveRequest
 
@@ -146,7 +146,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **hostingV1WebsitesDeployArchiveRequest** | [**\Hostinger\Model\HostingV1WebsitesDeployArchiveRequest**](../Model/HostingV1WebsitesDeployArchiveRequest.md)|  | |
 
@@ -180,7 +180,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $hostingV1WebsitesDeployArchiveRequest = new \Hostinger\Model\HostingV1WebsitesDeployArchiveRequest(); // \Hostinger\Model\HostingV1WebsitesDeployArchiveRequest
 
@@ -196,7 +196,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **hostingV1WebsitesDeployArchiveRequest** | [**\Hostinger\Model\HostingV1WebsitesDeployArchiveRequest**](../Model/HostingV1WebsitesDeployArchiveRequest.md)|  | |
 
@@ -230,7 +230,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $hostingV1ContentGenerateImagesRequest = new \Hostinger\Model\HostingV1ContentGenerateImagesRequest(); // \Hostinger\Model\HostingV1ContentGenerateImagesRequest
 
@@ -246,7 +246,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **hostingV1ContentGenerateImagesRequest** | [**\Hostinger\Model\HostingV1ContentGenerateImagesRequest**](../Model/HostingV1ContentGenerateImagesRequest.md)|  | |
 
@@ -280,7 +280,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $limit = 100; // int | How many of the most recent lines to return.
 
@@ -296,7 +296,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **limit** | **int**| How many of the most recent lines to return. | [optional] [default to 100] |
 
@@ -330,7 +330,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $generationId = 9d4f8a1e-2b3c-4d5e-8f6a-7b8c9d0e1f2a; // string | Generation ID returned when the generation was started
 
@@ -346,7 +346,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **generationId** | **string**| Generation ID returned when the generation was started | |
 
@@ -416,7 +416,7 @@ listWebsitesV1($page, $perPage, $username, $orderId, $isEnabled, $domain, $websi
 
 List websites
 
-Retrieve a paginated list of websites (CloudLinux, Builder, and Horizons) accessible to the authenticated client.  This endpoint returns websites from your hosting accounts as well as websites from other client hosting accounts that have shared access with you.  Each website includes a `website_type` field describing the type of website detected on the underlying platform (`wordpress`, `builder`, `horizons`, `nodejs`, or `other`). Some fields, such as `vhost_type`, `username`, and `root_directory`, only apply to CloudLinux websites and are null for other platforms.  Use `website_types` to list only websites of a given detected type, e.g. only WordPress websites (`website_types=wordpress`) or only Node.js websites (`website_types=nodejs`). Combine with the other available query parameters to filter by username, order ID, enabled status, or domain name for more targeted results.  A website appears in this list before its server-side setup has finished, and `is_enabled` reflects suspension, not readiness. To know when a newly created website is ready for file, deploy or database operations, poll the list website setups endpoint instead.
+Retrieve a paginated list of websites (CloudLinux, Builder, and Horizons) accessible to the authenticated client.  This endpoint returns websites from your hosting accounts as well as websites from other client hosting accounts that have shared access with you.  Each website includes a `website_type` field describing the type of website detected on the underlying platform (`wordpress`, `builder`, `horizons`, `nodejs`, or `other`). Some fields, such as `vhost_type` and `root_directory`, only apply to CloudLinux websites and are null for other platforms. `username` is null only for a website that is not on a hosting account.  Use `website_types` to list only websites of a given detected type, e.g. only WordPress websites (`website_types=wordpress`) or only Node.js websites (`website_types=nodejs`). Combine with the other available query parameters to filter by username, order ID, enabled status, or domain name for more targeted results.  A website appears in this list before its server-side setup has finished, and `is_enabled` reflects suspension, not readiness. To know when a newly created website is ready for file, deploy or database operations, poll the list website setups endpoint instead.
 
 ### Example
 
@@ -432,7 +432,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 $apiInstance = new Hostinger\Api\HostingWebsitesApi(config: $config);
 $page = 1; // int | Page number
 $perPage = 25; // int | Number of items per page
-$username = cl_user123; // string | Filter by specific username
+$username = u123456789; // string | Filter by hosting account username
 $orderId = 123; // int | Order ID
 $isEnabled = true; // bool | Filter by enabled status
 $domain = example.com; // string | Filter by domain name (case-insensitive substring match)
@@ -452,7 +452,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **page** | **int**| Page number | [optional] |
 | **perPage** | **int**| Number of items per page | [optional] [default to 25] |
-| **username** | **string**| Filter by specific username | [optional] |
+| **username** | **string**| Filter by hosting account username | [optional] |
 | **orderId** | **int**| Order ID | [optional] |
 | **isEnabled** | **bool**| Filter by enabled status | [optional] |
 | **domain** | **string**| Filter by domain name (case-insensitive substring match) | [optional] |

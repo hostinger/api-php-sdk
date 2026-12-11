@@ -30,7 +30,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressAIContentApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $wordPressV1ContentGenerateImagesRequest = new \Hostinger\Model\WordPressV1ContentGenerateImagesRequest(); // \Hostinger\Model\WordPressV1ContentGenerateImagesRequest
 
@@ -46,7 +46,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **wordPressV1ContentGenerateImagesRequest** | [**\Hostinger\Model\WordPressV1ContentGenerateImagesRequest**](../Model/WordPressV1ContentGenerateImagesRequest.md)|  | |
 
@@ -80,7 +80,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressAIContentApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $generationId = 9d4f8a1e-2b3c-4d5e-8f6a-7b8c9d0e1f2a; // string | Generation ID returned when the generation was started
 $type = image-generation; // string | Generation type to look up. When omitted, every generation type is checked.
@@ -97,7 +97,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **generationId** | **string**| Generation ID returned when the generation was started | |
 | **type** | **string**| Generation type to look up. When omitted, every generation type is checked. | [optional] |

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **domain** | **string** | Website domain. Null for U4S websites with no domain attached. |
 **vhostType** | **string** | Virtual host type. Only present for CloudLinux websites. |
 **isEnabled** | **bool** | True unless the website is suspended. Not a readiness signal: a website that is still being set up is enabled too, see the list website setups endpoint. |
-**username** | **string** | Username. Not applicable for U4S websites. |
+**username** | **string** | Hosting account username. Null for a website that is not on a hosting account. |
 **clientId** | **int** | Client ID |
 **orderId** | **int** | Order ID |
 **createdAt** | **\DateTime** | Creation date |

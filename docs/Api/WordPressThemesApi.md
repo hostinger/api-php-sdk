@@ -37,7 +37,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressThemesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $wordPressV1ThemesActivateThemeRequest = new \Hostinger\Model\WordPressV1ThemesActivateThemeRequest(); // \Hostinger\Model\WordPressV1ThemesActivateThemeRequest
 
@@ -53,7 +53,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **wordPressV1ThemesActivateThemeRequest** | [**\Hostinger\Model\WordPressV1ThemesActivateThemeRequest**](../Model/WordPressV1ThemesActivateThemeRequest.md)|  | |
 
@@ -87,7 +87,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressThemesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $wordPressV1ThemesDeployThemeRequest = new \Hostinger\Model\WordPressV1ThemesDeployThemeRequest(); // \Hostinger\Model\WordPressV1ThemesDeployThemeRequest
 
@@ -103,7 +103,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **wordPressV1ThemesDeployThemeRequest** | [**\Hostinger\Model\WordPressV1ThemesDeployThemeRequest**](../Model/WordPressV1ThemesDeployThemeRequest.md)|  | |
 
@@ -137,7 +137,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressThemesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $domain = mydomain.tld; // string | Domain name
 $wordPressV1ThemesDeployThemeRequest = new \Hostinger\Model\WordPressV1ThemesDeployThemeRequest(); // \Hostinger\Model\WordPressV1ThemesDeployThemeRequest
 
@@ -153,7 +153,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **domain** | **string**| Domain name | |
 | **wordPressV1ThemesDeployThemeRequest** | [**\Hostinger\Model\WordPressV1ThemesDeployThemeRequest**](../Model/WordPressV1ThemesDeployThemeRequest.md)|  | |
 
@@ -187,7 +187,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressThemesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $wordPressV1ThemesInstallThemeRequest = new \Hostinger\Model\WordPressV1ThemesInstallThemeRequest(); // \Hostinger\Model\WordPressV1ThemesInstallThemeRequest
 
@@ -203,7 +203,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **wordPressV1ThemesInstallThemeRequest** | [**\Hostinger\Model\WordPressV1ThemesInstallThemeRequest**](../Model/WordPressV1ThemesInstallThemeRequest.md)|  | |
 
@@ -237,7 +237,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressThemesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 
 try {
@@ -252,7 +252,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 
 ### Return type
@@ -271,7 +271,7 @@ listWordPressThemesV1($orderId, $search): \Hostinger\Model\WordPressV1ThemesThem
 
 List WordPress themes
 
-List WordPress themes available to install.  Use the returned `slug` values with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.
+List WordPress themes available to install.  Use the returned `slug` values with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.  To list the themes already installed on a WordPress installation, use GET /api/hosting/v1/accounts/{username}/wordpress/{software}/themes.
 
 ### Example
 
@@ -333,7 +333,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressThemesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $wordPressV1ThemesUninstallThemesRequest = new \Hostinger\Model\WordPressV1ThemesUninstallThemesRequest(); // \Hostinger\Model\WordPressV1ThemesUninstallThemesRequest
 
@@ -349,7 +349,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **wordPressV1ThemesUninstallThemesRequest** | [**\Hostinger\Model\WordPressV1ThemesUninstallThemesRequest**](../Model/WordPressV1ThemesUninstallThemesRequest.md)|  | |
 
@@ -383,7 +383,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressThemesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $wordPressV1ThemesUninstallThemesRequest = new \Hostinger\Model\WordPressV1ThemesUninstallThemesRequest(); // \Hostinger\Model\WordPressV1ThemesUninstallThemesRequest
 
@@ -399,7 +399,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **wordPressV1ThemesUninstallThemesRequest** | [**\Hostinger\Model\WordPressV1ThemesUninstallThemesRequest**](../Model/WordPressV1ThemesUninstallThemesRequest.md)|  | |
 
@@ -433,7 +433,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressThemesApi(config: $config);
-$username = u123456789; // string
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 $software = 1232456789; // string | WordPress installation (software) identifier
 $wordPressV1ThemesUpdateThemesRequest = new \Hostinger\Model\WordPressV1ThemesUpdateThemesRequest(); // \Hostinger\Model\WordPressV1ThemesUpdateThemesRequest
 
@@ -449,7 +449,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **username** | **string**|  | |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
 | **software** | **string**| WordPress installation (software) identifier | |
 | **wordPressV1ThemesUpdateThemesRequest** | [**\Hostinger\Model\WordPressV1ThemesUpdateThemesRequest**](../Model/WordPressV1ThemesUpdateThemesRequest.md)|  | |
 
