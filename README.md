@@ -195,9 +195,15 @@ Class | Method | HTTP request | Description
 *EcommerceIntegrationsApi* | [**syncProductsFromPrintfulV1**](docs/Api/EcommerceIntegrationsApi.md#syncproductsfromprintfulv1) | **POST** /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync | Sync products from Printful
 *EcommerceMiscellaneousApi* | [**getCustomStorefrontSetupInstructionsV1**](docs/Api/EcommerceMiscellaneousApi.md#getcustomstorefrontsetupinstructionsv1) | **GET** /api/ecommerce/v1/miscellaneous/custom-storefront-instructions | Get custom storefront setup instructions
 *EcommerceOrdersApi* | [**cancelAnOrderV1**](docs/Api/EcommerceOrdersApi.md#cancelanorderv1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel | Cancel an order
+*EcommerceOrdersApi* | [**createOrderDownloadsLinkV1**](docs/Api/EcommerceOrdersApi.md#createorderdownloadslinkv1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link | Create order downloads link
+*EcommerceOrdersApi* | [**emailInvoiceArchiveV1**](docs/Api/EcommerceOrdersApi.md#emailinvoicearchivev1) | **POST** /api/ecommerce/v1/stores/{store_id}/invoices/exports | Email invoice archive
 *EcommerceOrdersApi* | [**fulfilAnOrderV1**](docs/Api/EcommerceOrdersApi.md#fulfilanorderv1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill | Fulfil an order
+*EcommerceOrdersApi* | [**listOrderInvoicesV1**](docs/Api/EcommerceOrdersApi.md#listorderinvoicesv1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices | List order invoices
 *EcommerceOrdersApi* | [**listStoreOrdersV1**](docs/Api/EcommerceOrdersApi.md#liststoreordersv1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders | List store orders
+*EcommerceOrdersApi* | [**markAnOrderAsRefundedV1**](docs/Api/EcommerceOrdersApi.md#markanorderasrefundedv1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded | Mark an order as refunded
+*EcommerceOrdersApi* | [**resendOrderDigitalProductsEmailV1**](docs/Api/EcommerceOrdersApi.md#resendorderdigitalproductsemailv1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend | Resend order digital products email
 *EcommerceOrdersApi* | [**retrieveAnOrderV1**](docs/Api/EcommerceOrdersApi.md#retrieveanorderv1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders/{order_id} | Retrieve an order
+*EcommerceOrdersApi* | [**updateOrderTrackingV1**](docs/Api/EcommerceOrdersApi.md#updateordertrackingv1) | **PUT** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking | Update order tracking
 *EcommercePaymentsApi* | [**createAPaymentProviderConnectLinkV1**](docs/Api/EcommercePaymentsApi.md#createapaymentproviderconnectlinkv1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-providers/{provider_id}/connect-link | Create a payment provider connect link
 *EcommercePaymentsApi* | [**enableManualPaymentMethodV1**](docs/Api/EcommercePaymentsApi.md#enablemanualpaymentmethodv1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-methods/manual | Enable manual payment method
 *EcommercePaymentsApi* | [**listStorePaymentProvidersV1**](docs/Api/EcommercePaymentsApi.md#liststorepaymentprovidersv1) | **GET** /api/ecommerce/v1/stores/{store_id}/payment-providers | List store payment providers
@@ -230,8 +236,13 @@ Class | Method | HTTP request | Description
 *EcommerceShippingApi* | [**updateAShippingZoneV1**](docs/Api/EcommerceShippingApi.md#updateashippingzonev1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} | Update a shipping zone
 *EcommerceStoresApi* | [**createStoreV1**](docs/Api/EcommerceStoresApi.md#createstorev1) | **POST** /api/ecommerce/v1/stores | Create store
 *EcommerceStoresApi* | [**deleteStoreV1**](docs/Api/EcommerceStoresApi.md#deletestorev1) | **DELETE** /api/ecommerce/v1/stores/{store_id} | Delete store
+*EcommerceStoresApi* | [**getQuickLinkSocialProfilesV1**](docs/Api/EcommerceStoresApi.md#getquicklinksocialprofilesv1) | **GET** /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles | Get Quick Link social profiles
 *EcommerceStoresApi* | [**getStoreMetadataV1**](docs/Api/EcommerceStoresApi.md#getstoremetadatav1) | **GET** /api/ecommerce/v1/stores/{store_id}/metadata | Get store metadata
 *EcommerceStoresApi* | [**getStoresV1**](docs/Api/EcommerceStoresApi.md#getstoresv1) | **GET** /api/ecommerce/v1/stores | Get stores
+*EcommerceStoresApi* | [**setStoreTaxModelV1**](docs/Api/EcommerceStoresApi.md#setstoretaxmodelv1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/tax-model | Set store tax model
+*EcommerceStoresApi* | [**updateQuickLinkSocialProfilesV1**](docs/Api/EcommerceStoresApi.md#updatequicklinksocialprofilesv1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles | Update Quick Link social profiles
+*EcommerceStoresApi* | [**updateStoreSettingsV1**](docs/Api/EcommerceStoresApi.md#updatestoresettingsv1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/details | Update store settings
+*EcommerceStoresApi* | [**updateStoreV1**](docs/Api/EcommerceStoresApi.md#updatestorev1) | **PATCH** /api/ecommerce/v1/stores/{store_id} | Update store
 *EcommerceTaxesApi* | [**createATaxRegionV1**](docs/Api/EcommerceTaxesApi.md#createataxregionv1) | **POST** /api/ecommerce/v1/stores/{store_id}/tax-regions | Create a tax region
 *EcommerceTaxesApi* | [**deleteATaxRegionV1**](docs/Api/EcommerceTaxesApi.md#deleteataxregionv1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} | Delete a tax region
 *EcommerceTaxesApi* | [**listTaxRegionCountriesV1**](docs/Api/EcommerceTaxesApi.md#listtaxregioncountriesv1) | **GET** /api/ecommerce/v1/stores/{store_id}/tax-regions/countries | List tax region countries
@@ -828,10 +839,13 @@ Class | Method | HTTP request | Description
 - [EcommerceV1DiscountCreateDiscountRequest](docs/Model/EcommerceV1DiscountCreateDiscountRequest.md)
 - [EcommerceV1DiscountDiscountResource](docs/Model/EcommerceV1DiscountDiscountResource.md)
 - [EcommerceV1DiscountDiscountResponseResource](docs/Model/EcommerceV1DiscountDiscountResponseResource.md)
+- [EcommerceV1InvoiceExportRequest](docs/Model/EcommerceV1InvoiceExportRequest.md)
+- [EcommerceV1InvoiceInvoiceExportResource](docs/Model/EcommerceV1InvoiceInvoiceExportResource.md)
 - [EcommerceV1MiscellaneousCustomStorefrontInstructionsResource](docs/Model/EcommerceV1MiscellaneousCustomStorefrontInstructionsResource.md)
 - [EcommerceV1OrderCancelRequest](docs/Model/EcommerceV1OrderCancelRequest.md)
 - [EcommerceV1OrderFulfillRequest](docs/Model/EcommerceV1OrderFulfillRequest.md)
 - [EcommerceV1OrderFulfillRequestItemsInner](docs/Model/EcommerceV1OrderFulfillRequestItemsInner.md)
+- [EcommerceV1OrderMarkRefundedRequest](docs/Model/EcommerceV1OrderMarkRefundedRequest.md)
 - [EcommerceV1OrderOrderDetailResource](docs/Model/EcommerceV1OrderOrderDetailResource.md)
 - [EcommerceV1OrderOrderDetailResourceBillingAddress](docs/Model/EcommerceV1OrderOrderDetailResourceBillingAddress.md)
 - [EcommerceV1OrderOrderDetailResourceFulfillmentsInner](docs/Model/EcommerceV1OrderOrderDetailResourceFulfillmentsInner.md)
@@ -839,10 +853,18 @@ Class | Method | HTTP request | Description
 - [EcommerceV1OrderOrderDetailResourceItemsInner](docs/Model/EcommerceV1OrderOrderDetailResourceItemsInner.md)
 - [EcommerceV1OrderOrderDetailResourceShippingAddress](docs/Model/EcommerceV1OrderOrderDetailResourceShippingAddress.md)
 - [EcommerceV1OrderOrderDetailResponseResource](docs/Model/EcommerceV1OrderOrderDetailResponseResource.md)
+- [EcommerceV1OrderOrderDigitalEmailResource](docs/Model/EcommerceV1OrderOrderDigitalEmailResource.md)
+- [EcommerceV1OrderOrderDigitalEmailResponseResource](docs/Model/EcommerceV1OrderOrderDigitalEmailResponseResource.md)
+- [EcommerceV1OrderOrderDownloadsLinkResource](docs/Model/EcommerceV1OrderOrderDownloadsLinkResource.md)
+- [EcommerceV1OrderOrderDownloadsLinkResponseResource](docs/Model/EcommerceV1OrderOrderDownloadsLinkResponseResource.md)
+- [EcommerceV1OrderOrderInvoiceListResource](docs/Model/EcommerceV1OrderOrderInvoiceListResource.md)
+- [EcommerceV1OrderOrderInvoiceResource](docs/Model/EcommerceV1OrderOrderInvoiceResource.md)
 - [EcommerceV1OrderOrderMetadataResource](docs/Model/EcommerceV1OrderOrderMetadataResource.md)
 - [EcommerceV1OrderOrderResource](docs/Model/EcommerceV1OrderOrderResource.md)
 - [EcommerceV1OrderOrderResponseResource](docs/Model/EcommerceV1OrderOrderResponseResource.md)
 - [EcommerceV1OrderOrderShippingMethodResource](docs/Model/EcommerceV1OrderOrderShippingMethodResource.md)
+- [EcommerceV1OrderUpdateTrackingRequest](docs/Model/EcommerceV1OrderUpdateTrackingRequest.md)
+- [EcommerceV1OrderUpdateTrackingRequestTrackingInner](docs/Model/EcommerceV1OrderUpdateTrackingRequestTrackingInner.md)
 - [EcommerceV1PaymentEnableManualPaymentRequest](docs/Model/EcommerceV1PaymentEnableManualPaymentRequest.md)
 - [EcommerceV1PaymentManualPaymentResource](docs/Model/EcommerceV1PaymentManualPaymentResource.md)
 - [EcommerceV1PaymentManualPaymentResourcePaymentMethod](docs/Model/EcommerceV1PaymentManualPaymentResourcePaymentMethod.md)
@@ -914,16 +936,27 @@ Class | Method | HTTP request | Description
 - [EcommerceV1ShippingZoneZoneResource](docs/Model/EcommerceV1ShippingZoneZoneResource.md)
 - [EcommerceV1ShippingZoneZoneResourceCountriesInner](docs/Model/EcommerceV1ShippingZoneZoneResourceCountriesInner.md)
 - [EcommerceV1ShippingZoneZoneResponseResource](docs/Model/EcommerceV1ShippingZoneZoneResponseResource.md)
+- [EcommerceV1StoreDetailsUpdateRequest](docs/Model/EcommerceV1StoreDetailsUpdateRequest.md)
+- [EcommerceV1StoreDetailsUpdateRequestCompanyAddress](docs/Model/EcommerceV1StoreDetailsUpdateRequestCompanyAddress.md)
+- [EcommerceV1StoreSocialProfileUpdateRequest](docs/Model/EcommerceV1StoreSocialProfileUpdateRequest.md)
+- [EcommerceV1StoreSocialProfilesResource](docs/Model/EcommerceV1StoreSocialProfilesResource.md)
+- [EcommerceV1StoreSocialProfilesResourceSocialProfiles](docs/Model/EcommerceV1StoreSocialProfilesResourceSocialProfiles.md)
 - [EcommerceV1StoreStoreCreationResource](docs/Model/EcommerceV1StoreStoreCreationResource.md)
 - [EcommerceV1StoreStoreCreationResourceSalesChannel](docs/Model/EcommerceV1StoreStoreCreationResourceSalesChannel.md)
 - [EcommerceV1StoreStoreCreationResourceStore](docs/Model/EcommerceV1StoreStoreCreationResourceStore.md)
 - [EcommerceV1StoreStoreDeleteResource](docs/Model/EcommerceV1StoreStoreDeleteResource.md)
+- [EcommerceV1StoreStoreDetailsResource](docs/Model/EcommerceV1StoreStoreDetailsResource.md)
+- [EcommerceV1StoreStoreDetailsResourceStore](docs/Model/EcommerceV1StoreStoreDetailsResourceStore.md)
+- [EcommerceV1StoreStoreDetailsResourceStoreCompanyAddress](docs/Model/EcommerceV1StoreStoreDetailsResourceStoreCompanyAddress.md)
 - [EcommerceV1StoreStoreMetadataResource](docs/Model/EcommerceV1StoreStoreMetadataResource.md)
 - [EcommerceV1StoreStoreMetadataResourceMetadata](docs/Model/EcommerceV1StoreStoreMetadataResourceMetadata.md)
 - [EcommerceV1StoreStoreMetadataResourceMetadataDefaultCurrency](docs/Model/EcommerceV1StoreStoreMetadataResourceMetadataDefaultCurrency.md)
 - [EcommerceV1StoreStoreRequest](docs/Model/EcommerceV1StoreStoreRequest.md)
 - [EcommerceV1StoreStoreRequestSalesChannel](docs/Model/EcommerceV1StoreStoreRequestSalesChannel.md)
 - [EcommerceV1StoreStoreResource](docs/Model/EcommerceV1StoreStoreResource.md)
+- [EcommerceV1StoreStoreUpdateResource](docs/Model/EcommerceV1StoreStoreUpdateResource.md)
+- [EcommerceV1StoreTaxModelUpdateRequest](docs/Model/EcommerceV1StoreTaxModelUpdateRequest.md)
+- [EcommerceV1StoreUpdateRequest](docs/Model/EcommerceV1StoreUpdateRequest.md)
 - [EcommerceV1TaxSetRateRequest](docs/Model/EcommerceV1TaxSetRateRequest.md)
 - [EcommerceV1TaxStoreRequest](docs/Model/EcommerceV1TaxStoreRequest.md)
 - [EcommerceV1TaxTaxRateResource](docs/Model/EcommerceV1TaxTaxRateResource.md)
