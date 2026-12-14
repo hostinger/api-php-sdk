@@ -126,8 +126,10 @@ Class | Method | HTTP request | Description
 *BillingPromotionsApi* | [**getClaimablePromotionListV1**](docs/Api/BillingPromotionsApi.md#getclaimablepromotionlistv1) | **GET** /api/billing/v1/promotions | Get claimable promotion list
 *BillingSubscriptionsApi* | [**disableAutoRenewalV1**](docs/Api/BillingSubscriptionsApi.md#disableautorenewalv1) | **DELETE** /api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/disable | Disable auto-renewal
 *BillingSubscriptionsApi* | [**enableAutoRenewalV1**](docs/Api/BillingSubscriptionsApi.md#enableautorenewalv1) | **PATCH** /api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/enable | Enable auto-renewal
+*BillingSubscriptionsApi* | [**estimateSubscriptionUpgradeV1**](docs/Api/BillingSubscriptionsApi.md#estimatesubscriptionupgradev1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate | Estimate subscription upgrade
 *BillingSubscriptionsApi* | [**getSubscriptionListV1**](docs/Api/BillingSubscriptionsApi.md#getsubscriptionlistv1) | **GET** /api/billing/v1/subscriptions | Get subscription list
 *BillingSubscriptionsApi* | [**renewSubscriptionV1**](docs/Api/BillingSubscriptionsApi.md#renewsubscriptionv1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/renew | Renew subscription
+*BillingSubscriptionsApi* | [**upgradeSubscriptionV1**](docs/Api/BillingSubscriptionsApi.md#upgradesubscriptionv1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/upgrade | Upgrade subscription
 *DNSPropagationApi* | [**checkDNSRecordPropagationV1**](docs/Api/DNSPropagationApi.md#checkdnsrecordpropagationv1) | **GET** /api/dns/v1/propagation/{domain}/{type} | Check DNS record propagation
 *DNSSnapshotApi* | [**getDNSSnapshotListV1**](docs/Api/DNSSnapshotApi.md#getdnssnapshotlistv1) | **GET** /api/dns/v1/snapshots/{domain} | Get DNS snapshot list
 *DNSSnapshotApi* | [**getDNSSnapshotV1**](docs/Api/DNSSnapshotApi.md#getdnssnapshotv1) | **GET** /api/dns/v1/snapshots/{domain}/{snapshotId} | Get DNS snapshot
@@ -205,8 +207,11 @@ Class | Method | HTTP request | Description
 *EcommerceOrdersApi* | [**retrieveAnOrderV1**](docs/Api/EcommerceOrdersApi.md#retrieveanorderv1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders/{order_id} | Retrieve an order
 *EcommerceOrdersApi* | [**updateOrderTrackingV1**](docs/Api/EcommerceOrdersApi.md#updateordertrackingv1) | **PUT** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking | Update order tracking
 *EcommercePaymentsApi* | [**createAPaymentProviderConnectLinkV1**](docs/Api/EcommercePaymentsApi.md#createapaymentproviderconnectlinkv1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-providers/{provider_id}/connect-link | Create a payment provider connect link
+*EcommercePaymentsApi* | [**disableTestPaymentMethodV1**](docs/Api/EcommercePaymentsApi.md#disabletestpaymentmethodv1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/payment-methods/test | Disable test payment method
 *EcommercePaymentsApi* | [**enableManualPaymentMethodV1**](docs/Api/EcommercePaymentsApi.md#enablemanualpaymentmethodv1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-methods/manual | Enable manual payment method
 *EcommercePaymentsApi* | [**listStorePaymentProvidersV1**](docs/Api/EcommercePaymentsApi.md#liststorepaymentprovidersv1) | **GET** /api/ecommerce/v1/stores/{store_id}/payment-providers | List store payment providers
+*EcommercePaymentsApi* | [**removeAPaymentMethodV1**](docs/Api/EcommercePaymentsApi.md#removeapaymentmethodv1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} | Remove a payment method
+*EcommercePaymentsApi* | [**updateAPaymentMethodV1**](docs/Api/EcommercePaymentsApi.md#updateapaymentmethodv1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} | Update a payment method
 *EcommerceProductVariantsApi* | [**createAProductVariantV1**](docs/Api/EcommerceProductVariantsApi.md#createaproductvariantv1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants | Create a product variant
 *EcommerceProductVariantsApi* | [**deleteAProductVariantV1**](docs/Api/EcommerceProductVariantsApi.md#deleteaproductvariantv1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id} | Delete a product variant
 *EcommerceProductVariantsApi* | [**listProductVariantsV1**](docs/Api/EcommerceProductVariantsApi.md#listproductvariantsv1) | **GET** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants | List product variants
@@ -763,7 +768,11 @@ Class | Method | HTTP request | Description
 - [BillingV1SubscriptionCancelRequest](docs/Model/BillingV1SubscriptionCancelRequest.md)
 - [BillingV1SubscriptionRenewalRenewRequest](docs/Model/BillingV1SubscriptionRenewalRenewRequest.md)
 - [BillingV1SubscriptionSubscriptionResource](docs/Model/BillingV1SubscriptionSubscriptionResource.md)
+- [BillingV1SubscriptionSubscriptionUpgradePriceResource](docs/Model/BillingV1SubscriptionSubscriptionUpgradePriceResource.md)
 - [BillingV1SubscriptionTrialSubscriptionResource](docs/Model/BillingV1SubscriptionTrialSubscriptionResource.md)
+- [BillingV1SubscriptionUpgradeEstimateRequest](docs/Model/BillingV1SubscriptionUpgradeEstimateRequest.md)
+- [BillingV1SubscriptionUpgradeUpgradeEstimateResource](docs/Model/BillingV1SubscriptionUpgradeUpgradeEstimateResource.md)
+- [BillingV1SubscriptionUpgradeUpgradeRequest](docs/Model/BillingV1SubscriptionUpgradeUpgradeRequest.md)
 - [CommonSchemaPaginationMetaSchema](docs/Model/CommonSchemaPaginationMetaSchema.md)
 - [CommonSuccessEmptyResource](docs/Model/CommonSuccessEmptyResource.md)
 - [DNSV1PropagationAuthoritativeAnswerResource](docs/Model/DNSV1PropagationAuthoritativeAnswerResource.md)
@@ -870,10 +879,19 @@ Class | Method | HTTP request | Description
 - [EcommerceV1PaymentManualPaymentResourcePaymentMethod](docs/Model/EcommerceV1PaymentManualPaymentResourcePaymentMethod.md)
 - [EcommerceV1PaymentProviderPaymentProviderConnectLinkResource](docs/Model/EcommerceV1PaymentProviderPaymentProviderConnectLinkResource.md)
 - [EcommerceV1PaymentProviderPaymentProviderConnectLinkResourceData](docs/Model/EcommerceV1PaymentProviderPaymentProviderConnectLinkResourceData.md)
+- [EcommerceV1PaymentProviderPaymentProviderDeletedResource](docs/Model/EcommerceV1PaymentProviderPaymentProviderDeletedResource.md)
+- [EcommerceV1PaymentProviderPaymentProviderDeletedResourceData](docs/Model/EcommerceV1PaymentProviderPaymentProviderDeletedResourceData.md)
 - [EcommerceV1PaymentProviderPaymentProviderListResource](docs/Model/EcommerceV1PaymentProviderPaymentProviderListResource.md)
 - [EcommerceV1PaymentProviderPaymentProviderListResourceData](docs/Model/EcommerceV1PaymentProviderPaymentProviderListResourceData.md)
 - [EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableInner](docs/Model/EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableInner.md)
 - [EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedInner](docs/Model/EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedInner.md)
+- [EcommerceV1PaymentProviderPaymentProviderUpdateResource](docs/Model/EcommerceV1PaymentProviderPaymentProviderUpdateResource.md)
+- [EcommerceV1PaymentProviderPaymentProviderUpdateResourceData](docs/Model/EcommerceV1PaymentProviderPaymentProviderUpdateResourceData.md)
+- [EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePay](docs/Model/EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePay.md)
+- [EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProvider](docs/Model/EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProvider.md)
+- [EcommerceV1PaymentProviderUpdateRequest](docs/Model/EcommerceV1PaymentProviderUpdateRequest.md)
+- [EcommerceV1PaymentTestPaymentResource](docs/Model/EcommerceV1PaymentTestPaymentResource.md)
+- [EcommerceV1PaymentTestPaymentResourcePaymentMethod](docs/Model/EcommerceV1PaymentTestPaymentResourcePaymentMethod.md)
 - [EcommerceV1PrintfulPrintfulConnectionResource](docs/Model/EcommerceV1PrintfulPrintfulConnectionResource.md)
 - [EcommerceV1PrintfulPrintfulConnectionResourceConnectionsInner](docs/Model/EcommerceV1PrintfulPrintfulConnectionResourceConnectionsInner.md)
 - [EcommerceV1PrintfulPrintfulDisconnectResource](docs/Model/EcommerceV1PrintfulPrintfulDisconnectResource.md)

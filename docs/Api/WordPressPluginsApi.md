@@ -131,7 +131,7 @@ checkIfWooCommerceIsInstalledV1($domain): \Hostinger\Model\WordPressV1PluginsWoo
 
 Check if WooCommerce is installed
 
-Check whether WooCommerce is installed on any WordPress installation of a domain. Optionally filter by domain to scope the check.
+Check whether WooCommerce is installed on any of your WordPress installations, or only on the one at the given domain.
 
 ### Example
 
@@ -145,7 +145,7 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\WordPressPluginsApi(config: $config);
-$domain = example.com; // string | Filter by domain name (case-insensitive substring match)
+$domain = example.com; // string | Domain of the WordPress installation to check (exact match, not substring). Omit to check all installations.
 
 try {
     $result = $apiInstance->checkIfWooCommerceIsInstalledV1($domain);
@@ -159,7 +159,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **domain** | **string**| Filter by domain name (case-insensitive substring match) | [optional] |
+| **domain** | **string**| Domain of the WordPress installation to check (exact match, not substring). Omit to check all installations. | [optional] |
 
 ### Return type
 
