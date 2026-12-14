@@ -218,9 +218,14 @@ Class | Method | HTTP request | Description
 *EcommerceStoresApi* | [**getStoresV1**](docs/Api/EcommerceStoresApi.md#getstoresv1) | **GET** /api/ecommerce/v1/stores | Get stores
 *EcommerceWebhooksApi* | [**createAnEcommerceWebhookV1**](docs/Api/EcommerceWebhooksApi.md#createanecommercewebhookv1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks | Create an ecommerce webhook
 *EcommerceWebhooksApi* | [**deleteAnEcommerceWebhookV1**](docs/Api/EcommerceWebhooksApi.md#deleteanecommercewebhookv1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Delete an ecommerce webhook
+*EcommerceWebhooksApi* | [**getAnEcommerceWebhookDeliveryV1**](docs/Api/EcommerceWebhooksApi.md#getanecommercewebhookdeliveryv1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id} | Get an ecommerce webhook delivery
+*EcommerceWebhooksApi* | [**getAnEcommerceWebhookEventPayloadV1**](docs/Api/EcommerceWebhooksApi.md#getanecommercewebhookeventpayloadv1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload | Get an ecommerce webhook event payload
 *EcommerceWebhooksApi* | [**getAnEcommerceWebhookV1**](docs/Api/EcommerceWebhooksApi.md#getanecommercewebhookv1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Get an ecommerce webhook
+*EcommerceWebhooksApi* | [**listEcommerceWebhookDeliveriesV1**](docs/Api/EcommerceWebhooksApi.md#listecommercewebhookdeliveriesv1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries | List ecommerce webhook deliveries
+*EcommerceWebhooksApi* | [**listEcommerceWebhookSamplesV1**](docs/Api/EcommerceWebhooksApi.md#listecommercewebhooksamplesv1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/samples | List ecommerce webhook samples
 *EcommerceWebhooksApi* | [**listEcommerceWebhooksV1**](docs/Api/EcommerceWebhooksApi.md#listecommercewebhooksv1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks | List ecommerce webhooks
 *EcommerceWebhooksApi* | [**rotateAnEcommerceWebhookSecretV1**](docs/Api/EcommerceWebhooksApi.md#rotateanecommercewebhooksecretv1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret | Rotate an ecommerce webhook secret
+*EcommerceWebhooksApi* | [**sendATestEcommerceWebhookEventV1**](docs/Api/EcommerceWebhooksApi.md#sendatestecommercewebhookeventv1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test | Send a test ecommerce webhook event
 *EcommerceWebhooksApi* | [**updateAnEcommerceWebhookV1**](docs/Api/EcommerceWebhooksApi.md#updateanecommercewebhookv1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Update an ecommerce webhook
 *GPUCatalogApi* | [**getPoolInstanceTypesV1**](docs/Api/GPUCatalogApi.md#getpoolinstancetypesv1) | **GET** /api/gpu/v1/pools/{poolId}/instances | Get pool instance types
 *GPUCatalogApi* | [**getPoolListV1**](docs/Api/GPUCatalogApi.md#getpoollistv1) | **GET** /api/gpu/v1/pools | Get pool list
@@ -793,6 +798,7 @@ Class | Method | HTTP request | Description
 - [DomainsV1WHOISStoreRequest](docs/Model/DomainsV1WHOISStoreRequest.md)
 - [EcommerceGetStoresV1200Response](docs/Model/EcommerceGetStoresV1200Response.md)
 - [EcommerceListDiscountsV1200Response](docs/Model/EcommerceListDiscountsV1200Response.md)
+- [EcommerceListEcommerceWebhookDeliveriesV1200Response](docs/Model/EcommerceListEcommerceWebhookDeliveriesV1200Response.md)
 - [EcommerceListProductVariantsV1200Response](docs/Model/EcommerceListProductVariantsV1200Response.md)
 - [EcommerceListProductsV1200Response](docs/Model/EcommerceListProductsV1200Response.md)
 - [EcommerceListStoreOrdersV1200Response](docs/Model/EcommerceListStoreOrdersV1200Response.md)
@@ -876,13 +882,23 @@ Class | Method | HTTP request | Description
 - [EcommerceV1VariantVariantResource](docs/Model/EcommerceV1VariantVariantResource.md)
 - [EcommerceV1VariantVariantResourceOptionsInner](docs/Model/EcommerceV1VariantVariantResourceOptionsInner.md)
 - [EcommerceV1VariantVariantResponseResource](docs/Model/EcommerceV1VariantVariantResponseResource.md)
+- [EcommerceV1WebhookSendTestRequest](docs/Model/EcommerceV1WebhookSendTestRequest.md)
 - [EcommerceV1WebhookStoreRequest](docs/Model/EcommerceV1WebhookStoreRequest.md)
 - [EcommerceV1WebhookUpdateRequest](docs/Model/EcommerceV1WebhookUpdateRequest.md)
 - [EcommerceV1WebhookWebhookCreationResource](docs/Model/EcommerceV1WebhookWebhookCreationResource.md)
+- [EcommerceV1WebhookWebhookDeliveryAttemptResource](docs/Model/EcommerceV1WebhookWebhookDeliveryAttemptResource.md)
+- [EcommerceV1WebhookWebhookDeliveryDetailResource](docs/Model/EcommerceV1WebhookWebhookDeliveryDetailResource.md)
+- [EcommerceV1WebhookWebhookDeliveryDetailResourceDelivery](docs/Model/EcommerceV1WebhookWebhookDeliveryDetailResourceDelivery.md)
+- [EcommerceV1WebhookWebhookDeliveryResource](docs/Model/EcommerceV1WebhookWebhookDeliveryResource.md)
 - [EcommerceV1WebhookWebhookEndpointResource](docs/Model/EcommerceV1WebhookWebhookEndpointResource.md)
+- [EcommerceV1WebhookWebhookEnvelopeResource](docs/Model/EcommerceV1WebhookWebhookEnvelopeResource.md)
+- [EcommerceV1WebhookWebhookEventPayloadResource](docs/Model/EcommerceV1WebhookWebhookEventPayloadResource.md)
 - [EcommerceV1WebhookWebhookListResource](docs/Model/EcommerceV1WebhookWebhookListResource.md)
 - [EcommerceV1WebhookWebhookResource](docs/Model/EcommerceV1WebhookWebhookResource.md)
+- [EcommerceV1WebhookWebhookSampleListResource](docs/Model/EcommerceV1WebhookWebhookSampleListResource.md)
 - [EcommerceV1WebhookWebhookSecretResource](docs/Model/EcommerceV1WebhookWebhookSecretResource.md)
+- [EcommerceV1WebhookWebhookTestResource](docs/Model/EcommerceV1WebhookWebhookTestResource.md)
+- [EcommerceV1WebhookWebhookTestResourceTest](docs/Model/EcommerceV1WebhookWebhookTestResourceTest.md)
 - [GPUV1ExposedServiceExposedServiceResource](docs/Model/GPUV1ExposedServiceExposedServiceResource.md)
 - [GPUV1ExposedServiceStoreRequest](docs/Model/GPUV1ExposedServiceStoreRequest.md)
 - [GPUV1InstanceCredentialsResource](docs/Model/GPUV1InstanceCredentialsResource.md)
