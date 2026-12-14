@@ -219,7 +219,15 @@ Class | Method | HTTP request | Description
 *EcommerceSalesChannelsApi* | [**createASalesChannelV1**](docs/Api/EcommerceSalesChannelsApi.md#createasaleschannelv1) | **POST** /api/ecommerce/v1/stores/{store_id}/sales-channels | Create a sales channel
 *EcommerceSalesChannelsApi* | [**listSalesChannelsV1**](docs/Api/EcommerceSalesChannelsApi.md#listsaleschannelsv1) | **GET** /api/ecommerce/v1/stores/{store_id}/sales-channels | List sales channels
 *EcommerceSalesChannelsApi* | [**updateSalesChannelV1**](docs/Api/EcommerceSalesChannelsApi.md#updatesaleschannelv1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/sales-channels/{sales_channel_id} | Update sales channel
+*EcommerceShippingApi* | [**createAShippingRateV1**](docs/Api/EcommerceShippingApi.md#createashippingratev1) | **POST** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates | Create a shipping rate
+*EcommerceShippingApi* | [**createAShippingZoneV1**](docs/Api/EcommerceShippingApi.md#createashippingzonev1) | **POST** /api/ecommerce/v1/stores/{store_id}/shipping/zones | Create a shipping zone
+*EcommerceShippingApi* | [**deleteAShippingRateV1**](docs/Api/EcommerceShippingApi.md#deleteashippingratev1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} | Delete a shipping rate
+*EcommerceShippingApi* | [**deleteAShippingZoneV1**](docs/Api/EcommerceShippingApi.md#deleteashippingzonev1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} | Delete a shipping zone
+*EcommerceShippingApi* | [**listShippingProvidersV1**](docs/Api/EcommerceShippingApi.md#listshippingprovidersv1) | **GET** /api/ecommerce/v1/stores/{store_id}/shipping/providers | List shipping providers
+*EcommerceShippingApi* | [**listShippingZonesV1**](docs/Api/EcommerceShippingApi.md#listshippingzonesv1) | **GET** /api/ecommerce/v1/stores/{store_id}/shipping/zones | List shipping zones
 *EcommerceShippingApi* | [**setStoreShippingV1**](docs/Api/EcommerceShippingApi.md#setstoreshippingv1) | **POST** /api/ecommerce/v1/stores/{store_id}/shipping | Set store shipping
+*EcommerceShippingApi* | [**updateAShippingRateV1**](docs/Api/EcommerceShippingApi.md#updateashippingratev1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} | Update a shipping rate
+*EcommerceShippingApi* | [**updateAShippingZoneV1**](docs/Api/EcommerceShippingApi.md#updateashippingzonev1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} | Update a shipping zone
 *EcommerceStoresApi* | [**createStoreV1**](docs/Api/EcommerceStoresApi.md#createstorev1) | **POST** /api/ecommerce/v1/stores | Create store
 *EcommerceStoresApi* | [**deleteStoreV1**](docs/Api/EcommerceStoresApi.md#deletestorev1) | **DELETE** /api/ecommerce/v1/stores/{store_id} | Delete store
 *EcommerceStoresApi* | [**getStoreMetadataV1**](docs/Api/EcommerceStoresApi.md#getstoremetadatav1) | **GET** /api/ecommerce/v1/stores/{store_id}/metadata | Get store metadata
@@ -815,6 +823,7 @@ Class | Method | HTTP request | Description
 - [EcommerceListEcommerceWebhookDeliveriesV1200Response](docs/Model/EcommerceListEcommerceWebhookDeliveriesV1200Response.md)
 - [EcommerceListProductVariantsV1200Response](docs/Model/EcommerceListProductVariantsV1200Response.md)
 - [EcommerceListProductsV1200Response](docs/Model/EcommerceListProductsV1200Response.md)
+- [EcommerceListShippingZonesV1200Response](docs/Model/EcommerceListShippingZonesV1200Response.md)
 - [EcommerceListStoreOrdersV1200Response](docs/Model/EcommerceListStoreOrdersV1200Response.md)
 - [EcommerceV1DiscountCreateDiscountRequest](docs/Model/EcommerceV1DiscountCreateDiscountRequest.md)
 - [EcommerceV1DiscountDiscountResource](docs/Model/EcommerceV1DiscountDiscountResource.md)
@@ -888,9 +897,23 @@ Class | Method | HTTP request | Description
 - [EcommerceV1SalesChannelSalesChannelUpdateResource](docs/Model/EcommerceV1SalesChannelSalesChannelUpdateResource.md)
 - [EcommerceV1SalesChannelStoreRequest](docs/Model/EcommerceV1SalesChannelStoreRequest.md)
 - [EcommerceV1SalesChannelUpdateRequest](docs/Model/EcommerceV1SalesChannelUpdateRequest.md)
+- [EcommerceV1ShippingProviderProviderListResource](docs/Model/EcommerceV1ShippingProviderProviderListResource.md)
+- [EcommerceV1ShippingProviderProviderResource](docs/Model/EcommerceV1ShippingProviderProviderResource.md)
+- [EcommerceV1ShippingRateRateCreationResource](docs/Model/EcommerceV1ShippingRateRateCreationResource.md)
+- [EcommerceV1ShippingRateRateResource](docs/Model/EcommerceV1ShippingRateRateResource.md)
+- [EcommerceV1ShippingRateRateResponseResource](docs/Model/EcommerceV1ShippingRateRateResponseResource.md)
+- [EcommerceV1ShippingRateStoreRequest](docs/Model/EcommerceV1ShippingRateStoreRequest.md)
+- [EcommerceV1ShippingRateUpdateRequest](docs/Model/EcommerceV1ShippingRateUpdateRequest.md)
 - [EcommerceV1ShippingSetShippingRequest](docs/Model/EcommerceV1ShippingSetShippingRequest.md)
 - [EcommerceV1ShippingShippingResource](docs/Model/EcommerceV1ShippingShippingResource.md)
 - [EcommerceV1ShippingShippingResourceShippingOption](docs/Model/EcommerceV1ShippingShippingResourceShippingOption.md)
+- [EcommerceV1ShippingZoneStoreRequest](docs/Model/EcommerceV1ShippingZoneStoreRequest.md)
+- [EcommerceV1ShippingZoneUpdateRequest](docs/Model/EcommerceV1ShippingZoneUpdateRequest.md)
+- [EcommerceV1ShippingZoneZoneCountry](docs/Model/EcommerceV1ShippingZoneZoneCountry.md)
+- [EcommerceV1ShippingZoneZoneCreationResource](docs/Model/EcommerceV1ShippingZoneZoneCreationResource.md)
+- [EcommerceV1ShippingZoneZoneResource](docs/Model/EcommerceV1ShippingZoneZoneResource.md)
+- [EcommerceV1ShippingZoneZoneResourceCountriesInner](docs/Model/EcommerceV1ShippingZoneZoneResourceCountriesInner.md)
+- [EcommerceV1ShippingZoneZoneResponseResource](docs/Model/EcommerceV1ShippingZoneZoneResponseResource.md)
 - [EcommerceV1StoreStoreCreationResource](docs/Model/EcommerceV1StoreStoreCreationResource.md)
 - [EcommerceV1StoreStoreCreationResourceSalesChannel](docs/Model/EcommerceV1StoreStoreCreationResourceSalesChannel.md)
 - [EcommerceV1StoreStoreCreationResourceStore](docs/Model/EcommerceV1StoreStoreCreationResourceStore.md)
