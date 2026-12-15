@@ -761,6 +761,7 @@ Class | Method | HTTP request | Description
 - [BillingV1OrderPaymentProcessingResource](docs/Model/BillingV1OrderPaymentProcessingResource.md)
 - [BillingV1OrderPurchaseRequest](docs/Model/BillingV1OrderPurchaseRequest.md)
 - [BillingV1OrderPurchaseRequestItemsInner](docs/Model/BillingV1OrderPurchaseRequestItemsInner.md)
+- [BillingV1OrderPurchaseRequestItemsInnerMetadata](docs/Model/BillingV1OrderPurchaseRequestItemsInnerMetadata.md)
 - [BillingV1OrderVirtualMachineOrderResource](docs/Model/BillingV1OrderVirtualMachineOrderResource.md)
 - [BillingV1PaymentMethodPaymentMethodResource](docs/Model/BillingV1PaymentMethodPaymentMethodResource.md)
 - [BillingV1PromotionPromotionItemResource](docs/Model/BillingV1PromotionPromotionItemResource.md)
