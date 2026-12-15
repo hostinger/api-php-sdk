@@ -517,10 +517,13 @@ Class | Method | HTTP request | Description
 *ReachProfilesApi* | [**getProfileDomainDNSStatusV1**](docs/Api/ReachProfilesApi.md#getprofiledomaindnsstatusv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/dns-status | Get profile domain DNS status
 *ReachProfilesApi* | [**getProfileSettingsV1**](docs/Api/ReachProfilesApi.md#getprofilesettingsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/settings | Get profile settings
 *ReachProfilesApi* | [**getRemainingPlanLimitsV1**](docs/Api/ReachProfilesApi.md#getremainingplanlimitsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/limits | Get remaining plan limits
+*ReachProfilesApi* | [**getSendingDomainSPFStatusV1**](docs/Api/ReachProfilesApi.md#getsendingdomainspfstatusv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/spf | Get sending domain SPF status
+*ReachProfilesApi* | [**getSendingDomainVerificationsV1**](docs/Api/ReachProfilesApi.md#getsendingdomainverificationsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/verifications | Get sending domain verifications
 *ReachProfilesApi* | [**listPlanFeatureAccessV1**](docs/Api/ReachProfilesApi.md#listplanfeatureaccessv1) | **GET** /api/reach/v1/profiles/{profileUuid}/features | List plan feature access
 *ReachProfilesApi* | [**listProfilesV1**](docs/Api/ReachProfilesApi.md#listprofilesv1) | **GET** /api/reach/v1/profiles | List Profiles
 *ReachProfilesApi* | [**renameProfileV1**](docs/Api/ReachProfilesApi.md#renameprofilev1) | **PATCH** /api/reach/v1/profiles/{profileUuid} | Rename profile
 *ReachProfilesApi* | [**updateProfileSettingsV1**](docs/Api/ReachProfilesApi.md#updateprofilesettingsv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings
+*ReachProfilesApi* | [**updateSendingDomainV1**](docs/Api/ReachProfilesApi.md#updatesendingdomainv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/domains | Update sending domain
 *ReachSegmentsApi* | [**countProfileSegmentContactsV1**](docs/Api/ReachSegmentsApi.md#countprofilesegmentcontactsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/count | Count profile segment contacts
 *ReachSegmentsApi* | [**createANewContactSegmentV1**](docs/Api/ReachSegmentsApi.md#createanewcontactsegmentv1) | **POST** /api/reach/v1/segmentation/segments | Create a new contact segment
 *ReachSegmentsApi* | [**createAProfileSegmentV1**](docs/Api/ReachSegmentsApi.md#createaprofilesegmentv1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | Create a profile segment
@@ -1335,8 +1338,16 @@ Class | Method | HTTP request | Description
 - [ReachV1ProfilesDomainsDnsRecordStatusActualInner](docs/Model/ReachV1ProfilesDomainsDnsRecordStatusActualInner.md)
 - [ReachV1ProfilesDomainsDnsRecordStatusSuggestedInner](docs/Model/ReachV1ProfilesDomainsDnsRecordStatusSuggestedInner.md)
 - [ReachV1ProfilesDomainsDnsStatusResource](docs/Model/ReachV1ProfilesDomainsDnsStatusResource.md)
+- [ReachV1ProfilesDomainsDomainVerificationResource](docs/Model/ReachV1ProfilesDomainsDomainVerificationResource.md)
+- [ReachV1ProfilesDomainsDomainVerificationResourceVerificationsInner](docs/Model/ReachV1ProfilesDomainsDomainVerificationResourceVerificationsInner.md)
 - [ReachV1ProfilesDomainsSendingDomainResource](docs/Model/ReachV1ProfilesDomainsSendingDomainResource.md)
+- [ReachV1ProfilesDomainsSpfFindingResource](docs/Model/ReachV1ProfilesDomainsSpfFindingResource.md)
+- [ReachV1ProfilesDomainsSpfStatusResource](docs/Model/ReachV1ProfilesDomainsSpfStatusResource.md)
+- [ReachV1ProfilesDomainsSpfTreeNodeResource](docs/Model/ReachV1ProfilesDomainsSpfTreeNodeResource.md)
+- [ReachV1ProfilesDomainsSpfTreeNodeResourceMechanismsInner](docs/Model/ReachV1ProfilesDomainsSpfTreeNodeResourceMechanismsInner.md)
 - [ReachV1ProfilesDomainsSuspendedSenderEmailResource](docs/Model/ReachV1ProfilesDomainsSuspendedSenderEmailResource.md)
+- [ReachV1ProfilesDomainsUpdateRequest](docs/Model/ReachV1ProfilesDomainsUpdateRequest.md)
+- [ReachV1ProfilesDomainsVerificationsResource](docs/Model/ReachV1ProfilesDomainsVerificationsResource.md)
 - [ReachV1ProfilesFeaturesPlanFeatureResource](docs/Model/ReachV1ProfilesFeaturesPlanFeatureResource.md)
 - [ReachV1ProfilesPlanLimitUsageResource](docs/Model/ReachV1ProfilesPlanLimitUsageResource.md)
 - [ReachV1ProfilesPlanLimitsResource](docs/Model/ReachV1ProfilesPlanLimitsResource.md)
