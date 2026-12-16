@@ -10,5 +10,6 @@ Name | Type | Description | Notes
 **repository** | **string** | Repository name |
 **branch** | **string** | Branch that is deployed |
 **directory** | **string** | Subdirectory under the website document root the repository deploys into. Empty means the document root. |
+**sourceDirectory** | **string** | Folder of the repository that is deployed. Empty means the repository root. |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

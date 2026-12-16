@@ -4,11 +4,13 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**getCPUUsageProcessSnapshotsV1()**](VPSVirtualMachineApi.md#getCPUUsageProcessSnapshotsV1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes | Get CPU usage process snapshots |
 | [**getMetricsV2()**](VPSVirtualMachineApi.md#getMetricsV2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics |
 | [**getVirtualMachineDetailsV1()**](VPSVirtualMachineApi.md#getVirtualMachineDetailsV1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details |
 | [**getVirtualMachinesV1()**](VPSVirtualMachineApi.md#getVirtualMachinesV1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines |
 | [**purchaseNewVirtualMachineV1()**](VPSVirtualMachineApi.md#purchaseNewVirtualMachineV1) | **POST** /api/vps/v1/virtual-machines | Purchase new virtual machine |
 | [**recreateVirtualMachineV1()**](VPSVirtualMachineApi.md#recreateVirtualMachineV1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine |
+| [**removeCPULimitV1()**](VPSVirtualMachineApi.md#removeCPULimitV1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit | Remove CPU limit |
 | [**resetHostnameV1()**](VPSVirtualMachineApi.md#resetHostnameV1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Reset hostname |
 | [**restartVirtualMachineV1()**](VPSVirtualMachineApi.md#restartVirtualMachineV1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine |
 | [**setHostnameV1()**](VPSVirtualMachineApi.md#setHostnameV1) | **PUT** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Set hostname |
@@ -19,6 +21,52 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**startVirtualMachineV1()**](VPSVirtualMachineApi.md#startVirtualMachineV1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/start | Start virtual machine |
 | [**stopVirtualMachineV1()**](VPSVirtualMachineApi.md#stopVirtualMachineV1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/stop | Stop virtual machine |
 
+
+## `getCPUUsageProcessSnapshotsV1()`
+
+```php
+getCPUUsageProcessSnapshotsV1($virtualMachineId): \Hostinger\Model\VPSV1CpuUsageProcessCpuUsageProcessResource[]
+```
+
+Get CPU usage process snapshots
+
+Retrieve the processes recorded when a specified virtual machine reached high CPU usage.  Returns up to 3 latest snapshots from the last 30 days, newest first. A snapshot is recorded when the virtual machine hits high CPU usage (CPU limit applied, or the virtual machine stopped or suspended for CPU overuse). Processes of one snapshot share the same `created_at` and are ordered by CPU usage, highest first.  This is not live `ps` output, and long command lines are truncated. An empty list means no snapshot was recorded in the last 30 days.  Use this endpoint to find which processes caused a CPU limit.  400 `[VPS:2012]`: process snapshots are temporarily unavailable, retry later.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\VPSVirtualMachineApi(config: $config);
+$virtualMachineId = 1268054; // int | Virtual Machine ID
+
+try {
+    $result = $apiInstance->getCPUUsageProcessSnapshotsV1($virtualMachineId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling VPSVirtualMachineApi->getCPUUsageProcessSnapshotsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **int**| Virtual Machine ID | |
+
+### Return type
+
+[**\Hostinger\Model\VPSV1CpuUsageProcessCpuUsageProcessResource[]**](../Model/VPSV1CpuUsageProcessCpuUsageProcessResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `getMetricsV2()`
 
@@ -246,6 +294,52 @@ try {
 ### Return type
 
 [**\Hostinger\Model\VPSV1ActionActionResource**](../Model/VPSV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `removeCPULimitV1()`
+
+```php
+removeCPULimitV1($virtualMachineId): \Hostinger\Model\CommonSuccessEmptyResource
+```
+
+Remove CPU limit
+
+Remove the CPU limit (throttling) applied to a specified virtual machine after sustained high CPU usage.  Only one manual removal is allowed per 7 days per virtual machine. Once that quota is used, the limit is lifted automatically after CPU usage stays well below the limit; no exact time can be given.  Use this endpoint to restore full CPU performance after fixing what caused the high CPU usage.  400 `[VPS:2057]`: no CPU limit is applied to the virtual machine. 400 `[VPS:2006]`: the manual removal was already used in the last 7 days.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\VPSVirtualMachineApi(config: $config);
+$virtualMachineId = 1268054; // int | Virtual Machine ID
+
+try {
+    $result = $apiInstance->removeCPULimitV1($virtualMachineId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling VPSVirtualMachineApi->removeCPULimitV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **int**| Virtual Machine ID | |
+
+### Return type
+
+[**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

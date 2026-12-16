@@ -8,6 +8,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**getVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#getVirtualMachineV1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine |
 | [**listVirtualMachinesV1()**](ManagedAppsVirtualMachinesApi.md#listVirtualMachinesV1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines |
 | [**powerOnVirtualMachineV1()**](ManagedAppsVirtualMachinesApi.md#powerOnVirtualMachineV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine |
+| [**recreateVirtualMachineInAnotherDataCenterV1()**](ManagedAppsVirtualMachinesApi.md#recreateVirtualMachineInAnotherDataCenterV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move | Recreate virtual machine in another data center |
 | [**recreateVirtualMachineWithApplicationV1()**](ManagedAppsVirtualMachinesApi.md#recreateVirtualMachineWithApplicationV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine with application |
 | [**restartVirtualMachineWithoutShutdownV1()**](ManagedAppsVirtualMachinesApi.md#restartVirtualMachineWithoutShutdownV1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine without shutdown |
 | [**setVirtualMachineRootPasswordV1()**](ManagedAppsVirtualMachinesApi.md#setVirtualMachineRootPasswordV1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password |
@@ -188,6 +189,54 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **virtualMachineId** | **string**| Virtual machine ID | |
+
+### Return type
+
+[**\Hostinger\Model\ManagedAppsV1ActionActionResource**](../Model/ManagedAppsV1ActionActionResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `recreateVirtualMachineInAnotherDataCenterV1()`
+
+```php
+recreateVirtualMachineInAnotherDataCenterV1($virtualMachineId, $managedAppsV1VirtualMachineRecreateInDataCenterRequest): \Hostinger\Model\ManagedAppsV1ActionActionResource
+```
+
+Recreate virtual machine in another data center
+
+Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted after 9 days.  A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count. Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the data center it already runs in, shown by Get virtual machine, and a data center without free capacity are refused.  Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine's actions.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\ManagedAppsVirtualMachinesApi(config: $config);
+$virtualMachineId = 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f; // string | Virtual machine ID
+$managedAppsV1VirtualMachineRecreateInDataCenterRequest = new \Hostinger\Model\ManagedAppsV1VirtualMachineRecreateInDataCenterRequest(); // \Hostinger\Model\ManagedAppsV1VirtualMachineRecreateInDataCenterRequest
+
+try {
+    $result = $apiInstance->recreateVirtualMachineInAnotherDataCenterV1($virtualMachineId, $managedAppsV1VirtualMachineRecreateInDataCenterRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ManagedAppsVirtualMachinesApi->recreateVirtualMachineInAnotherDataCenterV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **virtualMachineId** | **string**| Virtual machine ID | |
+| **managedAppsV1VirtualMachineRecreateInDataCenterRequest** | [**\Hostinger\Model\ManagedAppsV1VirtualMachineRecreateInDataCenterRequest**](../Model/ManagedAppsV1VirtualMachineRecreateInDataCenterRequest.md)|  | |
 
 ### Return type
 

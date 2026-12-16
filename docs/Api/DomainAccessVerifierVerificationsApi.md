@@ -10,7 +10,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 ## `getDomainVerificationsDIRECT()`
 
 ```php
-getDomainVerificationsDIRECT($domainAccessVerifierV2VerificationsListRequest): \Hostinger\Model\DomainAccessVerifierV2VerificationsActiveVerificationsCollection
+getDomainVerificationsDIRECT($domains): \Hostinger\Model\DomainAccessVerifierV2VerificationsActiveVerificationsCollection
 ```
 
 Get domain verifications
@@ -29,10 +29,10 @@ $config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YO
 
 
 $apiInstance = new Hostinger\Api\DomainAccessVerifierVerificationsApi(config: $config);
-$domainAccessVerifierV2VerificationsListRequest = new \Hostinger\Model\DomainAccessVerifierV2VerificationsListRequest(); // \Hostinger\Model\DomainAccessVerifierV2VerificationsListRequest
+$domains = array('domains_example'); // string[] | Domains to get verification details for, e.g. `domains[]=example.com`.
 
 try {
-    $result = $apiInstance->getDomainVerificationsDIRECT($domainAccessVerifierV2VerificationsListRequest);
+    $result = $apiInstance->getDomainVerificationsDIRECT($domains);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DomainAccessVerifierVerificationsApi->getDomainVerificationsDIRECT: ', $e->getMessage(), PHP_EOL;
@@ -43,7 +43,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **domainAccessVerifierV2VerificationsListRequest** | [**\Hostinger\Model\DomainAccessVerifierV2VerificationsListRequest**](../Model/DomainAccessVerifierV2VerificationsListRequest.md)|  | |
+| **domains** | [**string[]**](../Model/string.md)| Domains to get verification details for, e.g. &#x60;domains[]&#x3D;example.com&#x60;. | |
 
 ### Return type
 

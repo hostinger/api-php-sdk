@@ -350,7 +350,7 @@ getDomainDetailsV1($domain): \Hostinger\Model\DomainsV1DomainDomainExtendedResou
 
 Get domain details
 
-Retrieve detailed information for specified domain.  A domain is found here only once it is registered. Until then, `Get domain list` shows it, and its `verification` field says what registration waits for when the domain is held for verification.  After registration, the registry may require the owner contact to be verified by email, phone number or contact name before a deadline, after which the domain is suspended. The `contact_verification` field shows what needs verifying, its state and the deadline.  Use this endpoint to view comprehensive domain configuration and status.
+Retrieve detailed information for specified domain.  A domain is found here only once it is registered. Until then, `Get domain list` shows it, and its `verification` field says what registration waits for when the domain is held for verification.  After registration, the registry may require the owner contact to be verified by email, phone number or contact name before a deadline, after which the domain is suspended. The `contact_verification` field shows what needs verifying, its state and the deadline.  Only domains registered at Hostinger are found here. A domain registered elsewhere, even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.  Use this endpoint to view comprehensive domain configuration and status.
 
 ### Example
 
@@ -439,7 +439,7 @@ getDomainRenewalInformationV1($domain): \Hostinger\Model\DomainsV1PortfolioRenew
 
 Get domain renewal information
 
-Retrieve renewal information for a specified domain, including its status, current expiration date, whether it can be renewed, whether it is in its grace or redemption period, and when each of those periods ends.  Use this endpoint to build renewal automation and expiry monitoring for a single domain.
+Retrieve renewal information for a specified domain, including its status, current expiration date, whether it can be renewed, whether it is in its grace or redemption period, and when each of those periods ends.  Only domains registered at Hostinger have renewal information. A domain registered elsewhere, even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.  Use this endpoint to build renewal automation and expiry monitoring for a single domain.
 
 ### Example
 

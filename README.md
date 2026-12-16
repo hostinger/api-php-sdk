@@ -471,6 +471,7 @@ Class | Method | HTTP request | Description
 *ManagedAppsVirtualMachinesApi* | [**getVirtualMachineV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#getvirtualmachinev1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 *ManagedAppsVirtualMachinesApi* | [**listVirtualMachinesV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#listvirtualmachinesv1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
 *ManagedAppsVirtualMachinesApi* | [**powerOnVirtualMachineV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#poweronvirtualmachinev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine
+*ManagedAppsVirtualMachinesApi* | [**recreateVirtualMachineInAnotherDataCenterV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#recreatevirtualmachineinanotherdatacenterv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move | Recreate virtual machine in another data center
 *ManagedAppsVirtualMachinesApi* | [**recreateVirtualMachineWithApplicationV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#recreatevirtualmachinewithapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine with application
 *ManagedAppsVirtualMachinesApi* | [**restartVirtualMachineWithoutShutdownV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#restartvirtualmachinewithoutshutdownv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine without shutdown
 *ManagedAppsVirtualMachinesApi* | [**setVirtualMachineRootPasswordV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#setvirtualmachinerootpasswordv1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password
@@ -554,6 +555,7 @@ Class | Method | HTTP request | Description
 *ReachTemplatesApi* | [**listEmailTemplatesV1**](docs/Api/ReachTemplatesApi.md#listemailtemplatesv1) | **GET** /api/reach/v1/profiles/{profileUuid}/templates | List email templates
 *VPSActionsApi* | [**getActionDetailsV1**](docs/Api/VPSActionsApi.md#getactiondetailsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} | Get action details
 *VPSActionsApi* | [**getActionsV1**](docs/Api/VPSActionsApi.md#getactionsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/actions | Get actions
+*VPSActionsApi* | [**getOngoingActionV1**](docs/Api/VPSActionsApi.md#getongoingactionv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action | Get ongoing action
 *VPSBackupsApi* | [**getBackupsV1**](docs/Api/VPSBackupsApi.md#getbackupsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/backups | Get backups
 *VPSBackupsApi* | [**restoreBackupV1**](docs/Api/VPSBackupsApi.md#restorebackupv1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore | Restore backup
 *VPSDataCentersApi* | [**getDataCenterListV1**](docs/Api/VPSDataCentersApi.md#getdatacenterlistv1) | **GET** /api/vps/v1/data-centers | Get data center list
@@ -603,11 +605,13 @@ Class | Method | HTTP request | Description
 *VPSSnapshotsApi* | [**deleteSnapshotV1**](docs/Api/VPSSnapshotsApi.md#deletesnapshotv1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Delete snapshot
 *VPSSnapshotsApi* | [**getSnapshotV1**](docs/Api/VPSSnapshotsApi.md#getsnapshotv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Get snapshot
 *VPSSnapshotsApi* | [**restoreSnapshotV1**](docs/Api/VPSSnapshotsApi.md#restoresnapshotv1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot/restore | Restore snapshot
+*VPSVirtualMachineApi* | [**getCPUUsageProcessSnapshotsV1**](docs/Api/VPSVirtualMachineApi.md#getcpuusageprocesssnapshotsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes | Get CPU usage process snapshots
 *VPSVirtualMachineApi* | [**getMetricsV2**](docs/Api/VPSVirtualMachineApi.md#getmetricsv2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics
 *VPSVirtualMachineApi* | [**getVirtualMachineDetailsV1**](docs/Api/VPSVirtualMachineApi.md#getvirtualmachinedetailsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details
 *VPSVirtualMachineApi* | [**getVirtualMachinesV1**](docs/Api/VPSVirtualMachineApi.md#getvirtualmachinesv1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines
 *VPSVirtualMachineApi* | [**purchaseNewVirtualMachineV1**](docs/Api/VPSVirtualMachineApi.md#purchasenewvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines | Purchase new virtual machine
 *VPSVirtualMachineApi* | [**recreateVirtualMachineV1**](docs/Api/VPSVirtualMachineApi.md#recreatevirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine
+*VPSVirtualMachineApi* | [**removeCPULimitV1**](docs/Api/VPSVirtualMachineApi.md#removecpulimitv1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit | Remove CPU limit
 *VPSVirtualMachineApi* | [**resetHostnameV1**](docs/Api/VPSVirtualMachineApi.md#resethostnamev1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Reset hostname
 *VPSVirtualMachineApi* | [**restartVirtualMachineV1**](docs/Api/VPSVirtualMachineApi.md#restartvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine
 *VPSVirtualMachineApi* | [**setHostnameV1**](docs/Api/VPSVirtualMachineApi.md#sethostnamev1) | **PUT** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Set hostname
@@ -1269,6 +1273,7 @@ Class | Method | HTTP request | Description
 - [ManagedAppsV1SshKeyStoreRequest](docs/Model/ManagedAppsV1SshKeyStoreRequest.md)
 - [ManagedAppsV1VirtualMachineDomainResource](docs/Model/ManagedAppsV1VirtualMachineDomainResource.md)
 - [ManagedAppsV1VirtualMachineMetricsRequest](docs/Model/ManagedAppsV1VirtualMachineMetricsRequest.md)
+- [ManagedAppsV1VirtualMachineRecreateInDataCenterRequest](docs/Model/ManagedAppsV1VirtualMachineRecreateInDataCenterRequest.md)
 - [ManagedAppsV1VirtualMachineRecreateRequest](docs/Model/ManagedAppsV1VirtualMachineRecreateRequest.md)
 - [ManagedAppsV1VirtualMachineRootPasswordUpdateRequest](docs/Model/ManagedAppsV1VirtualMachineRootPasswordUpdateRequest.md)
 - [ManagedAppsV1VirtualMachineSetupRequest](docs/Model/ManagedAppsV1VirtualMachineSetupRequest.md)
@@ -1379,8 +1384,11 @@ Class | Method | HTTP request | Description
 - [ReachV1WebsitesWordPressDisconnectRequest](docs/Model/ReachV1WebsitesWordPressDisconnectRequest.md)
 - [VPSV1ActionActionResource](docs/Model/VPSV1ActionActionResource.md)
 - [VPSV1ActionListResponse](docs/Model/VPSV1ActionListResponse.md)
+- [VPSV1ActionOngoingActionDetailsResource](docs/Model/VPSV1ActionOngoingActionDetailsResource.md)
+- [VPSV1ActionOngoingActionResource](docs/Model/VPSV1ActionOngoingActionResource.md)
 - [VPSV1BackupBackupResource](docs/Model/VPSV1BackupBackupResource.md)
 - [VPSV1BackupListResponse](docs/Model/VPSV1BackupListResponse.md)
+- [VPSV1CpuUsageProcessCpuUsageProcessResource](docs/Model/VPSV1CpuUsageProcessCpuUsageProcessResource.md)
 - [VPSV1DataCenterDataCenterResource](docs/Model/VPSV1DataCenterDataCenterResource.md)
 - [VPSV1DockerManagerContainerPortResource](docs/Model/VPSV1DockerManagerContainerPortResource.md)
 - [VPSV1DockerManagerContainerResource](docs/Model/VPSV1DockerManagerContainerResource.md)
