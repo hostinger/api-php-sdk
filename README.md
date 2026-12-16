@@ -405,6 +405,7 @@ Class | Method | HTTP request | Description
 *MailCatchallsApi* | [**deleteCatchAllV1**](docs/Api/MailCatchallsApi.md#deletecatchallv1) | **DELETE** /api/mail/v1/catchalls/{catchallId} | Delete catch-all
 *MailCatchallsApi* | [**listCatchAllsV1**](docs/Api/MailCatchallsApi.md#listcatchallsv1) | **GET** /api/mail/v1/orders/{orderId}/catchalls | List catch-alls
 *MailCatchallsApi* | [**resendCatchAllConfirmationV1**](docs/Api/MailCatchallsApi.md#resendcatchallconfirmationv1) | **POST** /api/mail/v1/catchalls/{catchallId}/confirmation/resend | Resend catch-all confirmation
+*MailDomainsApi* | [**verifyMailDomainOwnershipV1**](docs/Api/MailDomainsApi.md#verifymaildomainownershipv1) | **POST** /api/mail/v1/domains/verify-ownership | Verify mail domain ownership
 *MailForwardersApi* | [**createForwarderV1**](docs/Api/MailForwardersApi.md#createforwarderv1) | **POST** /api/mail/v1/mailboxes/{mailboxId}/forwarders | Create forwarder
 *MailForwardersApi* | [**deleteForwarderV1**](docs/Api/MailForwardersApi.md#deleteforwarderv1) | **DELETE** /api/mail/v1/forwarders/{forwarderId} | Delete forwarder
 *MailForwardersApi* | [**listForwardersV1**](docs/Api/MailForwardersApi.md#listforwardersv1) | **GET** /api/mail/v1/orders/{orderId}/forwarders | List forwarders
@@ -421,6 +422,7 @@ Class | Method | HTTP request | Description
 *MailMailboxesApi* | [**listMailboxesV1**](docs/Api/MailMailboxesApi.md#listmailboxesv1) | **GET** /api/mail/v1/orders/{orderId}/mailboxes | List mailboxes
 *MailOrdersApi* | [**getOrderPlanV1**](docs/Api/MailOrdersApi.md#getorderplanv1) | **GET** /api/mail/v1/orders/{orderId}/plan | Get order plan
 *MailOrdersApi* | [**listOrdersV1**](docs/Api/MailOrdersApi.md#listordersv1) | **GET** /api/mail/v1/orders | List orders
+*MailOrdersApi* | [**setUpOrderDomainV1**](docs/Api/MailOrdersApi.md#setuporderdomainv1) | **POST** /api/mail/v1/orders/{orderId}/setup | Set up order domain
 *MailWebhooksApi* | [**createWebhookV1**](docs/Api/MailWebhooksApi.md#createwebhookv1) | **POST** /api/mail/v1/mailboxes/{mailboxId}/webhooks | Create webhook
 *MailWebhooksApi* | [**deleteWebhookV1**](docs/Api/MailWebhooksApi.md#deletewebhookv1) | **DELETE** /api/mail/v1/webhooks/{webhookId} | Delete webhook
 *MailWebhooksApi* | [**getWebhookV1**](docs/Api/MailWebhooksApi.md#getwebhookv1) | **GET** /api/mail/v1/webhooks/{webhookId} | Get webhook
@@ -1199,6 +1201,8 @@ Class | Method | HTTP request | Description
 - [MailV1AutorepliesAutoreplyResource](docs/Model/MailV1AutorepliesAutoreplyResource.md)
 - [MailV1CatchallsCatchallMailboxResource](docs/Model/MailV1CatchallsCatchallMailboxResource.md)
 - [MailV1CatchallsCatchallResource](docs/Model/MailV1CatchallsCatchallResource.md)
+- [MailV1DomainsDomainOwnershipResource](docs/Model/MailV1DomainsDomainOwnershipResource.md)
+- [MailV1DomainsDomainOwnershipTxtRecordResource](docs/Model/MailV1DomainsDomainOwnershipTxtRecordResource.md)
 - [MailV1ForwardersForwarderMailboxResource](docs/Model/MailV1ForwardersForwarderMailboxResource.md)
 - [MailV1ForwardersForwarderResource](docs/Model/MailV1ForwardersForwarderResource.md)
 - [MailV1LogsAccessAccessLogResource](docs/Model/MailV1LogsAccessAccessLogResource.md)
@@ -1223,9 +1227,11 @@ Class | Method | HTTP request | Description
 - [MailV1SchemaCreateForwarderRequestSchema](docs/Model/MailV1SchemaCreateForwarderRequestSchema.md)
 - [MailV1SchemaCreateMailboxRequestSchema](docs/Model/MailV1SchemaCreateMailboxRequestSchema.md)
 - [MailV1SchemaCreateWebhookRequestSchema](docs/Model/MailV1SchemaCreateWebhookRequestSchema.md)
+- [MailV1SchemaSetupOrderRequestSchema](docs/Model/MailV1SchemaSetupOrderRequestSchema.md)
 - [MailV1SchemaUpdateForwarderKeepCopyRequestSchema](docs/Model/MailV1SchemaUpdateForwarderKeepCopyRequestSchema.md)
 - [MailV1SchemaUpdateWebhookRequestSchema](docs/Model/MailV1SchemaUpdateWebhookRequestSchema.md)
 - [MailV1SchemaUpsertAutoreplyRequestSchema](docs/Model/MailV1SchemaUpsertAutoreplyRequestSchema.md)
+- [MailV1SchemaVerifyDomainOwnershipRequestSchema](docs/Model/MailV1SchemaVerifyDomainOwnershipRequestSchema.md)
 - [MailV1WebhooksWebhookCreatedResource](docs/Model/MailV1WebhooksWebhookCreatedResource.md)
 - [MailV1WebhooksWebhookDeliveryLogResource](docs/Model/MailV1WebhooksWebhookDeliveryLogResource.md)
 - [MailV1WebhooksWebhookMailboxResource](docs/Model/MailV1WebhooksWebhookMailboxResource.md)
