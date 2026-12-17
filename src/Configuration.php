@@ -20,7 +20,7 @@ class Configuration
 
     protected string $host = 'https://developers.hostinger.com';
 
-    protected string $userAgent = 'hostinger-php-sdk/9.5.0';
+    protected string $userAgent = 'hostinger-php-sdk/10.0.0';
 
     protected bool $debug = false;
 
