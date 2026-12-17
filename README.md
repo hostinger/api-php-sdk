@@ -291,6 +291,8 @@ Class | Method | HTTP request | Description
 *HostingBackupsApi* | [**listAccountBackupRequestsV1**](docs/Api/HostingBackupsApi.md#listaccountbackuprequestsv1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests
 *HostingBackupsApi* | [**listAccountBackupRestoresV1**](docs/Api/HostingBackupsApi.md#listaccountbackuprestoresv1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores
 *HostingBackupsApi* | [**listBackupSnapshotsV1**](docs/Api/HostingBackupsApi.md#listbackupsnapshotsv1) | **GET** /api/hosting/v1/accounts/{username}/backups/snapshots | List backup snapshots
+*HostingBackupsApi* | [**restoreDatabaseFromBackupV1**](docs/Api/HostingBackupsApi.md#restoredatabasefrombackupv1) | **POST** /api/hosting/v1/accounts/{username}/backups/restores/databases | Restore database from backup
+*HostingBackupsApi* | [**restoreFilesFromBackupV1**](docs/Api/HostingBackupsApi.md#restorefilesfrombackupv1) | **POST** /api/hosting/v1/accounts/{username}/backups/restores/files | Restore files from backup
 *HostingCDNApi* | [**disableCDNV1**](docs/Api/HostingCDNApi.md#disablecdnv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/disable | Disable CDN
 *HostingCDNApi* | [**enableCDNV1**](docs/Api/HostingCDNApi.md#enablecdnv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/enable | Enable CDN
 *HostingCDNApi* | [**getCDNStatusV1**](docs/Api/HostingCDNApi.md#getcdnstatusv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/status | Get CDN status
@@ -1069,6 +1071,9 @@ Class | Method | HTTP request | Description
 - [HostingV1BackupsBackupRestoreResource](docs/Model/HostingV1BackupsBackupRestoreResource.md)
 - [HostingV1BackupsBackupRestoreStepResource](docs/Model/HostingV1BackupsBackupRestoreStepResource.md)
 - [HostingV1BackupsBackupSnapshotResource](docs/Model/HostingV1BackupsBackupSnapshotResource.md)
+- [HostingV1BackupsRestoreDatabaseRequest](docs/Model/HostingV1BackupsRestoreDatabaseRequest.md)
+- [HostingV1BackupsRestoreFilesRequest](docs/Model/HostingV1BackupsRestoreFilesRequest.md)
+- [HostingV1BackupsStartedBackupRestoreResource](docs/Model/HostingV1BackupsStartedBackupRestoreResource.md)
 - [HostingV1CacheCacheStatusResource](docs/Model/HostingV1CacheCacheStatusResource.md)
 - [HostingV1CacheToggleCacheRequest](docs/Model/HostingV1CacheToggleCacheRequest.md)
 - [HostingV1CacheToggleCachelessModeRequest](docs/Model/HostingV1CacheToggleCachelessModeRequest.md)

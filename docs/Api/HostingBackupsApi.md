@@ -8,6 +8,8 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**listAccountBackupRequestsV1()**](HostingBackupsApi.md#listAccountBackupRequestsV1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests |
 | [**listAccountBackupRestoresV1()**](HostingBackupsApi.md#listAccountBackupRestoresV1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores |
 | [**listBackupSnapshotsV1()**](HostingBackupsApi.md#listBackupSnapshotsV1) | **GET** /api/hosting/v1/accounts/{username}/backups/snapshots | List backup snapshots |
+| [**restoreDatabaseFromBackupV1()**](HostingBackupsApi.md#restoreDatabaseFromBackupV1) | **POST** /api/hosting/v1/accounts/{username}/backups/restores/databases | Restore database from backup |
+| [**restoreFilesFromBackupV1()**](HostingBackupsApi.md#restoreFilesFromBackupV1) | **POST** /api/hosting/v1/accounts/{username}/backups/restores/files | Restore files from backup |
 
 
 ## `createAccountBackupV1()`
@@ -158,7 +160,7 @@ listBackupSnapshotsV1($username, $types): \Hostinger\Model\HostingV1BackupsBacku
 
 List backup snapshots
 
-Returns the snapshots of the hosting account's backups from the last 49 days, newest first. A backup is taken of the whole account at a point in time; each snapshot of it holds the files of the account or one database. Use it to tell which backups exist, of which type and from when.  Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list holds no download links.
+Returns the snapshots of the hosting account's backups from the last 49 days, newest first. A backup is taken of the whole account at a point in time; each snapshot of it holds the files of the account or one database. Use it to tell which backups exist, of which type and from when.  Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list holds no download links.  To restore from a snapshot, pass its `archive_id` and `snapshot_id` to `Restore files from backup` or `Restore database from backup`.
 
 ### Example
 
@@ -193,6 +195,102 @@ try {
 ### Return type
 
 [**\Hostinger\Model\HostingV1BackupsBackupSnapshotResource[]**](../Model/HostingV1BackupsBackupSnapshotResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `restoreDatabaseFromBackupV1()`
+
+```php
+restoreDatabaseFromBackupV1($username, $hostingV1BackupsRestoreDatabaseRequest): \Hostinger\Model\HostingV1BackupsStartedBackupRestoreResource
+```
+
+Restore database from backup
+
+Restores one database of the hosting account from a `databases` backup snapshot, replacing its current content. Everything written to the database since the snapshot (new posts, orders, users, settings) is lost. Confirm with the user before calling it: tell them which database will be restored and from which snapshot date.  It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as they are now. For a full website restore, also call `Restore files from backup`.  Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots` (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g. `u123456789_wordpress`. A database that no longer exists is recreated only while the account is below its plan's database limit.  The restore runs in the background: the response returns right away with the restore `id`. Poll `List account backup restores` every minute or so and find the restore by that `id` until its status is `completed` or `failed` (with the reason in `error`). Do not start the restore again while it is `processing`.  Only one restore of an account can run at a time: while any restore is `processing` the endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the account, and 422 when `database_name` does not match the snapshot, when the database limit is reached, for demo accounts and for accounts being transferred or removed. Files and database restores share one limit of 10 calls per minute (429 above that). Provide the hosting account username in the path; it can be obtained from GET /api/hosting/v1/websites (the `username` field).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingBackupsApi(config: $config);
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
+$hostingV1BackupsRestoreDatabaseRequest = new \Hostinger\Model\HostingV1BackupsRestoreDatabaseRequest(); // \Hostinger\Model\HostingV1BackupsRestoreDatabaseRequest
+
+try {
+    $result = $apiInstance->restoreDatabaseFromBackupV1($username, $hostingV1BackupsRestoreDatabaseRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingBackupsApi->restoreDatabaseFromBackupV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
+| **hostingV1BackupsRestoreDatabaseRequest** | [**\Hostinger\Model\HostingV1BackupsRestoreDatabaseRequest**](../Model/HostingV1BackupsRestoreDatabaseRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1BackupsStartedBackupRestoreResource**](../Model/HostingV1BackupsStartedBackupRestoreResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `restoreFilesFromBackupV1()`
+
+```php
+restoreFilesFromBackupV1($username, $hostingV1BackupsRestoreFilesRequest): \Hostinger\Model\HostingV1BackupsStartedBackupRestoreResource
+```
+
+Restore files from backup
+
+Restores selected files and directories of the hosting account from a `files` backup snapshot, overwriting their current content. Changes made to those files since the snapshot are lost. Confirm with the user before calling it: tell them which paths will be restored and from which snapshot date.  It restores no database, so database content (WordPress posts, orders, users, settings) stays as it is now. For a full website restore, also call `Restore database from backup`.  Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots` (`types=files`). Each path starts with the account username, e.g. `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a missing path fails the whole restore, and that shows only later as `failed` in `List account backup restores`.  The restore runs in the background: the response returns right away with the restore `id`. Poll `List account backup restores` every minute or so and find the restore by that `id` until its status is `completed` or `failed` (with the reason in `error`). Do not start the restore again while it is `processing`.  Only one restore of an account can run at a time: while any restore is `processing` the endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the account, and 422 for demo accounts and accounts being transferred or removed. Files and database restores share one limit of 10 calls per minute (429 above that). Provide the hosting account username in the path; it can be obtained from GET /api/hosting/v1/websites (the `username` field).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\HostingBackupsApi(config: $config);
+$username = u123456789; // string | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
+$hostingV1BackupsRestoreFilesRequest = new \Hostinger\Model\HostingV1BackupsRestoreFilesRequest(); // \Hostinger\Model\HostingV1BackupsRestoreFilesRequest
+
+try {
+    $result = $apiInstance->restoreFilesFromBackupV1($username, $hostingV1BackupsRestoreFilesRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HostingBackupsApi->restoreFilesFromBackupV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **username** | **string**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | |
+| **hostingV1BackupsRestoreFilesRequest** | [**\Hostinger\Model\HostingV1BackupsRestoreFilesRequest**](../Model/HostingV1BackupsRestoreFilesRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\HostingV1BackupsStartedBackupRestoreResource**](../Model/HostingV1BackupsStartedBackupRestoreResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
