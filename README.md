@@ -558,6 +558,7 @@ Class | Method | HTTP request | Description
 *VPSActionsApi* | [**getActionDetailsV1**](docs/Api/VPSActionsApi.md#getactiondetailsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} | Get action details
 *VPSActionsApi* | [**getActionsV1**](docs/Api/VPSActionsApi.md#getactionsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/actions | Get actions
 *VPSActionsApi* | [**getOngoingActionV1**](docs/Api/VPSActionsApi.md#getongoingactionv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action | Get ongoing action
+*VPSBackupsApi* | [**deleteBackupV1**](docs/Api/VPSBackupsApi.md#deletebackupv1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId} | Delete backup
 *VPSBackupsApi* | [**getBackupsV1**](docs/Api/VPSBackupsApi.md#getbackupsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/backups | Get backups
 *VPSBackupsApi* | [**restoreBackupV1**](docs/Api/VPSBackupsApi.md#restorebackupv1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore | Restore backup
 *VPSDataCentersApi* | [**getDataCenterListV1**](docs/Api/VPSDataCentersApi.md#getdatacenterlistv1) | **GET** /api/vps/v1/data-centers | Get data center list
