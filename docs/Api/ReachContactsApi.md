@@ -10,8 +10,6 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | [**deleteAContactV1()**](ReachContactsApi.md#deleteAContactV1) | **DELETE** /api/reach/v1/contacts/{uuid} | Delete a contact |
 | [**deleteAProfileContactV1()**](ReachContactsApi.md#deleteAProfileContactV1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Delete a profile contact |
 | [**getContactDetailsV1()**](ReachContactsApi.md#getContactDetailsV1) | **GET** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Get contact details |
-| [**listContactGroupsV1()**](ReachContactsApi.md#listContactGroupsV1) | **GET** /api/reach/v1/contacts/groups | List contact groups |
-| [**listContactsV1()**](ReachContactsApi.md#listContactsV1) | **GET** /api/reach/v1/contacts | List contacts |
 | [**listProfileContactsV1()**](ReachContactsApi.md#listProfileContactsV1) | **GET** /api/reach/v1/profiles/{profileUuid}/contacts | List profile contacts |
 | [**updateAContactV1()**](ReachContactsApi.md#updateAContactV1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Update a contact |
 
@@ -295,99 +293,6 @@ try {
 ### Return type
 
 [**\Hostinger\Model\ReachV1ContactsContactDetailsResource**](../Model/ReachV1ContactsContactDetailsResource.md)
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `listContactGroupsV1()`
-
-```php
-listContactGroupsV1(): \Hostinger\Model\ReachV1ContactsGroupsContactGroupResource[]
-```
-
-List contact groups
-
-Get a list of all contact groups.  This endpoint returns a list of contact groups that can be used to organize contacts.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: apiToken
-$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Hostinger\Api\ReachContactsApi(config: $config);
-
-try {
-    $result = $apiInstance->listContactGroupsV1();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ReachContactsApi->listContactGroupsV1: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-[**\Hostinger\Model\ReachV1ContactsGroupsContactGroupResource[]**](../Model/ReachV1ContactsGroupsContactGroupResource.md)
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `listContactsV1()`
-
-```php
-listContactsV1($groupUuid, $subscriptionStatus, $page): \Hostinger\Model\ReachListContactsV1200Response
-```
-
-List contacts
-
-Get a list of contacts, optionally filtered by group and subscription status.  This endpoint returns a paginated list of contacts with their basic information. You can filter contacts by group UUID and subscription status.  **Deprecated.** This endpoint cannot target a profile, so it always falls back to the client's default profile and cannot list contacts of any other profile. Use `GET /api/reach/v1/profiles/{profileUuid}/contacts` instead, which also replaces the group filter with a tag filter.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: apiToken
-$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Hostinger\Api\ReachContactsApi(config: $config);
-$groupUuid = 550e8400-e29b-41d4-a716-446655440000; // string | Filter contacts by group UUID
-$subscriptionStatus = subscribed; // string | Filter contacts by subscription status
-$page = 1; // int | Page number
-
-try {
-    $result = $apiInstance->listContactsV1($groupUuid, $subscriptionStatus, $page);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ReachContactsApi->listContactsV1: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **groupUuid** | **string**| Filter contacts by group UUID | [optional] |
-| **subscriptionStatus** | **string**| Filter contacts by subscription status | [optional] |
-| **page** | **int**| Page number | [optional] |
-
-### Return type
-
-[**\Hostinger\Model\ReachListContactsV1200Response**](../Model/ReachListContactsV1200Response.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

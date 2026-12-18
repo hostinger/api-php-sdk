@@ -5,16 +5,13 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**countProfileSegmentContactsV1()**](ReachSegmentsApi.md#countProfileSegmentContactsV1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/count | Count profile segment contacts |
-| [**createANewContactSegmentV1()**](ReachSegmentsApi.md#createANewContactSegmentV1) | **POST** /api/reach/v1/segmentation/segments | Create a new contact segment |
 | [**createAProfileSegmentV1()**](ReachSegmentsApi.md#createAProfileSegmentV1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | Create a profile segment |
 | [**deleteAProfileSegmentV1()**](ReachSegmentsApi.md#deleteAProfileSegmentV1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Delete a profile segment |
 | [**getProfileSegmentDetailsV1()**](ReachSegmentsApi.md#getProfileSegmentDetailsV1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Get profile segment details |
-| [**getSegmentDetailsV1()**](ReachSegmentsApi.md#getSegmentDetailsV1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid} | Get segment details |
 | [**listProfileSegmentContactsV1()**](ReachSegmentsApi.md#listProfileSegmentContactsV1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/contacts | List profile segment contacts |
 | [**listProfileSegmentsV1()**](ReachSegmentsApi.md#listProfileSegmentsV1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | List profile segments |
 | [**listSegmentContactsV1()**](ReachSegmentsApi.md#listSegmentContactsV1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid}/contacts | List segment contacts |
 | [**listSegmentFilterAttributesV1()**](ReachSegmentsApi.md#listSegmentFilterAttributesV1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/attributes | List segment filter attributes |
-| [**listSegmentsV1()**](ReachSegmentsApi.md#listSegmentsV1) | **GET** /api/reach/v1/segmentation/segments | List segments |
 | [**previewContactsMatchingConditionsV1()**](ReachSegmentsApi.md#previewContactsMatchingConditionsV1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/contacts | Preview contacts matching conditions |
 | [**updateAProfileSegmentV1()**](ReachSegmentsApi.md#updateAProfileSegmentV1) | **PUT** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Update a profile segment |
 
@@ -62,52 +59,6 @@ try {
 ### Return type
 
 [**\Hostinger\Model\ReachV1ContactsSegmentsSegmentContactsCountResource**](../Model/ReachV1ContactsSegmentsSegmentContactsCountResource.md)
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `createANewContactSegmentV1()`
-
-```php
-createANewContactSegmentV1($reachV1ContactsSegmentsStoreRequest): \Hostinger\Model\ReachV1ContactsSegmentsSegmentResource
-```
-
-Create a new contact segment
-
-Create a new contact segment.  This endpoint allows creating a new contact segment that can be used to organize contacts. The segment can be configured with specific criteria like email, name, subscription status, etc.  **Deprecated.** This endpoint cannot target a profile, so it always falls back to the client's default profile and cannot create segments in any other profile. Use `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: apiToken
-$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Hostinger\Api\ReachSegmentsApi(config: $config);
-$reachV1ContactsSegmentsStoreRequest = new \Hostinger\Model\ReachV1ContactsSegmentsStoreRequest(); // \Hostinger\Model\ReachV1ContactsSegmentsStoreRequest
-
-try {
-    $result = $apiInstance->createANewContactSegmentV1($reachV1ContactsSegmentsStoreRequest);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ReachSegmentsApi->createANewContactSegmentV1: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **reachV1ContactsSegmentsStoreRequest** | [**\Hostinger\Model\ReachV1ContactsSegmentsStoreRequest**](../Model/ReachV1ContactsSegmentsStoreRequest.md)|  | |
-
-### Return type
-
-[**\Hostinger\Model\ReachV1ContactsSegmentsSegmentResource**](../Model/ReachV1ContactsSegmentsSegmentResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -247,52 +198,6 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **profileUuid** | **string**| Profile uuid parameter | |
-| **segmentUuid** | **string**| Segment uuid parameter | |
-
-### Return type
-
-[**\Hostinger\Model\ReachV1ContactsSegmentsSegmentResource**](../Model/ReachV1ContactsSegmentsSegmentResource.md)
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `getSegmentDetailsV1()`
-
-```php
-getSegmentDetailsV1($segmentUuid): \Hostinger\Model\ReachV1ContactsSegmentsSegmentResource
-```
-
-Get segment details
-
-Get details of a specific segment.  This endpoint retrieves information about a single segment identified by UUID. Segments are used to organize and group contacts based on specific criteria.  **Deprecated.** This endpoint cannot target a profile, so it always falls back to the client's default profile and cannot read segments of any other profile. Use `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}` instead.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: apiToken
-$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Hostinger\Api\ReachSegmentsApi(config: $config);
-$segmentUuid = 550e8400-e09b-41d4-a716-400055000000; // string | Segment uuid parameter
-
-try {
-    $result = $apiInstance->getSegmentDetailsV1($segmentUuid);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ReachSegmentsApi->getSegmentDetailsV1: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
 | **segmentUuid** | **string**| Segment uuid parameter | |
 
 ### Return type
@@ -498,49 +403,6 @@ try {
 ### Return type
 
 [**\Hostinger\Model\ReachV1ContactsSegmentsSegmentFilterAttributesResource**](../Model/ReachV1ContactsSegmentsSegmentFilterAttributesResource.md)
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `listSegmentsV1()`
-
-```php
-listSegmentsV1(): \Hostinger\Model\ReachV1ContactsSegmentsContactSegmentResource[]
-```
-
-List segments
-
-Get a list of all contact segments.  This endpoint returns a list of contact segments that can be used to organize contacts.  **Deprecated.** This endpoint cannot target a profile, so it always falls back to the client's default profile and cannot list the segments of any other profile. Use `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: apiToken
-$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Hostinger\Api\ReachSegmentsApi(config: $config);
-
-try {
-    $result = $apiInstance->listSegmentsV1();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ReachSegmentsApi->listSegmentsV1: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-[**\Hostinger\Model\ReachV1ContactsSegmentsContactSegmentResource[]**](../Model/ReachV1ContactsSegmentsContactSegmentResource.md)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

@@ -500,16 +500,16 @@ Class | Method | HTTP request | Description
 *ReachContactsApi* | [**deleteAContactV1**](docs/Api/ReachContactsApi.md#deleteacontactv1) | **DELETE** /api/reach/v1/contacts/{uuid} | Delete a contact
 *ReachContactsApi* | [**deleteAProfileContactV1**](docs/Api/ReachContactsApi.md#deleteaprofilecontactv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Delete a profile contact
 *ReachContactsApi* | [**getContactDetailsV1**](docs/Api/ReachContactsApi.md#getcontactdetailsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Get contact details
-*ReachContactsApi* | [**listContactGroupsV1**](docs/Api/ReachContactsApi.md#listcontactgroupsv1) | **GET** /api/reach/v1/contacts/groups | List contact groups
-*ReachContactsApi* | [**listContactsV1**](docs/Api/ReachContactsApi.md#listcontactsv1) | **GET** /api/reach/v1/contacts | List contacts
 *ReachContactsApi* | [**listProfileContactsV1**](docs/Api/ReachContactsApi.md#listprofilecontactsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/contacts | List profile contacts
 *ReachContactsApi* | [**updateAContactV1**](docs/Api/ReachContactsApi.md#updateacontactv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Update a contact
 *ReachFormsApi* | [**addFormSubmitterTagsV1**](docs/Api/ReachFormsApi.md#addformsubmittertagsv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Add form submitter tags
 *ReachFormsApi* | [**createFormV1**](docs/Api/ReachFormsApi.md#createformv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms | Create form
 *ReachFormsApi* | [**deleteFormV1**](docs/Api/ReachFormsApi.md#deleteformv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Delete form
+*ReachFormsApi* | [**discardFormChangesV1**](docs/Api/ReachFormsApi.md#discardformchangesv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard | Discard form changes
 *ReachFormsApi* | [**duplicateFormV1**](docs/Api/ReachFormsApi.md#duplicateformv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/duplicate | Duplicate form
 *ReachFormsApi* | [**getFormDetailsV1**](docs/Api/ReachFormsApi.md#getformdetailsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Get form details
 *ReachFormsApi* | [**listFormsV1**](docs/Api/ReachFormsApi.md#listformsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms | List forms
+*ReachFormsApi* | [**publishFormV1**](docs/Api/ReachFormsApi.md#publishformv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish | Publish form
 *ReachFormsApi* | [**removeFormSubmitterTagV1**](docs/Api/ReachFormsApi.md#removeformsubmittertagv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Remove form submitter tag
 *ReachFormsApi* | [**updateFormTemplateV1**](docs/Api/ReachFormsApi.md#updateformtemplatev1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/template | Update form template
 *ReachFormsApi* | [**updateFormV1**](docs/Api/ReachFormsApi.md#updateformv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Update form
@@ -535,16 +535,13 @@ Class | Method | HTTP request | Description
 *ReachProfilesApi* | [**updateProfileSettingsV1**](docs/Api/ReachProfilesApi.md#updateprofilesettingsv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings
 *ReachProfilesApi* | [**updateSendingDomainV1**](docs/Api/ReachProfilesApi.md#updatesendingdomainv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/domains | Update sending domain
 *ReachSegmentsApi* | [**countProfileSegmentContactsV1**](docs/Api/ReachSegmentsApi.md#countprofilesegmentcontactsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/count | Count profile segment contacts
-*ReachSegmentsApi* | [**createANewContactSegmentV1**](docs/Api/ReachSegmentsApi.md#createanewcontactsegmentv1) | **POST** /api/reach/v1/segmentation/segments | Create a new contact segment
 *ReachSegmentsApi* | [**createAProfileSegmentV1**](docs/Api/ReachSegmentsApi.md#createaprofilesegmentv1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | Create a profile segment
 *ReachSegmentsApi* | [**deleteAProfileSegmentV1**](docs/Api/ReachSegmentsApi.md#deleteaprofilesegmentv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Delete a profile segment
 *ReachSegmentsApi* | [**getProfileSegmentDetailsV1**](docs/Api/ReachSegmentsApi.md#getprofilesegmentdetailsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Get profile segment details
-*ReachSegmentsApi* | [**getSegmentDetailsV1**](docs/Api/ReachSegmentsApi.md#getsegmentdetailsv1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid} | Get segment details
 *ReachSegmentsApi* | [**listProfileSegmentContactsV1**](docs/Api/ReachSegmentsApi.md#listprofilesegmentcontactsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/contacts | List profile segment contacts
 *ReachSegmentsApi* | [**listProfileSegmentsV1**](docs/Api/ReachSegmentsApi.md#listprofilesegmentsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | List profile segments
 *ReachSegmentsApi* | [**listSegmentContactsV1**](docs/Api/ReachSegmentsApi.md#listsegmentcontactsv1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid}/contacts | List segment contacts
 *ReachSegmentsApi* | [**listSegmentFilterAttributesV1**](docs/Api/ReachSegmentsApi.md#listsegmentfilterattributesv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/attributes | List segment filter attributes
-*ReachSegmentsApi* | [**listSegmentsV1**](docs/Api/ReachSegmentsApi.md#listsegmentsv1) | **GET** /api/reach/v1/segmentation/segments | List segments
 *ReachSegmentsApi* | [**previewContactsMatchingConditionsV1**](docs/Api/ReachSegmentsApi.md#previewcontactsmatchingconditionsv1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/contacts | Preview contacts matching conditions
 *ReachSegmentsApi* | [**updateAProfileSegmentV1**](docs/Api/ReachSegmentsApi.md#updateaprofilesegmentv1) | **PUT** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Update a profile segment
 *ReachTagsApi* | [**assignAContactToATagV1**](docs/Api/ReachTagsApi.md#assignacontacttoatagv1) | **POST** /api/reach/v1/profiles/{profileUuid}/tags/{tagUuid}/contacts/{contactUuid} | Assign a contact to a tag
@@ -1291,7 +1288,6 @@ Class | Method | HTTP request | Description
 - [ManagedAppsV1VirtualMachineVirtualMachineResource](docs/Model/ManagedAppsV1VirtualMachineVirtualMachineResource.md)
 - [ReachListAutomationsV1200Response](docs/Model/ReachListAutomationsV1200Response.md)
 - [ReachListCampaignsV1200Response](docs/Model/ReachListCampaignsV1200Response.md)
-- [ReachListContactsV1200Response](docs/Model/ReachListContactsV1200Response.md)
 - [ReachListFormsV1200Response](docs/Model/ReachListFormsV1200Response.md)
 - [ReachListProfileContactsV1200Response](docs/Model/ReachListProfileContactsV1200Response.md)
 - [ReachListProfileSegmentContactsV1200Response](docs/Model/ReachListProfileSegmentContactsV1200Response.md)
@@ -1312,17 +1308,14 @@ Class | Method | HTTP request | Description
 - [ReachV1ContactsBulkStoreRequestContactsInner](docs/Model/ReachV1ContactsBulkStoreRequestContactsInner.md)
 - [ReachV1ContactsBulkStoreRequestContactsInnerFieldsInner](docs/Model/ReachV1ContactsBulkStoreRequestContactsInnerFieldsInner.md)
 - [ReachV1ContactsContactDetailsResource](docs/Model/ReachV1ContactsContactDetailsResource.md)
-- [ReachV1ContactsContactResource](docs/Model/ReachV1ContactsContactResource.md)
 - [ReachV1ContactsFieldsContactFieldOptionResource](docs/Model/ReachV1ContactsFieldsContactFieldOptionResource.md)
 - [ReachV1ContactsFieldsContactFieldResource](docs/Model/ReachV1ContactsFieldsContactFieldResource.md)
 - [ReachV1ContactsFieldsContactFieldValueResource](docs/Model/ReachV1ContactsFieldsContactFieldValueResource.md)
 - [ReachV1ContactsFieldsStoreRequest](docs/Model/ReachV1ContactsFieldsStoreRequest.md)
 - [ReachV1ContactsFieldsUpdateRequest](docs/Model/ReachV1ContactsFieldsUpdateRequest.md)
 - [ReachV1ContactsFieldsUpdateRequestOptionsInner](docs/Model/ReachV1ContactsFieldsUpdateRequestOptionsInner.md)
-- [ReachV1ContactsGroupsContactGroupResource](docs/Model/ReachV1ContactsGroupsContactGroupResource.md)
 - [ReachV1ContactsProfileContactResource](docs/Model/ReachV1ContactsProfileContactResource.md)
 - [ReachV1ContactsProfileContactUpdateResource](docs/Model/ReachV1ContactsProfileContactUpdateResource.md)
-- [ReachV1ContactsSegmentsContactSegmentResource](docs/Model/ReachV1ContactsSegmentsContactSegmentResource.md)
 - [ReachV1ContactsSegmentsProfileFilterContactsRequest](docs/Model/ReachV1ContactsSegmentsProfileFilterContactsRequest.md)
 - [ReachV1ContactsSegmentsProfileFilterContactsRequestConditionsInner](docs/Model/ReachV1ContactsSegmentsProfileFilterContactsRequestConditionsInner.md)
 - [ReachV1ContactsSegmentsProfileStoreRequest](docs/Model/ReachV1ContactsSegmentsProfileStoreRequest.md)
@@ -1335,9 +1328,6 @@ Class | Method | HTTP request | Description
 - [ReachV1ContactsSegmentsSegmentListItemResource](docs/Model/ReachV1ContactsSegmentsSegmentListItemResource.md)
 - [ReachV1ContactsSegmentsSegmentResource](docs/Model/ReachV1ContactsSegmentsSegmentResource.md)
 - [ReachV1ContactsSegmentsSegmentationContactResource](docs/Model/ReachV1ContactsSegmentsSegmentationContactResource.md)
-- [ReachV1ContactsSegmentsStoreRequest](docs/Model/ReachV1ContactsSegmentsStoreRequest.md)
-- [ReachV1ContactsSegmentsStoreRequestConditionsInner](docs/Model/ReachV1ContactsSegmentsStoreRequestConditionsInner.md)
-- [ReachV1ContactsSegmentsStoreRequestConditionsInnerValue](docs/Model/ReachV1ContactsSegmentsStoreRequestConditionsInnerValue.md)
 - [ReachV1ContactsStoreRequest](docs/Model/ReachV1ContactsStoreRequest.md)
 - [ReachV1ContactsTagsManageContactsRequest](docs/Model/ReachV1ContactsTagsManageContactsRequest.md)
 - [ReachV1ContactsTagsStoreRequest](docs/Model/ReachV1ContactsTagsStoreRequest.md)
@@ -1346,6 +1336,8 @@ Class | Method | HTTP request | Description
 - [ReachV1ContactsUpdateRequest](docs/Model/ReachV1ContactsUpdateRequest.md)
 - [ReachV1FormsAssignTagsRequest](docs/Model/ReachV1FormsAssignTagsRequest.md)
 - [ReachV1FormsFormDetailsResource](docs/Model/ReachV1FormsFormDetailsResource.md)
+- [ReachV1FormsFormEmbedResource](docs/Model/ReachV1FormsFormEmbedResource.md)
+- [ReachV1FormsFormFieldResource](docs/Model/ReachV1FormsFormFieldResource.md)
 - [ReachV1FormsFormResource](docs/Model/ReachV1FormsFormResource.md)
 - [ReachV1FormsFormTagResource](docs/Model/ReachV1FormsFormTagResource.md)
 - [ReachV1FormsFormTemplateDetailsResource](docs/Model/ReachV1FormsFormTemplateDetailsResource.md)
