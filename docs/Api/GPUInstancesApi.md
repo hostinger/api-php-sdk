@@ -5,6 +5,7 @@ All URIs are relative to https://developers.hostinger.com, except if the operati
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**createInstanceV1()**](GPUInstancesApi.md#createInstanceV1) | **POST** /api/gpu/v1/instances | Create instance |
+| [**createLLMInstanceV1()**](GPUInstancesApi.md#createLLMInstanceV1) | **POST** /api/gpu/v1/llm-instances | Create LLM instance |
 | [**deleteInstanceV1()**](GPUInstancesApi.md#deleteInstanceV1) | **DELETE** /api/gpu/v1/instances/{instanceId} | Delete instance |
 | [**getInstanceCredentialsV1()**](GPUInstancesApi.md#getInstanceCredentialsV1) | **GET** /api/gpu/v1/instances/{instanceId}/credentials | Get instance credentials |
 | [**getInstanceDetailsV1()**](GPUInstancesApi.md#getInstanceDetailsV1) | **GET** /api/gpu/v1/instances/{instanceId} | Get instance details |
@@ -49,6 +50,52 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **gPUV1InstanceStoreRequest** | [**\Hostinger\Model\GPUV1InstanceStoreRequest**](../Model/GPUV1InstanceStoreRequest.md)|  | |
+
+### Return type
+
+[**\Hostinger\Model\CommonSuccessEmptyResource**](../Model/CommonSuccessEmptyResource.md)
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createLLMInstanceV1()`
+
+```php
+createLLMInstanceV1($gPUV1LlmInstanceStoreRequest): \Hostinger\Model\CommonSuccessEmptyResource
+```
+
+Create LLM instance
+
+Create a new GPU instance with a preinstalled LLM.  Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of that variant. The instance runs on the cheapest available instance type in the group. Your account must have enough credits to run the instance for its first hour.  The instance is created asynchronously: a successful request returns immediately, and the instance appears in the instance list while its `status` moves from `created` through `creating` to `running`.  The model is installed after the instance reaches `running`; the instance is ready once its `action_lock` is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI, sign up right away: the first account created on it becomes the administrator.  Use this endpoint to deploy a ready-to-use LLM on a GPU.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: apiToken
+$config = Hostinger\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Hostinger\Api\GPUInstancesApi(config: $config);
+$gPUV1LlmInstanceStoreRequest = new \Hostinger\Model\GPUV1LlmInstanceStoreRequest(); // \Hostinger\Model\GPUV1LlmInstanceStoreRequest
+
+try {
+    $result = $apiInstance->createLLMInstanceV1($gPUV1LlmInstanceStoreRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling GPUInstancesApi->createLLMInstanceV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **gPUV1LlmInstanceStoreRequest** | [**\Hostinger\Model\GPUV1LlmInstanceStoreRequest**](../Model/GPUV1LlmInstanceStoreRequest.md)|  | |
 
 ### Return type
 
