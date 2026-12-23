@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **uuid** | **string** |  |
 **name** | **string** |  |
 **surname** | **string** |  |
-**email** | **string** |  |
+**email** | **string** | Empty string when the contact has no email |
 **phone** | **string** |  |
 **subscriptionStatus** | **string** |  |
 **subscribedAt** | **\DateTime** |  |
