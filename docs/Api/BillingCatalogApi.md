@@ -15,7 +15,7 @@ getCatalogItemListV1($category, $name): \Hostinger\Model\BillingV1CatalogCatalog
 
 Get catalog item list
 
-Retrieve catalog items available for order.  Prices in catalog items is displayed as cents (without floating point), e.g: float `17.99` is displayed as integer `1799`.  Use this endpoint to view available services and pricing before placing orders.
+Retrieve catalog items available for order.  Prices in catalog items is displayed as cents (without floating point), e.g: float `17.99` is displayed as integer `1799`. Prices exclude VAT: an order's `total` adds it. `first_period_price` is the price of the first billing period, often discounted, and `price` is what each renewal costs.  Use this endpoint to view available services and pricing before placing orders. Once the user has chosen a plan and period, order it with that price's `id` as `item_id` in the [orders endpoints](#tag/billing-orders).
 
 ### Example
 

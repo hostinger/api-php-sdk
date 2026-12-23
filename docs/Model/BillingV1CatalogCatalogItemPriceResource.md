@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **id** | **string** | Price item ID |
 **name** | **string** | Price item name |
 **currency** | **string** | Currency code |
-**price** | **int** | Price in cents |
-**firstPeriodPrice** | **int** | First period price in cents |
+**price** | **int** | Renewal price of each later period in cents, excluding VAT |
+**firstPeriodPrice** | **int** | Price of the first period in cents, excluding VAT: what a new order costs before VAT |
 **period** | **int** | Period |
 **periodUnit** | **string** | Period unit |
 
