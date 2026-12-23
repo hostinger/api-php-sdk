@@ -490,9 +490,14 @@ Class | Method | HTTP request | Description
 *ManagedAppsVirtualMachinesApi* | [**restartVirtualMachineWithoutShutdownV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#restartvirtualmachinewithoutshutdownv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine without shutdown
 *ManagedAppsVirtualMachinesApi* | [**setVirtualMachineRootPasswordV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#setvirtualmachinerootpasswordv1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password
 *ManagedAppsVirtualMachinesApi* | [**setupVirtualMachineV1**](docs/Api/ManagedAppsVirtualMachinesApi.md#setupvirtualmachinev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine
+*ReachAutomationsApi* | [**addAutomationStepV1**](docs/Api/ReachAutomationsApi.md#addautomationstepv1) | **POST** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps | Add automation step
+*ReachAutomationsApi* | [**changeAutomationStatusV1**](docs/Api/ReachAutomationsApi.md#changeautomationstatusv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status | Change automation status
+*ReachAutomationsApi* | [**createAutomationV1**](docs/Api/ReachAutomationsApi.md#createautomationv1) | **POST** /api/reach/v1/profiles/{profileUuid}/automations | Create automation
+*ReachAutomationsApi* | [**deleteAutomationStepV1**](docs/Api/ReachAutomationsApi.md#deleteautomationstepv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} | Delete automation step
 *ReachAutomationsApi* | [**getAutomationDetailsV1**](docs/Api/ReachAutomationsApi.md#getautomationdetailsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid} | Get automation details
 *ReachAutomationsApi* | [**listAutomationStepsV1**](docs/Api/ReachAutomationsApi.md#listautomationstepsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps | List automation steps
 *ReachAutomationsApi* | [**listAutomationsV1**](docs/Api/ReachAutomationsApi.md#listautomationsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations | List automations
+*ReachAutomationsApi* | [**updateAutomationStepV1**](docs/Api/ReachAutomationsApi.md#updateautomationstepv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} | Update automation step
 *ReachCampaignsApi* | [**createADraftCampaignV1**](docs/Api/ReachCampaignsApi.md#createadraftcampaignv1) | **POST** /api/reach/v1/profiles/{profileUuid}/campaigns | Create a draft campaign
 *ReachCampaignsApi* | [**getCampaignDetailsV1**](docs/Api/ReachCampaignsApi.md#getcampaigndetailsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/campaigns/{campaignUuid} | Get campaign details
 *ReachCampaignsApi* | [**getCampaignPerformanceV1**](docs/Api/ReachCampaignsApi.md#getcampaignperformancev1) | **GET** /api/reach/v1/profiles/{profileUuid}/campaigns/{campaignUuid}/statistics | Get campaign performance
@@ -1314,6 +1319,10 @@ Class | Method | HTTP request | Description
 - [ReachV1AutomationsAutomationEventsResource](docs/Model/ReachV1AutomationsAutomationEventsResource.md)
 - [ReachV1AutomationsAutomationResource](docs/Model/ReachV1AutomationsAutomationResource.md)
 - [ReachV1AutomationsStepsAutomationStepResource](docs/Model/ReachV1AutomationsStepsAutomationStepResource.md)
+- [ReachV1AutomationsStepsStoreRequest](docs/Model/ReachV1AutomationsStepsStoreRequest.md)
+- [ReachV1AutomationsStepsUpdateRequest](docs/Model/ReachV1AutomationsStepsUpdateRequest.md)
+- [ReachV1AutomationsStoreRequest](docs/Model/ReachV1AutomationsStoreRequest.md)
+- [ReachV1AutomationsUpdateStatusRequest](docs/Model/ReachV1AutomationsUpdateStatusRequest.md)
 - [ReachV1CampaignsCampaignDeliveryResource](docs/Model/ReachV1CampaignsCampaignDeliveryResource.md)
 - [ReachV1CampaignsCampaignDetailsResource](docs/Model/ReachV1CampaignsCampaignDetailsResource.md)
 - [ReachV1CampaignsCampaignResource](docs/Model/ReachV1CampaignsCampaignResource.md)
